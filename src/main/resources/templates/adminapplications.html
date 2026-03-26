@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Admin - Loan Applications</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body{background:#f4f6fb;}
+    .topbar{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:1000;}
+    .panel{background:#fff;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.05);}
+    .muted{color:#6b7280;}
+    .badge-ok{background:#e8f5e9;color:#1b5e20;}
+  </style>
+</head>
+
+<body>
+<nav class="topbar py-3">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div>
+      <div class="fw-bold fs-5">📄 Loan Applications</div>
+      <div class="muted small">All customer home loan applications</div>
+    </div>
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-dark btn-sm" href="/admin/offers">Bank Offers</a>
+      <a class="btn btn-outline-dark btn-sm" href="/homeloan">HomeLoan Page</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-4">
+  <div class="row g-3">
+
+    <!-- Filters -->
+    <div class="col-lg-3">
+      <div class="panel p-3">
+        <div class="fw-bold mb-2">Search</div>
+        <input class="form-control mb-2" id="q" placeholder="Search name / mobile / bank...">
+        <div class="small muted">Tip: type to filter table</div>
+        <hr>
+        <div class="fw-bold mb-1">Total</div>
+        <div class="fs-4 fw-bold" id="totalCount">0</div>
+        <div class="small muted">applications</div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="col-lg-9">
+      <div class="panel p-3">
+        <div class="d-flex align-items-center justify-content-between mb-2">
+          <div class="fw-bold">Applications List</div>
+          <span class="badge badge-ok px-3 py-2">Live from DB</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle" id="appsTable">
+            <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Mobile</th>
+              <th>Bank</th>
+              <th>Rate</th>
+              <th>Tenure</th>
+              <th>Amount</th>
+              <th style="width:130px;">Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="a : ${applications}"
+                th:attr="data-row=${a.customerName} + ' ' + ${a.mobile} + ' ' + ${a.bankName}">
+              <td th:text="${a.id}">1</td>
+              <td th:text="${a.customerName}">Name</td>
+              <td th:text="${a.mobile}">9999999999</td>
+              <td th:text="${a.bankName}">Bank</td>
+              <td th:text="${a.interestRate}">8.5</td>
+              <td th:text="${a.tenureYears}">20</td>
+              <td th:text="${a.amount}">3000000</td>
+
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm w-100"
+                        th:attr="data-id=${a.id},
+                                 data-name=${a.customerName},
+                                 data-mobile=${a.mobile},
+                                 data-bank=${a.bankName},
+                                 data-rate=${a.interestRate},
+                                 data-tenure=${a.tenureYears},
+                                 data-amount=${a.amount}"
+                        onclick="openView(this)">
+                  View
+                </button>
+              </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(applications)}">
+              <td colspan="8" class="text-center muted">No applications found.</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal fade" id="viewModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Application Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="small muted">ID</div>
+            <div class="fw-bold" id="vId">-</div>
+          </div>
+          <div class="col-6">
+            <div class="small muted">Bank</div>
+            <div class="fw-bold" id="vBank">-</div>
+          </div>
+
+          <div class="col-12 mt-2">
+            <div class="small muted">Customer Name</div>
+            <div class="fw-bold" id="vName">-</div>
+          </div>
+
+          <div class="col-12">
+            <div class="small muted">Mobile</div>
+            <div class="fw-bold" id="vMobile">-</div>
+          </div>
+
+          <div class="col-6 mt-2">
+            <div class="small muted">Interest Rate</div>
+            <div class="fw-bold" id="vRate">-</div>
+          </div>
+          <div class="col-6 mt-2">
+            <div class="small muted">Tenure</div>
+            <div class="fw-bold" id="vTenure">-</div>
+          </div>
+
+          <div class="col-12 mt-2">
+            <div class="small muted">Loan Amount</div>
+            <div class="fw-bold" id="vAmount">-</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function openView(btn){
+    document.getElementById("vId").innerText = btn.dataset.id;
+    document.getElementById("vName").innerText = btn.dataset.name;
+    document.getElementById("vMobile").innerText = btn.dataset.mobile;
+    document.getElementById("vBank").innerText = btn.dataset.bank;
+    document.getElementById("vRate").innerText = btn.dataset.rate + " %";
+    document.getElementById("vTenure").innerText = btn.dataset.tenure + " years";
+    document.getElementById("vAmount").innerText = "₹" + Number(btn.dataset.amount).toLocaleString("en-IN");
+    new bootstrap.Modal(document.getElementById("viewModal")).show();
+  }
+
+  // Search filter
+  const q = document.getElementById("q");
+  const rows = Array.from(document.querySelectorAll("#appsTable tbody tr"));
+  function applySearch(){
+    const val = (q.value || "").toLowerCase().trim();
+    let visible = 0;
+
+    rows.forEach(r=>{
+      const key = (r.getAttribute("data-row") || "").toLowerCase();
+      const isHeaderRow = r.querySelector("td") !== null;
+      if(!isHeaderRow) return;
+
+      const ok = !val || key.includes(val);
+      r.style.display = ok ? "" : "none";
+      if(ok) visible++;
+    });
+
+    document.getElementById("totalCount").innerText = visible;
+  }
+  q.addEventListener("input", applySearch);
+
+  // init count
+  applySearch();
+</script>
+</body>
+</html>

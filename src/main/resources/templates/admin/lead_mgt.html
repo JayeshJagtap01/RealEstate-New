@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+		<link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+		<link rel="stylesheet" th:href="@{/assets/css/export.css}">
+		
+		<title>Lead Management</title>
+	</head>
+
+	<body>
+
+<div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      <!--=============== SIDEBAR ===============-->
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+         <div class="sidebar__logo">
+            	-------
+               <!-- <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text"> -->
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link active-link">
+                     <i class="ri-user-3-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                                    
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link ">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+
+
+			<main class="main container" id="main">
+			
+			  <div class="property-table-section">
+			
+			    <div class="table-header">
+			
+			       <h3>Lead Management</h3>
+
+		<select id="pageFilter" onchange="user_changePageSize()">
+		<option value="5">5 / page</option>
+		<option value="10" selected>10 / page</option>
+		<option value="20">20 / page</option>
+		</select>
+
+           <button class="add-btn" onclick="userExportPopup()">+ Export Data</button>
+
+      </div>
+
+
+			<div class="table-responsive">
+			
+			<table class="property-table">
+			
+				<thead>
+				<tr>
+				<th><input type="checkbox" id="selectAll"></th>
+				<th>ID</th>
+				<th>Name</th>
+				<th>Email</th>
+				<th>Mobile</th>
+				<th>Interested</th>
+				</tr>
+				</thead>
+			
+			<tbody>
+
+				<tr th:each="lead : ${leads}" class="user-row">
+				
+				  <td><input type="checkbox" class="rowCheckbox"></td>
+				
+				     <td th:text="${lead.id}"></td>
+				
+				        <td th:text="${lead.name}"></td>
+				
+				          <td th:text="${lead.email}"></td>
+				
+				            <td th:text="${lead.mobile}"></td>
+				
+				              <td th:text="${lead.interest}"></td>
+				
+				           </tr>
+
+                       </tbody>
+
+                  </table>
+
+
+       <!-- EXPORT POPUP -->
+
+		<div id="userExportPopup" class="user-export-wrapper">
+		
+		   <div class="user-export-container">
+		
+		     <div class="user-export-header">
+		     <h3>Selected Leads</h3>
+
+					<div class="user-export-actions">
+					<button onclick="exportUserSelected('pdf')">PDF</button>
+					<button onclick="exportUserSelected('excel')">Excel</button>
+					<button onclick="exportUserSelected('csv')">CSV</button>
+					<button onclick="exportUserSelected('print')">Print</button>
+					<button onclick="closeUserExportPopup()">✖</button>
+					</div>
+					
+					</div>
+
+		<div class="user-preview-section">
+		
+		<div th:each="lead : ${leads}"
+		class="user-card"
+		th:attr="data-id=${lead.id}"
+		style="display:none">
+		
+		<div class="user-card-row">
+		<span>ID :</span>
+		<p th:text="${lead.id}"></p>
+		</div>
+		
+		<div class="user-card-row">
+		<span>Name :</span>
+		<p th:text="${lead.name}"></p>
+		</div>
+		
+		<div class="user-card-row">
+		<span>Email :</span>
+		<p th:text="${lead.email}"></p>
+		</div>
+		
+		<div class="user-card-row">
+		<span>Mobile :</span>
+		<p th:text="${lead.mobile}"></p>
+		</div>
+		
+		<div class="user-card-row">
+		<span>Interested :</span>
+		<p th:text="${lead.interest}"></p>
+		</div>
+		
+		</div>
+
+			<div class="user-card-navigation">
+			<button onclick="prevUserCard()">Back</button>
+			<button onclick="nextUserCard()">Next</button>
+			</div>
+
+           </div>
+        </div>
+    </div>
+
+</div>
+</div>
+
+</main>
+
+		<script th:src="@{/assets/js/main.js}"></script>
+		
+		<script>
+
+				//pagination js
+				function user_changePageSize() {
+				
+				var select = document.getElementById("pageFilter");
+				if (!select) return;
+				
+					var rowsPerPage = parseInt(select.value);
+					var rows = document.querySelectorAll(".user-row");
+					
+					for (var i = 0; i < rows.length; i++) {
+					  rows[i].style.display = "none";
+					}
+				
+				for (var i = 0; i < rowsPerPage && i < rows.length; i++) {
+				  rows[i].style.display = "table-row";
+				}
+				}
+				
+					document.addEventListener("DOMContentLoaded", function () {
+					user_changePageSize();
+					});
+
+					
+
+				 //export data js logic
+				        let selectedUsers = [];
+						let currentIndex = 0;
+				
+				/* OPEN EXPORT POPUP */
+				function userExportPopup(){
+				
+				let selected = document.querySelectorAll(".rowCheckbox:checked");
+				
+					if(selected.length === 0){
+					alert("Please select rows");
+					return;
+					}
+				
+				selectedUsers = [];
+				currentIndex = 0;
+				
+				selected.forEach(cb => {
+				
+					let row = cb.closest("tr");
+					let cols = row.querySelectorAll("td");
+					
+					selectedUsers.push({
+					id: cols[1].innerText
+					});
+					
+					});
+				
+				showUserCard();
+				
+				document.getElementById("userExportPopup").style.display = "flex";
+				
+				}
+				
+				
+					/* SHOW CARD */
+					function showUserCard(){
+					
+					let cards = document.querySelectorAll(".user-card");
+				
+							/* hide all */
+							cards.forEach(card=>{
+							card.style.display="none";
+							});
+				
+						/* selected id */
+						let id = selectedUsers[currentIndex].id;
+				
+					/* show matched card */
+					cards.forEach(card=>{
+					if(card.dataset.id == id){
+					card.style.display="block";
+					}
+					});
+					
+					}
+
+
+						/* NEXT */
+						function nextUserCard(){
+						
+						if(currentIndex < selectedUsers.length-1){
+						 currentIndex++;
+						 showUserCard();
+						}
+						
+						}
+
+
+			/* BACK */
+			function prevUserCard(){
+			
+			if(currentIndex > 0){
+			currentIndex--;
+			showUserCard();
+			}
+			
+			}
+
+
+			/* EXPORT DATA */
+			
+			function exportUserSelected(type){
+
+				if(selectedUsers.length === 0){
+				alert("No user selected");
+				return;
+				}
+
+				/* collect card data */
+				
+				let exportData = [];
+				
+				selectedUsers.forEach(prop => {
+				
+				let card = document.querySelector(".user-card[data-id='"+prop.id+"']");
+				
+					if(card){
+					
+					let rows = card.querySelectorAll(".user-card-row");
+					let rowData = {};	
+					rows.forEach(r=>{
+				
+				let key = r.querySelector("span").innerText.replace(":","").trim();
+				let value = r.querySelector("p").innerText.trim();
+				
+				rowData[key] = value;
+				
+				  });
+				
+				exportData.push(rowData);
+				
+				}
+				
+			});
+
+
+				/* CSV */
+				
+				if(type === "csv"){
+				
+				let headers = Object.keys(exportData[0]);
+				let csv = headers.join(",") + "\n";
+				
+				exportData.forEach(row=>{
+				csv += headers.map(h=>row[h]).join(",") + "\n";
+				});
+				
+				let blob = new Blob([csv],{type:"text/csv"});
+				let url = URL.createObjectURL(blob);
+				
+				let a = document.createElement("a");
+				a.href = url;
+				a.download = "users.csv";
+				a.click();
+				
+				}
+				
+				
+				/* EXCEL */
+				
+				else if(type === "excel"){
+				
+					let headers = Object.keys(exportData[0]);
+					
+					let table = "<table border='1'><tr>";
+				
+				headers.forEach(h=>{
+				table += "<th>"+h+"</th>";
+				});
+				
+					table += "</tr>";
+					
+					exportData.forEach(row=>{
+					
+					table += "<tr>";
+				
+					headers.forEach(h=>{
+					table += "<td>"+row[h]+"</td>";
+					});
+					
+					table += "</tr>";
+				
+				});
+				
+				table += "</table>";
+				
+					let blob = new Blob([table],{
+					type:"application/vnd.ms-excel"
+					});
+				
+				let url = URL.createObjectURL(blob);
+				
+						let a = document.createElement("a");
+						a.href = url;
+						a.download = "users.xls";
+						a.click();
+						
+				}
+
+					
+					/* PDF */
+					
+					else if(type === "pdf"){
+					
+					const { jsPDF } = window.jspdf;
+					
+						let doc = new jsPDF({
+						orientation: "landscape"
+						});
+						
+					/* headers */
+					let headers = [
+					"ID",
+					"Name",
+					"Email",
+					"Role",
+					"Mobile",
+					"Status",
+					"Verified"
+					];
+					
+					/* rows */
+					let rows = [];
+					
+					selectedUsers.forEach(prop=>{
+					
+						let card = document.querySelector('.user-card[data-id="'+prop.id+'"]');
+						
+						if(card){
+						let values = [];
+					
+					card.querySelectorAll(".user-card-row").forEach(row=>{
+					values.push(row.querySelector("p").innerText.trim());
+					});
+					
+						rows.push(values);
+						
+					}
+					
+				});
+					
+					/* title */
+					doc.text("Selected Users",14,15);
+					
+					/* table */
+					
+						doc.autoTable({
+						head:[headers],
+						body:rows,
+						startY:25,
+						theme:"grid",
+					
+					styles:{
+					fontSize:9,
+					cellPadding:3
+					},
+					
+						headStyles:{
+						fillColor:[0,150,136],
+						textColor:255
+						}
+						
+					});
+						
+					doc.save("users.pdf");
+					
+					}
+					
+					
+					/* PRINT */
+					
+					else if(type === "print"){
+					
+						let html = "<h2>Selected Users</h2>";
+					
+					exportData.forEach(row=>{
+					
+						html += "<table border='1' cellpadding='8' cellspacing='0' style='margin-bottom:20px'>";
+					
+						Object.keys(row).forEach(key=>{
+						html += "<tr><th>"+key+"</th><td>"+row[key]+"</td></tr>";
+						});
+						
+						html += "</table>";
+					
+					});
+					
+					let printWindow = window.open("","","width=900,height=700");
+					
+					printWindow.document.write(html);
+					printWindow.document.close();
+					printWindow.print();
+					
+				}
+					
+			}
+
+
+			/* CLOSE POPUP */
+			
+				function closeUserExportPopup(){
+				document.getElementById("userExportPopup").style.display = "none";
+				}
+			
+			
+			/* SELECT ALL */
+			
+			document.getElementById("selectAll").addEventListener("change", function(){
+			
+				let rowCheckboxes = document.querySelectorAll(".rowCheckbox");
+			
+			rowCheckboxes.forEach(cb=>{
+			cb.checked = this.checked;
+		});
+			
+	});
+
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"
+xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Paarsh Prime - Transparency Promise</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #E31E24;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #333;
+        }
+
+        p {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        ul {
+            margin-top: 10px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #E31E24;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .back-btn:hover {
+            background: #c4161c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Paarsh Prime Transparency Promise</h2>
+
+    <p>
+        We want you to be fully aware of the services that you are purchasing.
+        Please take a moment to understand the benefits and limitations of Paarsh Prime before you purchase it.
+    </p>
+
+    <h3>Why should I buy Paarsh Prime?</h3>
+    <ul>
+        <li>✔ Direct Owner Properties are in great demand & you can save brokerage by contacting Owners directly</li>
+        <li>✔ After free usage limits are exhausted, we allow exchange of phone numbers when at least one user is paid</li>
+        <li>✔ Get instant alerts on WhatsApp whenever a new matching Owner Property is added</li>
+        <li>✔ Prime provides coupons and savings on property services</li>
+    </ul>
+
+    <h3>What do I not get when I buy Paarsh Prime?</h3>
+    <ul>
+        <li>• Prime does not provide a transaction guarantee</li>
+        <li>• Prime does not guarantee property availability</li>
+    </ul>
+
+   <a th:href="@{/subscription}" class="back-btn">← Back to Plans</a>
+
+</div>
+
+</body>
+</html>

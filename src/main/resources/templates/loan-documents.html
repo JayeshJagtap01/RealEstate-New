@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${bankName} + ' Home Loan Documents Required'">Home Loan Documents Required</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --text:#1f2937;
+      --muted:#6b7280;
+      --border:#e5e7eb;
+      --soft:#f8fafc;
+      --card:#ffffff;
+      --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+      --head:#5f5f5f;
+    }
+
+    body{background:#fff;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+    .wrap{max-width:1200px;margin:0 auto;padding:18px 14px 50px;}
+
+    .crumb{font-size:12px;color:var(--muted);margin:8px 0 12px;}
+    .pageTitle{font-size:34px;font-weight:800;letter-spacing:-.3px;margin:0 0 10px;}
+    .intro{max-width:980px;font-size:16px;line-height:1.8;color:#374151;margin-bottom:18px;}
+
+    .contentGrid{margin-top:18px;}
+    .mainCard{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    .sectionTitle{
+      font-size:18px;
+      font-weight:800;
+      margin:0 0 14px;
+    }
+
+    .docList{padding-left:1.2rem;margin:0;}
+    .docList > li{margin-bottom:12px;line-height:1.75;}
+    .docList > li::marker{font-weight:800;}
+    .subBullets{margin-top:10px;}
+    .subBullets li{list-style:disc;margin-left:18px;margin-bottom:8px;color:#374151;}
+
+    .highlightBox{
+      margin-top:16px;
+      border:1px dashed #d1d5db;
+      background:var(--soft);
+      border-radius:12px;
+      padding:14px 14px;
+    }
+    .highlightTitle{font-weight:800;margin-bottom:8px;}
+    .tag{
+      display:inline-block;
+      font-size:12px;
+      padding:5px 10px;
+      border-radius:999px;
+      background:#eef2ff;
+      color:#3730a3;
+      font-weight:700;
+      margin-left:8px;
+    }
+
+    .rightSticky{position:sticky;top:16px;}
+    .sideWidget{
+      border:1px solid var(--border);
+      border-radius:16px;
+      overflow:hidden;
+      background:#fff;
+      box-shadow:var(--shadow);
+    }
+    .sideHead{
+      background:var(--head);
+      color:#fff;
+      padding:16px 18px;
+      font-weight:800;
+      font-size:18px;
+    }
+    .sideList a{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:14px 18px;
+      color:#111827;
+      text-decoration:none;
+      border-top:1px solid var(--border);
+      transition:.15s ease;
+    }
+    .sideList a:hover{background:#f9fafb;}
+    .sideList a .arrow{color:#9ca3af;font-weight:900;}
+    .activeBank{background:#fff7f7;}
+
+    .miniNote{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6;}
+    .badgeSoft{
+      display:inline-block;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#ecfdf5;
+      color:#065f46;
+      font-weight:800;
+      border:1px solid #d1fae5;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px){
+      .rightSticky{position:static;}
+      .pageTitle{font-size:28px;}
+      .mainCard{padding:18px;}
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <!-- Breadcrumb -->
+  <div class="crumb">
+    Home &gt; Home Loan &gt;
+    <span th:text="${bankName}">All Banks</span> Documents Required
+  </div>
+
+  <!-- Page title -->
+  <h1 class="pageTitle" th:text="${bankName} + ' Home Loan Documents Required'">
+    Home Loan Documents Required
+  </h1>
+
+  <!-- Intro (Magicbricks style content) -->
+  <p class="intro">
+    When you apply for a home loan, the lender asks you to submit certain documents along with your application.
+    Without these documents, your loan application cannot be processed. Lenders verify each document before approval.
+    <br/><br/>
+    Generally, the document list includes income proof, KYC, and property papers. However, the final checklist can vary
+    from lender to lender depending on profile and property type.
+  </p>
+
+  <div class="row g-4 contentGrid">
+    <!-- LEFT -->
+    <div class="col-lg-8">
+
+      <div class="mainCard">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div class="sectionTitle mb-0">
+            Documents required for your loan application
+          </div>
+
+          <span class="badgeSoft" th:text="${bankName}">All Banks</span>
+        </div>
+
+        <hr class="my-3"/>
+
+        <ol class="docList">
+          <li>Completed and signed home loan application form</li>
+          <li>Latest passport size photographs</li>
+
+          <li>
+            Identification proof (any one)
+            <ul class="subBullets">
+              <li>Aadhaar Card</li>
+              <li>PAN Card</li>
+              <li>Passport</li>
+              <li>Driving License</li>
+              <li>Voter ID</li>
+            </ul>
+          </li>
+
+          <li>
+            Residence proof (any one)
+            <ul class="subBullets">
+              <li>Utility bills (electricity/water/telephone)</li>
+              <li>Passport</li>
+              <li>Ration Card</li>
+              <li>Bank statement / passbook with address</li>
+            </ul>
+          </li>
+        </ol>
+
+        <!-- Bank specific -->
+        <div class="highlightBox">
+          <div class="highlightTitle">
+            Bank-specific checklist
+            <span class="tag" th:text="${bankName}">All Banks</span>
+          </div>
+
+          <ul class="subBullets mb-0" th:if="${documents != null and !documents.isEmpty()}">
+            <li th:each="d : ${documents}" th:text="${d}">PAN Card</li>
+          </ul>
+
+          <div class="text-muted" th:if="${documents == null or documents.isEmpty()}">
+            No bank-specific list found. Showing common documents only.
+          </div>
+        </div>
+
+        <div class="miniNote">
+          <strong>Tip:</strong> Keep original + photocopies ready. Some banks also request additional proofs based on
+          salary/self-employed profile and property type.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-lg-4">
+      <div class="rightSticky">
+
+        <div class="sideWidget">
+          <div class="sideHead">Bank Wise Documents Required</div>
+
+          <div class="sideList">
+            <a th:classappend="${bankName != null and bankName.contains('Baroda')} ? ' activeBank' : ''"
+               th:href="@{/loan-documents/bob}">
+              <div>Bank of Baroda Home Loan</div>
+              <div class="arrow">›</div>
+            </a>
+
+            <a th:classappend="${bankName != null and bankName.contains('HDFC')} ? ' activeBank' : ''"
+               th:href="@{/loan-documents/hdfc}">
+              <div>HDFC Home Loan</div>
+              <div class="arrow">›</div>
+            </a>
+
+            <a th:classappend="${bankName != null and bankName.contains('ICICI')} ? ' activeBank' : ''"
+               th:href="@{/loan-documents/icici}">
+              <div>ICICI Bank Home Loan</div>
+              <div class="arrow">›</div>
+            </a>
+
+            <a th:classappend="${bankName != null and bankName.contains('SBI')} ? ' activeBank' : ''"
+               th:href="@{/loan-documents/sbi}">
+              <div>SBI Home Loan</div>
+              <div class="arrow">›</div>
+            </a>
+
+            <a th:classappend="${bankName != null and bankName.contains('AXIS')} ? ' activeBank' : ''"
+               th:href="@{/loan-documents/axis}">
+              <div>Axis Bank Home Loan</div>
+              <div class="arrow">›</div>
+            </a>
+
+            <a th:href="@{/loan-documents}">
+              <div>All Banks (Common Checklist)</div>
+              <div class="arrow">›</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="miniNote mt-3">
+          Want to add more banks? Just add them in your controller `BANK_DOCS` map and add one link here.
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

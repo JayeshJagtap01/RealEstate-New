@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Buy Our Services | Paarsh</title>
+
+   
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	
+
+	<!-- Chart.js -->
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<link rel="stylesheet" th:href="@{/css/footer.css}">
+    
+    <style>
+        body{
+            font-family: "Segoe UI", sans-serif;
+            background:#f5f9fb;
+        }
+
+        .hero{
+            background: linear-gradient(135deg,#fee2e2,#fff);
+            padding:60px 20px;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:34px;
+            font-weight:700;
+            margin-bottom:10px;
+        }
+
+        .hero p{
+            font-size:16px;
+            color:#555;
+        }
+
+        .services-container{
+            max-width:1100px;
+            margin:50px auto;
+        }
+
+        .service-card{
+            background:#fff;
+            border-radius:16px;
+            padding:30px;
+            box-shadow:0 8px 24px rgba(0,0,0,0.08);
+            transition:transform 0.3s ease;
+            height:100%;
+        }
+
+        .service-card:hover{
+            transform:translateY(-6px);
+        }
+
+        .service-icon{
+            font-size:40px;
+            color:rgb(239, 5, 5);
+            margin-bottom:20px;
+        }
+
+        .service-title{
+            font-size:20px;
+            font-weight:600;
+            margin-bottom:10px;
+        }
+
+        .service-desc{
+            font-size:14px;
+            color:#666;
+            margin-bottom:15px;
+        }
+
+        .service-price{
+            font-size:18px;
+            font-weight:700;
+            margin-bottom:20px;
+        }
+
+        .btn-buy{
+            background:rgb(239, 5, 5);
+            color:#fff;
+            border:none;
+            padding:10px 24px;
+            border-radius:30px;
+            font-size:14px;
+        }
+
+        .btn-buy:hover{
+            background:#b91c1c;
+        }
+
+        .why-section{
+            background:#fff;
+            padding:50px 20px;
+            margin-top:60px;
+        }
+
+        .why-title{
+            font-size:26px;
+            font-weight:700;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .why-box{
+            text-align:center;
+            padding:20px;
+        }
+
+        .why-box i{
+            font-size:32px;
+            color:rgb(239, 5, 5);
+            margin-bottom:15px;
+        }
+
+        .why-box h5{
+            font-weight:600;
+        }
+
+        .why-box p{
+            font-size:14px;
+            color:#666;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+<div class="hero">
+    <h1>Buy Our Services</h1>
+    <p>Boost your property visibility & close deals faster with Paarsh</p>
+</div>
+
+
+<div class="services-container">
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                <div class="service-title">Featured Property</div>
+                <div class="service-desc">
+                    Highlight your property at top positions and get more views.
+                </div>
+                <div class="service-price">Starting at ₹999</div>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-star"></i></div>
+                <div class="service-title">Premium Listing</div>
+                <div class="service-desc">
+                    Premium badge & higher visibility across search results.
+                </div>
+                <div class="service-price">Starting at ₹1,999</div>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+                <div class="service-title">Property Promotion</div>
+                <div class="service-desc">
+                    Promote your property through targeted marketing.
+                </div>
+                <div class="service-price">Starting at ₹2,499</div>
+                <button class="btn-buy">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="service-card">
+                <div class="service-icon"><i class="fa-solid fa-headset"></i></div>
+                <div class="service-title">Assisted Service</div>
+                <div class="service-desc">
+                    Dedicated relationship manager to help close deals.
+                </div>
+                <div class="service-price">Starting at ₹4,999</div>
+                <button class="btn-buy">Contact Sales</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="why-section">
+    <div class="why-title">Why Choose Paarsh?</div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-3 why-box">
+            <i class="fa-solid fa-users"></i>
+            <h5>High Traffic</h5>
+            <p>Reach genuine buyers & tenants daily</p>
+        </div>
+
+        <div class="col-md-3 why-box">
+            <i class="fa-solid fa-shield"></i>
+            <h5>Trusted Platform</h5>
+            <p>Secure & reliable real estate services</p>
+        </div>
+
+        <div class="col-md-3 why-box">
+            <i class="fa-solid fa-thumbs-up"></i>
+            <h5>Better Conversions</h5>
+            <p>Get faster responses & more leads</p>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+
+</body>
+</html>

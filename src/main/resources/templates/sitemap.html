@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Site Mapping | Paarsh</title>
+
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+	
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        /* Page Layout */
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-content {
+            flex: 1;
+        }
+
+        
+
+        /* Main Container */
+        .container {
+            padding: 30px 40px 60px;
+        }
+
+        .sitemap-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 25px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 30px;
+        }
+
+        .tabs a {
+            padding-bottom: 10px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .tabs a.active {
+            border-bottom: 3px solid #d8232a;
+            color: #d8232a;
+            font-weight: bold;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px 30px;
+        }
+
+        .links a {
+            font-size: 13px;
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+
+
+    
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+        <div class="container">
+
+            <div class="sitemap-title">Sitemap</div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <a href="#" class="active">Sitemap</a>
+                <a href="#">Bangalore</a>
+                <a href="#">Mumbai</a>
+                <a href="#">Hyderabad</a>
+                <a href="#">Pune</a>
+                <a href="#">New Delhi</a>
+            </div>
+
+            <!-- Residential -->
+            <div class="section">
+                <h3>Residential</h3>
+                <div class="links">
+                    <a th:href="@{/buy}">Buy Residential Property</a>
+                    <a th:href="@{/rent}">Rent Residential Property</a>
+                    <a th:href="@{/flats}">Flats</a>
+                    <a th:href="@{/houses}">Houses</a>
+                    <a th:href="@{/plots}">Plots</a>
+                </div>
+            </div>
+
+            <!-- Commercial -->
+            <div class="section">
+                <h3>Commercial</h3>
+                <div class="links">
+                    <a th:href="@{/commercial-buy}">Buy Commercial Property</a>
+                    <a th:href="@{/commercial-rent}">Rent Commercial Property</a>
+                    <a th:href="@{/offices}">Office Space</a>
+                    <a th:href="@{/shops}">Shops</a>
+                    <a th:href="@{/warehouses}">Warehouses</a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+  
+    <div th:replace="~{footer :: mainFooter}"></div>
+
+</div>
+
+</body>
+</html>

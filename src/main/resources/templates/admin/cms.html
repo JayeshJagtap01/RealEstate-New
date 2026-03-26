@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>CMS Manager</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- <link rel="stylesheet" th:href="@{/assets/css/styles.css}">  -->
+<style>
+
+.main-card{
+    border:none;
+}
+
+.section-box{
+    background:#ffffff;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom:25px;
+}
+
+.section-title{
+    font-weight:600;
+    color:#0d6efd;
+    margin-bottom:15px;
+    border-left:4px solid #0d6efd;
+    padding-left:10px;
+}
+
+.form-control, .form-select{
+    border-radius:12px;
+}
+
+.img-thumbnail{
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.img-thumbnail:hover{
+    transform:scale(1.05);
+}
+
+.btn-success{
+    border-radius:30px;
+    padding:10px 35px;
+}
+
+.btn-secondary{
+    border-radius:30px;
+    padding:10px 35px;
+}
+</style>
+</head>
+
+<body>
+ <!--=============== HEADER ===============-->
+     <!--  <div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      =============== SIDEBAR ===============
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+            <div class="sidebar__logo">
+            	-------
+               <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text">
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-3-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+                  
+                  <a th:href="@{/cms}" class="sidebar__link active-link">
+                    <i class="ri-file-text-line"></i>
+                     <span class="sidebar__link-name">CMS</span>
+                    <span class="sidebar__link-floating">CMS</span>
+               </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+ <main class="main container" id="main"> -->
+<div class="container py-5">
+<div class="card shadow-lg main-card p-4">
+<h2 class="text-center fw-bold text-primary mb-4">Homepage CMS</h2>
+
+<div th:if="${message}" class="alert alert-success text-center">
+<span th:text="${message}"></span>
+</div>
+<!-- <div class="mb-3">
+    <a href="/admindashboard" class="btn btn-outline-secondary rounded-pill px-4">
+        ← Back to Dashboard
+    </a>
+</div> -->
+<form th:action="@{/admin/cms/update}" method="post" enctype="multipart/form-data">
+<input type="hidden" name="id" th:value="${cmsAdmin.id}"/>
+
+<!-- CAPTION -->
+<div class="section-box">
+<div class="section-title">Caption</div>
+<input type="text" name="cmsCaption"
+       th:value="${cmsAdmin.cms_caption}"
+       class="form-control"
+       placeholder="Enter caption">
+</div>
+
+<!-- BANNER -->
+<div class="section-box">
+<div class="section-title">Banner Images (Carousel)</div>
+<input type="file" name="files" class="form-control" accept="image/*" multiple onchange="previewImages(event)">
+<div class="text-center mt-3">
+<img th:each="img : ${#strings.arraySplit(cmsAdmin.banner_image, ',')}"
+     th:if="${cmsAdmin.banner_image != null}"
+     th:src="'data:image/jpeg;base64,' + ${img}"
+     class="img-thumbnail m-2"
+     style="max-width:130px;">
+</div>
+</div>
+
+<!-- HEADER -->
+<div class="section-box">
+<div class="section-title">Header Festival Image</div>
+
+<input type="file" name="headerFile" class="form-control mb-3" accept="image/*" onchange="previewHeader(event)">
+
+<div class="row">
+<div class="col-md-6">
+<label>Header Start Date</label>
+<input type="date" name="headerStartDate"
+       th:value="${cmsAdmin.headerStartDate}"
+       class="form-control">
+</div>
+<div class="col-md-6">
+<label>Header End Date</label>
+<input type="date" name="headerEndDate"
+       th:value="${cmsAdmin.headerEndDate}"
+       class="form-control">
+</div>
+</div>
+
+<div class="text-center mt-3">
+<img id="previewHeaderImg"
+     th:if="${cmsAdmin.header_img != null}"
+     th:src="'data:image/jpeg;base64,' + ${cmsAdmin.header_img}"
+     class="img-thumbnail"
+     style="max-width:130px;">
+</div>
+</div>
+
+<!-- SEARCH CARDS -->
+<div class="section-box">
+<div class="section-title">Because You Searched Nashik</div>
+
+<input type="text" name="card1Text" class="form-control mb-2" placeholder="Card 1 Text">
+<input type="text" name="card2Text" class="form-control mb-2" placeholder="Card 2 Text">
+<input type="text" name="card3Text" class="form-control mb-2" placeholder="Card 3 Text">
+<input type="text" name="card4Text" class="form-control" placeholder="Card 4 Text">
+</div>
+
+<!-- PROPERTY SERVICES -->
+<div class="section-box">
+<div class="section-title">Property Services</div>
+
+<div class="row">
+<div class="col-md-6">
+<h6 class="fw-bold text-primary">Card 1</h6>
+<input type="file" name="card1ImageFile" class="form-control mb-2">
+<input type="text" name="card1Title" class="form-control mb-2"
+       placeholder="Title" th:value="${cmsAdmin.card1Title}">
+<textarea name="card1Desc" class="form-control mb-3"
+          placeholder="Description"
+          th:text="${cmsAdmin.card1Desc}"></textarea>
+
+<div class="text-center">
+<img th:if="${cmsAdmin.card1Image != null}"
+     th:src="'data:image/jpeg;base64,' + ${cmsAdmin.card1Image}"
+     class="img-thumbnail"
+     style="max-width:150px;">
+</div>
+</div>
+
+<div class="col-md-6">
+<h6 class="fw-bold text-primary">Card 2</h6>
+<input type="file" name="card2ImageFile" class="form-control mb-2">
+<input type="text" name="card2Title" class="form-control mb-2"
+       placeholder="Title" th:value="${cmsAdmin.card2Title}">
+<textarea name="card2Desc" class="form-control mb-3"
+          placeholder="Description"
+          th:text="${cmsAdmin.card2Desc}"></textarea>
+
+<div class="text-center">
+<img th:if="${cmsAdmin.card2Image != null}"
+     th:src="'data:image/jpeg;base64,' + ${cmsAdmin.card2Image}"
+     class="img-thumbnail"
+     style="max-width:150px;">
+</div>
+</div>
+</div>
+</div>
+
+<!-- INDUSTRY -->
+<div class="section-box">
+<div class="section-title">Industry Insights</div>
+
+<div th:each="i : ${#numbers.sequence(0,4)}">
+<input name="industryTitle[]" class="form-control mb-2"
+       placeholder="Title"
+       th:value="${industry != null and industry.size() > i ? industry[i].title : ''}">
+
+<select name="industryType[]" class="form-control mb-3">
+<option value="video"
+        th:selected="${industry != null and industry.size() > i and industry[i].type == 'video'}">Video</option>
+<option value="article"
+        th:selected="${industry != null and industry.size() > i and industry[i].type == 'article'}">Article</option>
+</select>
+</div>
+</div>
+
+<!-- LEGAL -->
+<div class="section-box">
+<div class="section-title">Legal Updates</div>
+
+<div th:each="i : ${#numbers.sequence(0,1)}">
+<input name="legalTitle[]" class="form-control mb-2"
+       placeholder="Title"
+       th:value="${legal != null and legal.size() > i ? legal[i].title : ''}">
+
+<select name="legalType[]" class="form-control mb-3">
+<option value="video"
+        th:selected="${legal != null and legal.size() > i and legal[i].type == 'video'}">Video</option>
+<option value="article"
+        th:selected="${legal != null and legal.size() > i and legal[i].type == 'article'}">Article</option>
+</select>
+</div>
+</div>
+
+<!-- BUTTON -->
+<div class="text-center mt-4">
+<button class="btn btn-success">Save Changes</button>
+<a href="/admindashboard" class="btn btn-secondary ms-3">Reset</a>
+</div>
+
+</form>
+</div>
+</div>
+<!-- </main>
+<script th:src="@{/assets/js/main.js}"></script> -->
+</body>
+</html>

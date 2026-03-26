@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+   <html lang="en" xmlns:th="http://www.thymeleaf.org">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+      
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+
+      <!--=============== CSS ===============-->
+      <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+      <link rel="stylesheet" th:href="@{/assets/css/export.css}">
+
+      <title>Responsive sidebar menu - Bedimcode</title>
+   </head>
+   <body>
+      <!-- Sidebar bg -->
+      <!-- <img src="assets/img/sidebar-bg.jpg" alt="sidebar img" class="bg-image"> -->
+
+     <!--=============== HEADER ===============-->
+      <div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      <!--=============== SIDEBAR ===============-->
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+         	<div class="sidebar__logo">
+            	-------
+               <!-- <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text"> -->
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-3-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link active-link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+
+         <div class="card-wrapper">
+
+            <div class="dashboard-card">
+               <div class="card-count"  th:text="${totalProperties}">0</div>
+               <div class="card-title">Total Properties</div>
+               <!-- <div class="card-action" onclick="filterProperties('all')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+            <div class="dashboard-card">
+               <div class="card-count" th:text="${approvedCount}">0</div>
+               <div class="card-title">Approve Properties</div>
+               <!-- <div class="card-action" onclick="filterProperties('approved')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+            <div class="dashboard-card">
+               <div class="card-count" th:text="${pendingCount}">0</div>
+               <div class="card-title">Pending Approval</div>
+               <!-- <div class="card-action" onclick="filterProperties('pending')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+            <div class="dashboard-card">
+               <div class="card-count" th:text="${rejectedCount}"></div>
+               <div class="card-title">Rejected Properties</div>
+               <!-- <div class="card-action" onclick="filterProperties('rejected')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+         </div>
+         
+         <div class="property-filter-bar">
+
+		   <div class="highlight"></div>
+		
+		   <div class="filter-option active" onclick="filterProperties('all')">Total Properties</div>
+		   <div class="filter-option" onclick="filterProperties('approved')">Approved Properties</div>
+		   <div class="filter-option" onclick="filterProperties('pending')">Pending Properties</div>
+		   <div class="filter-option" onclick="filterProperties('rejected')">Rejected Properties</div>
+		
+		 </div>
+
+         <div class="property-table-section">
+
+            <div class="table-header">
+               <h3>Recent Properties</h3>
+               <select id="roleFilter" onchange="filterByRole()">
+                  <option value="all">All Roles</option>
+                  <option value="agent">Agent</option>
+                  <option value="buyer">Buyer</option>
+               </select>
+               
+               <select id="pageFilter" onchange="admin_changePageSize()">
+			    <option value="5">5 / page</option>
+			    <option value="10" selected>10 / page</option>
+			    <option value="20">20 / page</option>
+			  </select>
+               
+               <button class="add-btn" onclick="openExportPopup()">+ Export Data</button>
+               <button class="add-btn" onclick="openAddAdmin()">+ Add Property</button>
+            </div>
+
+            <div class="table-responsive">
+               <table class="property-table">
+                  <thead>
+                     <tr>
+                        <th><input type="checkbox" id="selectAll"></th>
+                        <th>ID</th>
+                        <th>PostedBy</th>
+                        <th>Role</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>City</th>
+                        <th>Locality</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr th:each="property : ${agents}" th:class="'property-row ' + ${#strings.toLowerCase(property.approvalStatus)}+ ' ' + ${#strings.toLowerCase(property.user.role)}">
+                        <td><input type="checkbox" class="rowCheckbox"></td>
+                        <td th:text="${property.id}"></td>
+                        <td th:text="${property.user.name}"></td>
+                        <td th:text="${property.user.role}"></td>
+                        <td th:text="${property.prop_role}"></td>
+                        <td th:text="${property.prop_type}"></td>
+                        <td th:text="${property.loc_city}"></td>
+                        <td th:text="${property.loc_locality}"></td>
+                        <td th:text="${property.price}"></td>                      
+                        <td th:text="${property.approvalStatus}" th:class="'status ' + ${#strings.toLowerCase(property.approvalStatus)}"></td>
+                        <td>
+                           <div class="action-buttons">
+                              <!-- View -->
+                              <a th:href="@{/propertyowner/{id}(id=${property.id})}"
+                                 class="icon-btn icon-view"
+                                 title="View">
+                                 <i class="ri-eye-line"></i> 
+                              </a>
+
+                              <!-- Approve (Only if PENDING) -->
+                              <form th:if="${property.approvalStatus != null and property.approvalStatus.name() == 'PENDING'}"
+                                    th:action="@{/admin/property/approve/{id}(id=${property.id})}"
+                                    method="post"
+                                    style="display:inline;">
+                                 <button type="submit"
+                                          class="icon-btn icon-approve"
+                                          title="Approve"
+                                          onclick="return confirm('Approve this property?')">
+                                       <i class="ri-check-line"></i>
+                                 </button>
+                              </form>
+
+                              <!-- Reject (Only if PENDING) -->
+
+                              <form th:if="${property.approvalStatus != null and property.approvalStatus.name() == 'PENDING'}"
+                                    th:action="@{/admin/property/reject/{id}(id=${property.id})}"
+                                    method="post"
+                                    style="display:inline;">
+                                 <button type="submit"
+                                          class="icon-btn icon-reject"
+                                          title="Reject" onclick="openRejectModal()">
+                                       <i class="ri-close-line"></i>
+                                 </button>
+                              </form>
+
+                              <!-- Delete -->
+                              <form th:action="@{/admin/property/delete/{id}(id=${property.id})}"
+                                    method="post"
+                                    style="display:inline;"
+                                    onclick="return swalpropDelete(event, this);">
+                                 <button type="submit"
+                                          class="icon-btn icon-delete"
+                                          title="Delete">
+                                       <i class="ri-delete-bin-line"></i>
+                                 </button>
+                              </form>
+                           </div>
+
+                        </td>
+                     </tr>
+
+                  </tbody>
+               </table>
+               
+               <!-- new popup-->
+               <div id="exportPopup" class="export-popup">
+                 <div class="export-box">
+                   <div class="export-header">
+                      <h3>Selected Properties</h3>
+                        <div class="export-actions">
+                         <button onclick="exportSelected('pdf')">PDF</button>
+                         <button onclick="exportSelected('excel')">Excel</button>
+                         <button onclick="exportSelected('csv')">CSV</button>
+                         <button onclick="exportSelected('print')">Print</button>
+                         <button onclick="closeExportPopup()">✖</button>
+                        </div>
+                     </div>
+						<div class="preview-card-area">
+						<div th:each="property : ${agents}" class="property-card" th:attr="data-id=${property.id}" style="display:none">
+						
+						<div class="card-row">
+						<span>ID :</span>
+						<p th:text="${property.id}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>Posted By :</span>
+						<p th:text="${property.user.name}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>User Role :</span>
+						<p th:text="${property.user.role}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>Property Role :</span>
+						<p th:text="${property.prop_role}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>Property Type :</span>
+						<p th:text="${property.prop_type}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>City :</span>
+						<p th:text="${property.loc_city}"></p>
+						</div>
+						
+						
+						<div class="card-row">
+						<span>Project Name :</span>
+						<p th:text="${property.project_name}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>Flat Type :</span>
+						<p th:text="${property.flat_type}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>Status :</span>
+						<p th:text="${property.p_status}"></p>
+						</div>
+						
+						<div class="card-row">
+						<span>Property Age :</span>
+						<p th:text="${property.p_age}"></p>
+						</div>
+						</div>
+						
+						   <!-- next back buttons -->
+						   <div class="card-buttons">
+						      <button onclick="prevCard()">Back</button>
+						      <button onclick="nextCard()">Next</button>
+						   </div>
+						</div>
+		            </div>
+		        </div>
+               
+            </div>
+
+         </div>
+
+		<!-- Reject Property Modal -->
+		<div id="rejectModal" class="modal">
+		    <div class="modal-content">
+		        <div class="modal-header">
+		            <h3>Reject Property</h3>
+		            <span class="close-btn" onclick="closeRejectModal()">&times;</span>
+		        </div>
+		
+		        <div class="modal-body">
+		            <label for="rejectReason">Reason for Rejection</label>
+		            <textarea id="rejectReason" placeholder="Enter rejection reason..." required></textarea>
+		        </div>
+		
+		        <div class="modal-footer">
+		            <button class="btn-cancel" onclick="closeRejectModal()">Cancel</button>
+		            <button class="btn-submit" onclick="submitReject()">Submit</button>
+		        </div>
+		    </div>
+		</div>
+		
+      </main>
+      
+      
+      <script>
+	      let selectedProperties = [];
+	      let currentIndex = 0;
+	
+	      /* OPEN EXPORT POPUP */
+	      function openExportPopup(){
+	
+	      let selected = document.querySelectorAll(".rowCheckbox:checked");
+	
+	      if(selected.length === 0){
+	      alert("Please select rows");
+	      return;
+	      }
+	
+	      selectedProperties = [];
+	      currentIndex = 0;
+	
+	      selected.forEach(cb => {
+	
+	      let row = cb.closest("tr");
+	      let cols = row.querySelectorAll("td");
+	
+	      selectedProperties.push({
+	      id: cols[1].innerText
+	      });
+	
+	      });
+	
+	      showCard();
+	
+	      document.getElementById("exportPopup").style.display = "flex";
+	
+	      }
+	
+	
+	      /* SHOW CARD */
+	      function showCard(){
+	
+	      let cards = document.querySelectorAll(".property-card");
+	
+	      cards.forEach(card=>{
+	      card.style.display="none";
+	      });
+	
+	      let id = selectedProperties[currentIndex].id;
+	
+	      cards.forEach(card=>{
+	      if(card.dataset.id == id){
+	      card.style.display="block";
+	      }
+	      });
+	
+	      }
+	
+	
+	      /* NEXT */
+	      function nextCard(){
+	
+	      if(currentIndex < selectedProperties.length-1){
+	      currentIndex++;
+	      showCard();
+	      }
+	
+	      }
+	
+	
+	      /* BACK */
+	      function prevCard(){
+	
+	      if(currentIndex > 0){
+	      currentIndex--;
+	      showCard();
+	      }
+	
+	      }
+	
+	
+	      /* EXPORT DATA */
+	
+	      function exportSelected(type){
+	
+	      if(selectedProperties.length === 0){
+	      alert("No property selected");
+	      return;
+	      }
+	
+	      /* collect card data */
+	
+	      let exportData = [];
+	
+	      selectedProperties.forEach(prop => {
+	
+	      let card = document.querySelector(".property-card[data-id='"+prop.id+"']");
+	
+	      if(card){
+	
+	      let rows = card.querySelectorAll(".card-row");
+	      let rowData = {};
+	
+	      rows.forEach(r=>{
+	
+	      let key = r.querySelector("span").innerText.replace(":","").trim();
+	      let value = r.querySelector("p").innerText.trim();
+	
+	      rowData[key] = value;
+	
+	      });
+	
+	      exportData.push(rowData);
+	
+	      }
+	
+	      });
+	
+	
+	      /* CSV */
+	
+	      if(type === "csv"){
+	
+	      let headers = Object.keys(exportData[0]);
+	      let csv = headers.join(",") + "\n";
+	
+	      exportData.forEach(row=>{
+	      csv += headers.map(h=>row[h]).join(",") + "\n";
+	      });
+	
+	      let blob = new Blob([csv],{type:"text/csv"});
+	      let url = URL.createObjectURL(blob);
+	
+	      let a = document.createElement("a");
+	      a.href = url;
+	      a.download = "properties.csv";
+	      a.click();
+	
+	      }
+	
+	
+	      /* EXCEL */
+	
+	      else if(type === "excel"){
+	
+	      let headers = Object.keys(exportData[0]);
+	
+	      let table = "<table border='1'><tr>";
+	
+	      headers.forEach(h=>{
+	      table += "<th>"+h+"</th>";
+	      });
+	
+	      table += "</tr>";
+	
+	      exportData.forEach(row=>{
+	
+	      table += "<tr>";
+	
+	      headers.forEach(h=>{
+	      table += "<td>"+row[h]+"</td>";
+	      });
+	
+	      table += "</tr>";
+	
+	      });
+	
+	      table += "</table>";
+	
+	      let blob = new Blob([table],{
+	      type:"application/vnd.ms-excel"
+	      });
+	
+	      let url = URL.createObjectURL(blob);
+	
+	      let a = document.createElement("a");
+	      a.href = url;
+	      a.download = "properties.xls";
+	      a.click();
+	
+	      }
+	
+	
+	      /* PDF */
+	
+	      else if(type === "pdf"){
+	
+	      const { jsPDF } = window.jspdf;
+	
+	      let doc = new jsPDF({
+	      orientation:"landscape"
+	      });
+	
+	      let headers = [
+	    	  "ID",
+	    	  "Posted By",
+	    	  "User Role",
+	    	  "Property Role",
+	    	  "Property Type",
+	    	  "City",
+	    	  "Project Name",
+	    	  "Flat Type",
+	    	  "Status",
+	    	  "Property Age"
+	    	  ];
+	
+	      let rows = [];
+	
+	      selectedProperties.forEach(prop=>{
+	
+	      let card = document.querySelector(".property-card[data-id='"+prop.id+"']");
+	
+	      if(card){
+	
+	      let values = [];
+	
+	      card.querySelectorAll(".card-row").forEach(row=>{
+	      values.push(row.querySelector("p").innerText.trim());
+	      });
+	
+	      rows.push(values);
+	
+	      }
+	
+	      });
+	
+	      doc.text("Selected Properties",14,15);
+	
+	      doc.autoTable({
+	      head:[headers],
+	      body:rows,
+	      startY:25,
+	      theme:"grid",
+	
+	      styles:{
+	      fontSize:8,
+	      cellPadding:2,
+	      overflow:'linebreak'
+	      },
+	
+	      headStyles:{
+	      fillColor:[0,150,136],
+	      textColor:255
+	      },
+	
+	      columnStyles:{
+	      0:{cellWidth:10},
+	      1:{cellWidth:35},
+	      2:{cellWidth:30},
+	      3:{cellWidth:22},
+	      4:{cellWidth:35},
+	      5:{cellWidth:25},
+	      6:{cellWidth:28},
+	      7:{cellWidth:25},
+	      8:{cellWidth:30},
+	      9:{cellWidth:18},
+	      10:{cellWidth:20}
+	      }
+	
+	      });
+	
+	      doc.save("properties.pdf");
+	
+	      }
+	
+	
+	      /* PRINT */
+	
+	      else if(type === "print"){
+	
+	      let html = "<h2>Selected Properties</h2>";
+	
+	      exportData.forEach(row=>{
+	
+	      html += "<table border='1' cellpadding='8' cellspacing='0' style='margin-bottom:20px'>";
+	
+	      Object.keys(row).forEach(key=>{
+	      html += "<tr><th>"+key+"</th><td>"+row[key]+"</td></tr>";
+	      });
+	
+	      html += "</table>";
+	
+	      });
+	
+	      let printWindow = window.open("","","width=900,height=700");
+	
+	      printWindow.document.write(html);
+	      printWindow.document.close();
+	      printWindow.print();
+	
+	      }
+	
+	      }
+	
+	
+	      /* CLOSE POPUP */
+	
+	      function closeExportPopup(){
+	      document.getElementById("exportPopup").style.display = "none";
+	      }
+	
+	
+	      /* SELECT ALL */
+	
+	      document.getElementById("selectAll").addEventListener("change", function(){
+	
+	      let rowCheckboxes = document.querySelectorAll(".rowCheckbox");
+	
+	      rowCheckboxes.forEach(cb=>{
+	      cb.checked = this.checked;
+	      });
+	
+	      });
+      </script>
+      <!--=============== MAIN JS ===============-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+      <script th:src="@{/assets/js/main.js}"></script>
+
+   </body>
+</html>

@@ -1,0 +1,1064 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+	<title>Admin Dashboard</title>
+	<meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+	<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900">
+	<link rel="stylesheet" href="../assets/css/line-awesome.min.css">
+	<link rel="stylesheet" href="../assets/css/ready.css">
+	<link rel="stylesheet" href="../assets/css/demo.css">
+	<link rel="stylesheet" href="../assets/css/adminform.css">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+                                                                
+</head>
+<body>
+	<div class="wrapper">
+		<div class="main-header">
+			
+			<nav class="navbar navbar-header navbar-expand-lg">
+				<div class="container-fluid">
+					<form class="navbar-left navbar-form nav-search mr-md-3" action="">
+						<div class="input-group" style="margin-left:54px;">
+							<input type="text" placeholder="Search ..." class="form-control">
+							<div class="input-group-append">
+								<span class="input-group-text"><i class="la la-search search-icon"></i></span>
+							</div>
+						</div>
+					</form>
+					<ul class="navbar-nav topbar-nav ml-md-auto align-items-center">
+
+				<li class="nav-item dropdown hidden-caret"
+				    id="adminNotificationWrapper"
+				    th:if="${session.admin != null}"
+				    th:attr="data-admin-id=${session.admin.id}">
+				
+				    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">
+				        <i class="la la-bell"></i>
+				        <span class="notifi-badge" id="notificationCount">0</span>
+				    </a>
+				    
+				    <div class="dropdown-menu" id="notificationDropdown">
+				        <div class="empty">No notifications</div>
+				    </div>
+                </li>
+    <li class="nav-item dropdown">
+							<a class="dropdown-toggle profile-pic" data-toggle="dropdown" href="#">
+								<td class="photo">
+							    <img th:if="${admin.image == null}"
+							         src="/images/default-user.png"
+							         style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+							    <img th:if="${admin.image != null}"
+							         th:src="|data:image/jpeg;base64,${admin.image}|"
+							         alt="Photo"
+							         style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+							
+							</td>
+
+
+								
+								<span th:text="${session.admin.name}">Kalpesh Super Admin</span>
+							</a>
+							<ul class="dropdown-menu dropdown-user">
+								<li>
+									<div class="user-box">
+										
+										<div class="u-text">
+											<h4 th:text="${session.admin.name}">Kalpesh Super Admin</h4>
+											<p class="text-muted" th:text="${session.admin.email}">admin@example.com</p>
+											<a href="profile.html" class="btn btn-rounded btn-danger btn-sm">View Profile</a> check this
+										</div>
+									</div>
+								</li>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="#"><i class="ti-user"></i> My Profile</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" href="#"><i class="ti-settings"></i> Account Setting</a>
+								<div class="dropdown-divider"></div>
+								<a class="dropdown-item" th:href="@{/admin/logout}"><i class="fa fa-power-off"></i> Logout</a>
+							</ul>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</div>
+		<button class="hamburger-btn">
+		    <i class="la la-bars"></i>
+		</button>
+		SIDEBAR
+		<div class="sidebar">
+		<div class="logo-header">
+				<a th:href="@{'/admindashboard'}" class="logo">Ready Dashboard</a>
+			</div>
+			<div class="scrollbar-inner sidebar-wrapper">
+				<div class="user">
+					<td class="photo">
+					    <img th:if="${admin.image == null}"
+					         src="/images/default-user.png"
+					         style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+					    <img th:if="${admin.image != null}"
+					         th:src="|data:image/jpeg;base64,${admin.image}|"
+					         alt="Photo"
+					         style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+					</td>
+
+
+					<div class="info">
+						<a data-toggle="collapse" href="#collapseExample" aria-expanded="true">
+							<span th:text="${session.admin.name}" >Kalpesh Super Admin</span>
+							<span class="user-level" th:text="${session.admin.role}">Administrator</span>
+							<span class="caret"></span>
+						</a>
+						<div class="clearfix"></div>
+						<div class="collapse in" id="collapseExample" aria-expanded="true">
+							<ul class="nav">
+								<li><a href="#profile"><span class="link-collapse">My Profile</span></a></li>
+								<li><a href="#edit"><span class="link-collapse">Edit Profile</span></a></li>
+								<li><a href="#settings"><span class="link-collapse">Settings</span></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<ul class="nav">
+					<li class="nav-item"><a href="#" id="dashboardLink"><i class="la la-dashboard"></i><p>Dashboard</p></a></li>
+					<li class="nav-item"><a href="#" id="propertyLink"><i class="bi bi-house"></i><p>Properties</p><span class="badge badge-count" th:text="${totalProperties}">14</span></a></li>
+					<li class="nav-item"><a href="#" id="userLink"><i class="la la-user"></i><p>Users</p><span class="badge badge-count" th:text="${totalUsers}">14</span></a></li>
+					<li class="nav-item"><a href="#" id="agentLink"><i class="la la-user"></i><p>Agents</p><span class="badge badge-count" th:text="${totalAgents}">14</span></a></li>
+					<li class="nav-item"><a href="#" id="buyerLink"><i class="la la-users"></i><p>Buyers/Owners</p><span class="badge badge-count" th:text="${totalBuyers}">50</span></a></li>
+					<li class="nav-item"><a href="#" id="builderLink"><i class="la la-building"></i><p>Builders</p><span class="badge badge-count" th:text="${totalBuilders}">6</span></a></li>
+					<li class="nav-item" th:if="${session.admin.role == 'Super Admin'}">
+						<a href="#" id="adminRoleLink">
+						<i class="la la-user"></i>
+						<p>Admin Roles</p>
+						<span class="badge badge-count" th:text="${totalAdmins}">6</span>
+						</a>
+					</li>
+		       
+		        <li class="nav-item" th:if="${session.admin.role == 'Super Admin'}">
+						<a href="#" id="cmsLink">
+						<i class="la la-edit"></i>
+						<p>CMS</p>
+						<span class="badge badge-count" th:text="${totalAdmins}">6</span>
+						</a>
+					</li>
+
+				</ul>
+			</div>
+		</div>
+
+		MAIN PANEL
+		<div class="main-panel">
+
+			DASHBOARD
+			<div class="content" id="dashboardContent">
+				<div class="container-fluid">
+					<h4 class="page-title">Dashboard</h4>
+					<div class="row" >
+					<div class="col-md-3">
+						<div class="card card-stats bg-light">
+							<div class="card-body">
+								<div class="row" style="padding:15px 15px;">
+									<div class="col-5 text-center"><i class="bi bi-house icon-big"></i></div>
+									<div class="col-7 d-flex align-items-center">
+										<div><p class="card-category">Properties</p><h4 class="card-title" th:text="${totalProperties}">1,294</h4></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						</div>
+						<div class="col-md-3">
+						<div class="card card-stats ">
+							<div class="card-body">
+								<div class="row" style="padding:15px 15px;">
+									<div class="col-5 text-center"><i class="la la-user icon-big"></i></div>
+									<div class="col-7 d-flex align-items-center">
+										<div><p class="card-category">Users</p><h4 class="card-title" th:text="${totalUsers}">1,294</h4></div>
+									</div>
+								</div>
+							</div>
+						</div>
+						</div>
+						<div class="col-md-3">
+							<div class="card card-stats bg-light">
+								<div class="card-body">
+									<div class="row" style="padding:15px 15px;">
+										<div class="col-5 text-center"><i class="la la-user icon-big"></i></div>
+										<div class="col-7 d-flex align-items-center">
+											<div><p class="card-category">Agents</p><h4 class="card-title" th:text="${totalAgents}">1,294</h4></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-3">
+							<div class="card card-stats ">
+								<div class="card-body">
+									<div class="row" style="padding:15px 15px;">
+										<div class="col-5 text-center"><i class="la la-users icon-big"></i></div>
+										<div class="col-7 d-flex align-items-center">
+											<div><p class="card-category">Buyers</p><h4 class="card-title" th:text="${totalBuyers}">3,240</h4></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-3">
+							<div class="card card-stats bg-light">
+								<div class="card-body">
+									<div class="row" style="padding:15px 15px;">
+										<div class="col-5 text-center"><i class="la la-building icon-big"></i></div>
+										<div class="col-7 d-flex align-items-center">
+											<div><p class="card-category">Builders</p><h4 class="card-title" th:text="${totalBuilders}">602</h4></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-3">
+							<div class="card card-stats">
+								<div class="card-body">
+									<div class="row" style="padding:15px 15px;">
+										<div class="col-5 text-center"><i class="la la-check-circle icon-big"></i></div>
+										<div class="col-7 d-flex align-items-center">
+											<div><p class="card-category">Admin Roles</p><h4 class="card-title" th:text="${totalAdmins}">576</h4></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-md-3">
+							<div class="card card-stats">
+								<div class="card-body">
+									<div class="row" style="padding:15px 15px;">
+										<div class="col-5 text-center"><i class="la la-folder-open icon-big"  ></i></div>
+										<div class="col-7 d-flex align-items-center">
+											<div><p class="card-category">CMS</p><h4 class="card-title" ></h4></div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			TABLES
+			<div class="content" id="tablesSection" style="display:none;">
+				<div class="container-fluid">
+					<h4 class="page-title" id="tableTitle">Table</h4>
+			PROPERTIES TABLE
+	<div class="" id="propertyTable">		
+		<div class="page-header">
+	    
+	  </div> 
+	
+	  <div class="controls"> demo.css
+	    <div class="search">
+	      <i class="bi bi-search" style="color:var(--muted)"></i>
+	      <input id="searchInput" type="search" placeholder="Search by Propertyrole, Apt, type..." oninput="refreshTable()" />
+	      <button class="page-btn" onclick="clearFilters()" title="Clear filters & search">Clear</button>
+	    </div>
+	
+	    <select id="statusFilter" onchange="refreshTable()">
+	      <option value="">All Status</option>
+	      <option value="APPROVED">Approved</option>
+	      <option value="REJECTED">Rejected</option>
+	      <option value="PENDING">Pending</option>
+	    </select>
+	
+	    <select id="roleFilter" onchange="refreshTable()">
+	      <option value="">All Roles</option>
+	      <option value="Sell">Sell</option>
+	      <option value="Rent / Lease">Rent / Lease</option>
+	      add other roles as needed
+	    </select>
+	
+	    <select id="pageSize" onchange="changePageSize()" style="margin-left:auto;">
+	      <option value="5">5 / page</option>
+	      <option value="10" selected>10 / page</option>
+	      <option value="20">20 / page</option>
+	      <option value="50">50 / page</option>
+	    </select>
+	  </div>
+	
+	  <div class="table-wrap">
+	    <table class="table-modern" id="dataTable">
+	      <thead>
+	        <tr>
+	          <th class="col-id sortable" onclick="sortBy('id')">ID <span id="si-id" class="sort-ind"></span></th>
+	          <th class="col-name sortable" onclick="sortBy('propertyRole')">Property Role <span id="si-propertyRole" class="sort-ind"></span></th>
+	          <th class="sortable" onclick="sortBy('residentialType')">Residential Type <span id="si-residentialType" class="sort-ind"></span></th>
+	          <th class="sortable" onclick="sortBy('commercialType')">Commercial Type <span id="si-commercialType" class="sort-ind"></span></th>
+	          <th class="sortable" onclick="sortBy('apartmentName')">Apartment Name <span id="si-apartmentName" class="sort-ind"></span></th>
+	          <th class="sortable" onclick="sortBy('status')">Status <span id="si-status" class="sort-ind"></span></th>
+	          <th class="col-actions">Actions</th>
+	        </tr>
+	      </thead>
+	
+	      <tbody id="tableBody">
+	       
+	       <tr th:each="agent : ${agents}">
+	    <td class="col-id" th:text="${agent.id}">1</td>
+	    <td th:text="${agent.prop_role}">Sell</td>
+	    <td th:text="${agent.resiType}">Flat/Apartment</td>
+	    <td th:text="${agent.comm_type}">-</td>
+	    <td th:text="${agent.app_name}">Apartment name</td>
+	    <td>
+	      <span th:classappend="${agent.approvalStatus == T(com.magic.domain.Agent.Status).APPROVED} ? 'badge approved' : 
+	                             (${agent.approvalStatus == T(com.magic.domain.Agent.Status).REJECTED} ? 'badge rejected' : 'badge pending')"
+	            th:text="${agent.approvalStatus}">PENDING</span>
+	    </td>
+	    <td class="col-actions" style="display:flex; justify-content:flex-end; gap:6px;">
+	      <a th:href="@{/propertyowner/{id}(id=${agent.id})}" class="icon-btn icon-view" title="View">
+	        <i class="bi bi-eye"></i>
+	      </a>
+	
+	<form th:if="${agent.approvalStatus != null and agent.approvalStatus.name() == 'PENDING'}"
+	      th:action="@{/admin/agent/approve/{id}(id=${agent.id})}" method="post" style="display:inline; padding-top:4px;">
+	  <button type="submit" class="icon-btn icon-approve" title="Approve" onclick="return confirm('Approve this listing?')" >
+	    <i class="fas fa-check-circle"></i>
+	  </button>
+	</form>
+
+
+	 <button type="button" class="icon-btn icon-reject"  data-id="${agent.id}"  title="Reject">
+    <i class="fas fa-times-circle"></i>
+</button>
+
+	
+	      DELETE form
+	      <form th:action="@{/admin/agent/delete/{id}(id=${agent.id})}" method="get" style="display:inline" onclick ="return swalpropDelete(event, this);">
+	        <button type="submit" class="icon-btn icon-delete" id="propertydelete" title="Delete"> 
+	          <i class="bi bi-trash"></i>
+	        </button>
+	      </form>  
+	    </td> ready.min.js
+	</tr>
+	
+	      </tbody>
+	    </table>
+	  </div>
+	
+	  <div class="pager">
+	    <div class="pages" id="paginationControls"></div>
+	    <div style="color:var(--muted); font-size:13px;">
+	      Showing <span id="showingRange">0</span> of <span id="totalCount">0</span>
+	    </div>
+	  </div>
+  </div>
+				
+				
+		<div id="userTable">
+		  <div class="controls">
+		  <div class="search">
+		    <i class="bi bi-search" style="color:var(--muted)"></i>
+		    <input id="userSearchInput" type="search" placeholder="Search by Role, Name, Email..." oninput="user_refreshTable('user')" />
+		    <button class="page-btn" onclick="user_clearFilters('user')">Clear</button>
+		    </div>
+		
+		    <select id="userStatusFilter" onchange="user_refreshTable('user')">
+		      <option value="">All Status</option>
+		      <option value="Active">Active</option>
+		      <option value="Deactive">Deactive</option>
+		    </select>
+		
+		    <select id="userRoleFilter" onchange="user_refreshTable('user')">
+		      <option value="">All Roles</option>
+		      <option value="Buyer/Owner/Tenant">Buyer/Owner/Tenant</option>
+		      <option value="Agent">Agent</option>
+		      <option value="Builder">Builder</option>
+		    </select>
+		
+		    <select id="userPageSize" onchange="user_changePageSize('user')" style="margin-left:auto;">
+		      <option value="5">5 / page</option>
+		      <option value="10" selected>10 / page</option>
+		      <option value="20">20 / page</option>
+		      <option value="50">50 / page</option>
+		    </select>
+		  </div>
+		
+		  <div class="table-wrap">
+		    <table class="table-modern-t" id="userDataTable">
+		      <thead>
+		        
+		        <tr>
+			          <th class="col-id sortable" onclick="user_sortBy('user', 'id')">ID <span id="si-id" class="sort-ind"></span></th>
+			          <th class="col-name-n sortable" onclick="user_sortBy('user', 'role')">Role <span id="si-UserRole" class="sort-ind"></span></th>
+			          <th class="sortable" onclick="user_sortBy('user', 'name')">Name<span id="si-UserName" class="sort-ind"></span></th>
+			          <th class="sortable" onclick="user_sortBy('user', 'email')">Email<span id="si-UserEmail" class="sort-ind"></span></th>
+			          <th class="sortable" onclick="user_sortBy('user', 'mnum')">Mobile<span id="si-UserMobile" class="sort-ind"></span></th>
+			          <th class="sortable" onclick="user_sortBy('user', 'active')">Status <span id="si-UserStatus" class="sort-ind"></span></th>
+		              <th class="sortable" onclick="user_sortBy('user', 'verified')">Verified <span id="si-UserVerified" class="sort-ind"></span></th>
+			          <th class="col-actions">Actions</th>
+			        </tr>
+		      </thead>
+		      <tbody id="userBody">
+		        <tr th:each="u : ${users}">
+		          <td class="col-id" th:text="${u.id}">1</td>
+		          <td th:text="${u.role}">Buyer/Owner/Tenant</td>
+		          <td th:text="${u.name}">Kalpesh Shekhar Kshirsagar</td>
+		          <td th:text="${u.email}">adityakorale2@gamil.com</td>
+		          <td th:text="${u.mnum}">7218141627</td>
+		          <td th:text="${u.active}">Active</td>
+		          <td><span th:text="${u.verified ? 'Yes' : 'No'}" th:classappend="${u.verified ? 'text-success' : 'text-danger'}"></span></td>
+		          <td>
+		            <a th:href="@{'/admin/delete/' + ${u.id}}" class="btn  btn-md" onclick="return swaluserDelete(event, this);">
+		              <i class="bi bi-trash"></i>
+		            </a>
+		          </td>   
+		        </tr>
+		      </tbody>
+		    </table>
+		  </div>
+		
+		  <div class="pager">
+		    <div id="userPaginationControls" class="pages"></div>
+		    <div style="color:var(--muted); font-size:13px;">
+		      Showing <span id="userShowingRange">0</span> of <span id="userTotalCount">0</span>
+		    </div>
+		  </div>
+		</div>
+		
+						
+						
+							AGENT TABLE
+			<div id="agentTable">
+		
+				<div class="controls">
+				  <div class="search">
+				    <i class="bi bi-search"></i>
+				    <input type="search" id="agentsearchInput" placeholder="Search agent..." oninput="agent_refreshTable()">
+				     <button class="page-btn" onclick="agent_clearFilters()">Clear</button>
+				  </div>
+				
+				  <select id="agentstatusFilter" onchange="agent_refreshTable()">
+				    <option value="">All Status</option>
+				    <option value="ACTIVE">Active</option>
+				    <option value="DEACTIVE">Deactive</option>
+				  </select>
+				
+				  <select id="agentpageSize" onchange="agent_changePageSize()" style="margin-left:auto;">
+				    <option value="5">5 / page</option>
+				    <option value="10" selected>10 / page</option>
+				    <option value="20">20 / page</option>
+				  </select>
+				</div>
+				
+				
+				<div class="table-wrap">
+				<table>
+				<thead>
+				<tr>
+				  <th>ID</th>
+				  <th>Name</th>
+				  <th>Email</th>
+				  <th>Mobile</th>
+				  <th>Status</th>
+				  <th>Actions</th>
+				</tr>
+				</thead>
+				
+				<tbody id="agentBody">
+            <tr th:each="agent : ${agents}">
+            <td th:text="${agent.id}"></td>
+            <td th:text="${agent.user.name}"></td>
+            <td th:text="${agent.user.email}"></td>
+            <td th:text="${agent.user.mnum}"></td>
+            <td th:text="${agent.user.active}"></td>
+    <td>
+        <a th:href="@{'/admin/agent/delete/' + ${agent.id}}"
+           class="btn btn-md"
+           onclick="return swalagentDelete(event, this);">
+            <i class="bi bi-trash"></i>
+        </a>
+    </td>
+</tr>
+</tbody>
+
+
+
+				</table>
+				</div>
+				
+				<div class="pager">
+				  <div id="agentPaginationControls"></div>
+				  <div>
+				    Showing <span id="agentShowingRange">0</span> of <span id="agentTotalCount">0</span>
+				  </div>
+				</div>
+		   </div> 
+		
+							BUYER TABLE
+								<div id="buyerTable" >	
+						<div class="controls">
+						  <div class="search">
+						    <i class="bi bi-search"></i>
+						    <input type="search" id="buyersearchInput" placeholder="Search Buyer..." oninput="buyer_refreshTable()">
+						     <button class="page-btn" onclick="buyer_clearFilters()">Clear</button>
+						  </div>
+						
+						  <select id="buyerstatusFilter" onchange="buyer_refreshTable()">
+						    <option value="">All Status</option>
+						    <option value="ACTIVE">Active</option>
+						    <option value="DEACTIVE">Deactive</option>
+						  </select>
+						
+						  <select id="buyerpageSize" onchange="buyer_changePageSize()" style="margin-left:auto;">
+						    <option value="5">5 / page</option>
+						    <option value="10" selected>10 / page</option>
+						    <option value="20">20 / page</option>
+						  </select>
+						</div>
+						
+						
+						<div class="table-wrap">
+						<table>
+						<thead>
+						<tr>
+						  <th>ID</th>
+						  <th>Name</th>
+						  <th>Email</th>
+						  <th>Mobile</th>
+						  <th>Status</th>
+						  <th>Actions</th>
+						</tr>
+						</thead>
+						
+						<tbody id="buyerBody">
+						Thymeleaf fallback
+						<tr >
+						  <td >1</td>
+						  <td >Agent Name</td>
+						  <td >agent@mail.com</td>
+						  <td >9999999999</td>
+						  <td >ACTIVE</td>
+						  <td>
+						    <a 
+						       class="icon-btn icon-delete"
+						       onclick="return swalbuyerDelete(event,this);">
+						      <i class="bi bi-trash"></i>
+						    </a>
+						  </td>
+						</tr>
+						</tbody>
+						</table>
+						</div>
+						
+						<div class="pager">
+						  <div id="buyerPaginationControls"></div>
+						  <div>
+						    Showing <span id="buyerShowingRange">0</span> of <span id="buyerTotalCount">0</span>
+						  </div>
+						</div>
+		   </div>
+							BUILDER TABLE
+							<div id="builderTable" >
+				<div class="controls">
+				  <div class="search">
+				    <i class="bi bi-search"></i>
+				    <input type="search" id="buildersearchInput" placeholder="Search Builder..." oninput="builder_refreshTable()">
+				     <button class="page-btn" onclick="builder_clearFilters()">Clear</button>
+				  </div>
+				
+				  <select id="builderstatusFilter" onchange="builder_refreshTable()">
+				    <option value="">All Status</option>
+				    <option value="ACTIVE">Active</option>
+				    <option value="DEACTIVE">Deactive</option>
+				  </select>
+				
+				  <select id="builderpageSize" onchange="builder_changePageSize()" style="margin-left:auto;">
+				    <option value="5">5 / page</option>
+				    <option value="10" selected>10 / page</option>
+				    <option value="20">20 / page</option>
+				  </select>
+				</div>
+				
+				
+				<div class="table-wrap">
+				<table>
+				<thead>
+				<tr>
+				  <th>ID</th>
+				  <th>Name</th>
+				  <th>Email</th>
+				  <th>Mobile</th>
+				  <th>Status</th>
+				  <th>Actions</th>
+				</tr>
+				</thead>
+				
+				<tbody id="builderBody">
+				Thymeleaf fallback
+				<tr >
+				  <td >1</td>
+				  <td >Agent Name</td>
+				  <td >agent@mail.com</td>
+				  <td >9999999999</td>
+				  <td>ACTIVE</td>
+				  <td>
+				    <a 
+				       class="icon-btn icon-delete"
+				       onclick="return swalbuilderDelete(event,this);">
+				      <i class="bi bi-trash"></i>
+				    </a>
+				  </td>
+				</tr>
+				</tbody>
+				</table>
+				</div>
+				
+				<div class="pager">
+				  <div id="builderPaginationControls"></div>
+				  <div>
+				    Showing <span id="builderShowingRange">0</span> of <span id="builderTotalCount">0</span>
+				  </div>
+				</div>
+			</div>
+			
+			cms form
+			<div class="container mt-5" id="cmsfrom">
+            <div class="card shadow p-4">
+            <h3 class="mb-4 text-center">Homepage CMS</h3>
+        
+
+             SUCCESS MESSAGE
+            <div th:if="${message}" class="alert alert-success text-center">
+            <span th:text="${message}"></span>
+            </div>
+
+            <form th:action="@{/admin/admindashboard/update}"
+             method="post"
+             enctype="multipart/form-data">
+      
+               <input type="hidden" name="id" th:value="${cmsAdmin.id}"/>
+
+            CAPTION
+                <div class="mb-3">
+                <label class="form-label">Caption</label>
+                <input type="text"
+                 name="cmsCaption"
+                 th:value="${cmsAdmin.cms_caption}"
+                  class="form-control"
+                  placeholder="Enter caption">
+                </div>
+
+             
+            
+             <div class="mb-3">
+             <label class="form-label">Banner Images (Carousel)</label>
+             <input type="file"
+              name="files"
+              class="form-control"
+             accept="image/*"
+              multiple
+             onchange="previewImages(event)">
+           </div>
+
+
+          <div class="mb-3 text-center" id="previewContainer">
+          <img th:each="img : ${#strings.arraySplit(cmsAdmin.banner_image, ',')}"
+              th:if="${cmsAdmin.banner_image != null}"
+              th:src="'data:image/jpeg;base64,' + ${img}"
+              class="img-thumbnail m-1"
+             style="max-width:140px;">
+         </div>
+             
+            
+            HEADER IMAGE
+        <div class="mb-3">
+        <label class="form-label">Header Festival Image</label>
+           <input type="file"
+           name="headerFile"
+           class="form-control"
+           accept="image/*"
+           onchange="previewHeader(event)">
+         </div>
+
+        <label>Header Start Date</label>
+        <input type="date" name="headerStartDate"
+       th:value="${cmsAdmin.headerStartDate}">
+
+         <label>Header End Date</label>
+        <input type="date" name="headerEndDate"
+       th:value="${cmsAdmin.headerEndDate}">
+
+         HEADER PREVIEW
+         <img id="previewHeaderImg"
+          th:if="${cmsAdmin.header_img != null}"
+           th:src="'data:image/jpeg;base64,' + ${cmsAdmin.header_img}"
+          class="img-thumbnail"
+           style="max-width:120px;">
+         <br>
+     
+      <label class="form-label">Because you searched Nashik Cards Tittle</label>
+     <input type="text" name="card1Text" class="form-control" placeholder="Card 1 Text">
+     <br>
+     <input type="text" name="card2Text" class="form-control" placeholder="Card 2 Text">
+     <br>
+     <input type="text" name="card3Text" class="form-control" placeholder="Card 3 Text">
+     <br>
+      <input type="text" name="card4Text" class="form-control" placeholder="Card 4 Text">
+     
+     <br>
+     
+    <h4>Property Services</h4>
+    
+     <h5>Card 1</h5>
+<input type="file" name="card1ImageFile" class="form-control mb-2" >
+<input type="text" name="card1Title" class="form-control mb-2" placeholder="Title" th:value="${cmsAdmin.card1Title}"> 
+<textarea name="card1Desc" class="form-control mb-3" placeholder="Description" th:text="${cmsAdmin.card1Desc}"></textarea>
+
+<h5>Card 2</h5>
+<input type="file" name="card2ImageFile" class="form-control mb-2">
+<input type="text" name="card2Title" class="form-control mb-2" placeholder="Title" th:value="${cmsAdmin.card2Title}">
+<textarea name="card2Desc" class="form-control mb-3" placeholder="Description" th:text="${cmsAdmin.card2Desc}"></textarea>
+
+
+<div class="row mb-3 text-center">
+
+  Card 1 Preview
+  <div class="col-md-6">
+   
+
+    <img th:if="${cmsAdmin.card1Image != null}"
+       th:src="'data:image/jpeg;base64,' + cmsAdmin.card1Image"
+       class="img-thumbnail mb-2"
+       style="max-width:160px;"
+       alt="Card 1">
+
+
+    <h6 th:text="${cmsAdmin.card1Title}">Title</h6>
+    <p th:text="${cmsAdmin.card1Desc}">Description</p>
+  </div>
+
+  Card 2 Preview
+  <div class="col-md-6">
+   
+
+    <img th:if="${cmsAdmin.card2Image != null}"
+       th:src="'data:image/jpeg;base64,' + cmsAdmin.card2Image"
+       class="img-thumbnail mb-2"
+       style="max-width:160px;"
+       alt="Card 2">
+
+    <h6 th:text="${cmsAdmin.card2Title}">Title</h6>
+    <p th:text="${cmsAdmin.card2Desc}">Description</p>
+  </div>
+
+</div>
+
+<h4>Industry Insights</h4>
+
+<div th:each="i : ${#numbers.sequence(0,4)}">
+  <input name="industryTitle[]" 
+         class="form-control mb-2" 
+         placeholder="Title"
+         th:value="${industry != null and industry.size() > i ? industry[i].title : ''}">
+
+  <select name="industryType[]" class="form-control mb-2">
+    <option value="video"
+            th:selected="${industry != null and industry.size() > i and industry[i].type == 'video'}">
+      Video
+    </option>
+    <option value="article"
+            th:selected="${industry != null and industry.size() > i and industry[i].type == 'article'}">
+      Article
+    </option>
+  </select>
+</div>
+
+
+<h4>Legal Updates</h4>
+
+<div th:each="i : ${#numbers.sequence(0,1)}">
+  <input name="legalTitle[]" 
+         class="form-control mb-2" 
+         placeholder="Title"
+         th:value="${legal != null and legal.size() > i ? legal[i].title : ''}">
+
+  <select name="legalType[]" class="form-control mb-2">
+    <option value="video"
+            th:selected="${legal != null and legal.size() > i and legal[i].type == 'video'}">
+      Video
+    </option>
+    <option value="article"
+            th:selected="${legal != null and legal.size() > i and legal[i].type == 'article'}">
+      Article
+    </option>
+  </select>
+</div>
+
+
+  
+            BUTTONS
+            <div class="text-center">
+                <button class="btn btn-success px-4">Save Changes</button>
+               <a href="/admindashboard" class="btn btn-secondary px-4 ms-2">Reset</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+			
+			
+							
+		</div>
+	</div>
+
+			
+			
+		<div class="content" id="adminRoleSection" style="display:none;">	 domo css
+				
+				<div class="main d-flex">
+					<h4 class="page-title">Admin Roles</h4>
+					<button class="btn btn-primary btn-sm " style="margin-left:auto;" id="addAdminBtn">Add New Admin</button>
+				</div>
+				
+				<div class="controls">
+				  <div class="search">
+				    <i class="bi bi-search"></i>
+				    <input type="search" id="adminsearchInput" placeholder="Search admin..." oninput="admin_refreshTable()">
+				    <button class="page-btn" onclick="admin_clearFilters()">Clear</button>
+				  </div>
+				
+				  <select id="adminroleFilter" onchange="admin_refreshTable()">
+				    <option value="">All Roles</option>
+				    <option value="SUPER ADMIN">Super Admin</option>
+				    <option value="SUB ADMIN">Sub Admin</option>
+				    <option value="STAFF ADMIN">Staff Admin</option>
+				   
+				  </select>
+				
+				  <select id="adminstatusFilter" onchange="admin_refreshTable()">
+				    <option value="">All Status</option>
+				    <option value="ACTIVE">Active</option>
+				    <option value="DEACTIVE">Deactive</option>
+				  </select>
+				
+				  <select id="adminpageSize" onchange="admin_changePageSize()" style="margin-left:auto;">
+				    <option value="5">5 / page</option>
+				    <option value="10" selected>10 / page</option>
+				    <option value="20">20 / page</option>
+				  </select>
+				</div>
+				
+				
+				
+				<div class="table-wrap">
+				<table>
+				<thead>
+				<tr>
+				  <th>ID</th>
+				  <th>Role</th>
+				  <th>Name</th>
+				  <th>Email</th>
+				  <th>Mobile</th>
+				  <th>Status</th>
+				  <th>Actions</th>
+				</tr>
+				</thead>
+				
+				<tbody id="adminBody">
+				Thymeleaf fallback
+				<tr th:each="a : ${admins}">
+				  <td th:text="${a.id}">1</td>
+				  <td th:text="${a.role}">ADMIN</td>
+				  <td th:text="${a.name}">Admin Name</td>
+				  <td th:text="${a.email}">admin@mail.com</td>
+				  <td th:text="${a.mnum}">9999999999</td>
+				  <td th:text="${a.active ? 'ACTIVE' : 'DEACTIVE'}">ACTIVE</td>
+				  <td>
+				    <a th:href="@{'/admin/adminedit/' + ${a.id}}" class="icon-btn icon-view">
+				      <i class="bi bi-pencil"></i>
+				    </a>
+				    <a th:href="@{'/admin/admindelete/' + ${a.id}}"
+				       class="icon-btn icon-delete"
+				       onclick="return swaladminDelete(event,this);">
+				      <i class="bi bi-trash"></i>
+				    </a>
+				  </td>
+				</tr>
+				</tbody>
+				</table>
+				</div>
+				
+				<div class="pager">
+				  <div id="adminPaginationControls"></div>
+				  <div>
+				    Showing <span id="adminShowingRange">0</span> of <span id="adminTotalCount">0</span>
+				  </div>
+				</div>
+			</div>
+			
+			 ADD ADMIN SECTION 
+<div class="container mt-5 " style="max-width: 900px; width:100%; margin-bottom:20px; background-color:white;">
+        <div class="admin-body" >
+		<div class="content" id="addAdminSection" style="display:none;">
+    <div class="container-fluid">
+        <section class="a-form" style="height: 930px; ">
+            <h1 class="admin">Add New Admin</h1>
+            <p class="admin">Fill in the details below to create a new admin user.</p>
+
+            <form th:action="@{/admin/save}" th:object="${newAdmin}"  method="post" enctype="multipart/form-data">
+                <p class="admin">Basic Information</p><hr>
+
+                <div class="f1">
+                    <div class="col-md-6">
+                        <label for="fullname" class="form-label">Full Name *</label>
+                        <input type="text" th:field="*{name}" class="form-control" id="fullname" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="mobilenumber" class="form-label">Mobile Number *</label>
+                        <input class="form-control" th:field="*{mnum}" id="mobilenumber" placeholder="Mobile Number" required type="text" pattern="[0-9]{10}" maxlength="10"
+                               title="Please enter a 10-digit contact number" onblur="validateMobileNo()" oninput="removeError()"/>
+                    </div>
+                </div>
+
+                <div class="f2">
+                    <div class="col-md-6">
+                        <label for="Email" class="form-label">Email Address *</label>
+                        <input type="email" th:field="*{email}" class="form-control" id="Email" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="designation" class="form-label">Designation *</label>
+                        <input type="text" th:field="*{designation}" class="form-control" id="designation" required>
+                    </div>
+                </div>
+
+                <p class="admin" style="margin-top:10px">Security</p><hr>
+                <div class="f3">
+                    <div class="col-md-6">
+                        <label for="Password" class="form-label">Password *</label>
+                        <input type="password" th:field="*{password}" class="form-control" id="password" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="inputPassword4" class="form-label">Confirm Password *</label>
+                        <input type="password" class="form-control" id="inputPassword4" required>
+                    </div>
+                </div>
+
+                <p class="admin" style="margin-top:10px">Role & Profile</p><hr>
+                            <div class="f4 d-flex">
+                                <div class="role" style="margin-left:15px;">
+                                    <label for="role" class="form-label">Role *</label>
+                                    <select class="form-select" th:field="*{role}" required>
+                                        <option value="">Select a role</option>
+                                        <option value="Sub Admin">Sub Admin</option>
+                                        <option value="Staff Admin">Staff Admin</option>
+                                        <option value="THREE">Three</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="formFile" class="form-label">Profile Picture</label>
+                                    <input type="file" name="imageFile" class="form-control" id="formFile" accept=".jpg,.jpeg,.png">
+        
+                                </div>
+                            </div>
+
+                <p class="admin" style="margin-top:10px">Address</p><hr>
+                <div class="f5">
+                    <div class="col-md-12">
+                        <label for="Address" class="form-label">Address *</label>
+                        <input type="text" th:field="*{address}" class="form-control" id="Address" required>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="btng">
+                    <button type="button" class="btn btn-light" id="cancelAddAdmin">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Admin</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+</div>
+</div>
+
+		
+
+		</div>
+	</div>
+
+	SCRIPTS
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+	<script src="../assets/js/core/jquery.3.2.1.min.js"></script>
+	<script src="../assets/js/core/popper.min.js"></script>
+	<script src="../assets/js/core/bootstrap.min.js"></script>
+	<script src="../assets/js/ready.min.js"></script>
+	
+	
+	<script th:inline="javascript">
+    var adminId = /*[[${session.admin != null ? session.admin.id : 0}]]*/ 0;
+    var userId  = /*[[${session.user != null ? session.user.id : 0}]]*/ 0;
+</script>
+	
+	
+	<script src="../assets/js/admindash.js"></script>
+	
+	
+	
+
+Reject Reason Popup
+
+<div id="rejectPopup" class="reject-popup hidden">
+
+    <div class="reject-box">
+        <h5>Reject Reason</h5>
+
+        <textarea id="rejectReason"
+
+                  placeholder="Enter Your Reject Reason"></textarea>
+
+        <div class="actions">
+            <button type="button" onclick="closeRejectPopup()">Cancel</button>
+
+            <button type="button"
+                    class="danger"
+                    onclick="submitRejectReason()">
+                Submit
+            </button>
+
+        </div>
+    </div>
+</div>
+<script>
+/* function previewImage(event) {
+    const img = document.getElementById('previewImg');
+    img.style.display = "block";
+    img.src = URL.createObjectURL(event.target.files[0]);
+} */
+
+function previewImages(event) {
+    const container = document.getElementById('previewContainer');
+    container.innerHTML = "";
+
+    for (let file of event.target.files) {
+        const img = document.createElement("img");
+        img.className = "img-thumbnail m-1";
+        img.style.maxWidth = "140px";
+        img.src = URL.createObjectURL(file);
+        container.appendChild(img);
+    }
+}
+
+function previewHeader(event) {
+    const img = document.getElementById('previewHeaderImg');
+    img.style.display = "block";
+    img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+
+</script>
+
+</body>
+</html> -->

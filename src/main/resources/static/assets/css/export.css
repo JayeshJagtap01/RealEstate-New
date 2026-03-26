@@ -1,0 +1,139 @@
+.admin-export-wrapper, 
+.user-export-wrapper,
+.builder-export-wrapper, 
+.export-popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.45);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.admin-export-container, 
+.user-export-container, 
+.builder-export-container, 
+.export-box{
+background:#fff;
+width:750px;
+max-height:90vh;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+padding:20px;
+overflow-y:auto; 
+}
+
+.admin-export-header, 
+.user-export-header, 
+.builder-export-header, 
+.export-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.admin-export-header h3, 
+.user-export-header h3, 
+.builder-export-header h3, 
+.export-header h3{
+margin:0;
+font-size:20px;
+}
+
+.admin-export-actions button, 
+.user-export-actions button, 
+.builder-export-actions button, 
+.export-actions button{
+margin-left:6px;
+padding:6px 12px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+background:#000080;
+color:#fff;
+font-size:13px;
+}
+
+.admin-export-actions button:hover, 
+.user-export-actions button:hover, 
+.builder-export-actions button:hover, 
+.export-actions button:hover{
+background:#000080;
+}
+
+.admin-preview-section, 
+.user-preview-section, 
+.builder-preview-section, 
+.preview-card-area{
+margin-top:10px;
+}
+
+.admin-card, 
+.user-card,
+.builder-card, 
+.property-card{
+border:1px solid #ddd;
+border-radius:6px;
+padding:15px;
+margin-bottom:15px;
+background:#fafafa;
+}
+
+.admin-card-row, 
+.user-card-row, 
+.builder-card-row, 
+.card-row{
+display:flex;
+justify-content:space-between;
+padding:6px 0;
+border-bottom:1px solid #eee;
+}
+
+.admin-card-row span, 
+.user-card-row span, 
+.builder-card-row span, 
+.card-row span{
+font-weight:600;
+color:#333;
+}
+
+.admin-card-row p, 
+.user-card-row p, 
+.builder-card-row p, 
+.card-row p{
+margin:0;
+color:#555;
+}
+
+.admin-card-navigation, 
+.user-card-navigation, 
+.builder-card-navigation, 
+.card-buttons{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.admin-card-navigation button, 
+.user-card-navigation button, 
+.builder-card-navigation button, 
+.card-buttons button{
+padding:6px 16px;
+border:none;
+background:#000080;
+color:#fff;
+border-radius:4px;
+cursor:pointer;
+}
+
+.admin-card-navigation button:hover, 
+.user-card-navigation button:hover, 
+.builder-card-navigation button:hover, 
+.card-buttons button:hover{
+background:#000080;
+}

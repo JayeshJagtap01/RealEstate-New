@@ -1,0 +1,120 @@
+ body {
+      background: #f8fafb;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .main {
+      background: #fff;
+      padding: 36px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(22, 31, 41, 0.06);
+      width: 506px;
+      margin: 50px auto;
+    }
+
+    /* ===== Updated Pill Button Styles ===== */
+    .toggle-pills-rera {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Default look (before click) */
+    .toggle-pills-rera .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: #f5f9ff;
+      color: #091e42;
+      font-size: 14px;
+      padding: 6px 18px;
+      transition: all 0.2s ease-in-out;
+    }
+
+    /* Hover effect */
+    .toggle-pills .btn:hover {
+      background: #eaf3ff;
+    }
+
+    /* Active (clicked) */
+    .toggle-pills input[type="radio"]:checked + label.btn {
+      border-color: #0d6efd;
+      color: #0d6efd;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0, 120, 200, 0.08);
+    }
+
+    textarea {
+      min-height: 100px;
+      width: 100%;
+    }
+
+    h3 {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      color: #091e42;
+      text-align: left;
+    }
+
+    h5 {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: #8993a4;
+      text-align: left;
+    }
+
+    h4 {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      color: #091e42;
+      text-align: left;
+    }
+
+    .contact_details input {
+      height: 25px;
+    }
+
+    .post button {
+      height: 55px;
+      width: 150px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .main {
+        padding: 28px;
+        width: 90%;
+        margin: 30px auto;
+      }
+      h3 {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main {
+        padding: 20px;
+        width: 95%;
+        margin: 20px auto;
+      }
+      h3 {
+        font-size: 20px;
+        line-height: 28px;
+      }
+      textarea,
+      .contact_details input {
+        width: 100%;
+      }
+      .post button {
+        width: 100%;
+      }
+      .toggle-pills-rera {
+        flex-direction: column;
+      }
+      .toggle-pills-rera .btn {
+        width: 100%;
+        text-align: center;
+      }
+    }

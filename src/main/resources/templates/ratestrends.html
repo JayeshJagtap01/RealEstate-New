@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Rates & Trends</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+	
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body{
+            margin:0;
+            font-family:"Segoe UI",sans-serif;
+            background:#f5f9fb;
+        }
+
+        .rates-container{
+            width:1150px;
+            margin:40px auto;
+            background:#fff;
+            border-radius:18px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.1);
+            padding:40px;
+        }
+
+        .title{
+            font-size:28px;
+            font-weight:700;
+            margin-bottom:25px;
+        }
+
+        .search-box{
+            display:flex;
+            gap:15px;
+            margin-bottom:30px;
+        }
+
+        .search-box input{
+            flex:1;
+            padding:14px 16px;
+            font-size:16px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+
+    
+        .search-box button{
+   			 padding:14px 20px;
+             margin-top: 10px;
+   			 border:none;
+   			 border-radius:8px;
+   			 background: rgb(239, 5, 5);
+    		color:#fff;
+    		font-size:16px;
+    		font-weight:600;
+    		cursor:pointer;
+
+    		display:flex;
+   		 	align-items:center;
+    		justify-content:center;
+        }
+
+            
+        
+
+        .filters{
+            display:flex;
+            align-items:center;
+            gap:30px;
+            margin-bottom:30px;
+        }
+
+        /* GRAPH SECTION */
+        .graph-section{
+            background:#fff5f5;
+            border-radius:16px;
+            padding:25px;
+            margin-bottom:40px;
+            border:1px solid #f3caca;
+        }
+
+        .graph-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        }
+
+        .graph-header h5{
+            font-weight:700;
+            margin:0;
+        }
+
+        .legend{
+            display:flex;
+            gap:15px;
+            font-size:14px;
+        }
+
+        .legend span::before{
+            content:'';
+            display:inline-block;
+            width:10px;
+            height:10px;
+            border-radius:50%;
+            margin-right:6px;
+        }
+
+        .kottivakkam::before{background:#9acd32;}
+        .korattur::before{background:#e3b341;}
+        .thoraipakkam::before{background:#8b8be3;}
+        .porur::before{background:#2dd4bf;}
+        .omr::before{background:#ef4444;}
+
+        /* CARDS */
+        .price-card{
+            background:#f9fafb;
+            border-radius:14px;
+            padding:25px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .price{
+            font-size:20px;
+            font-weight:700;
+            color:#059669;
+        }
+
+        .trend{
+            font-size:14px;
+            color:#16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+<div class="rates-container">
+
+    <div class="title">Rates and Trends</div>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input type="text" placeholder="City, Locality, Project">
+        <button>SHOW </button>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <strong>For</strong>
+        <label><input type="radio" name="type" checked> Localities</label>
+        <label><input type="radio" name="type"> Projects</label>
+
+        <select class="form-select w-auto">
+            <option>Flats</option>
+            <option>Villas</option>
+            <option>Plots</option>
+            <option>Office Space</option>
+        </select>
+    </div>
+
+    <!-- GRAPH -->
+    <div class="graph-section">
+        <div class="graph-header">
+            <h5>Average Price Trend (₹ / sq.ft)</h5>
+            <div class="legend">
+                <span class="kottivakkam">Kottivakkam</span>
+                <span class="korattur">Korattur</span>
+                <span class="thoraipakkam">Thoraipakkam</span>
+                <span class="porur">Porur</span>
+                <span class="omr">OMR</span>
+            </div>
+        </div>
+
+        <canvas id="trendChart" height="120"></canvas>
+    </div>
+
+    <!-- TREND CARDS -->
+    <div class="price-card">
+        <div>
+            <h5>Andheri East</h5>
+            <small>Mumbai</small>
+        </div>
+        <div class="text-end">
+            <div class="price">₹ 21,500 / sq.ft</div>
+            <div class="trend"><i class="fa-solid fa-arrow-up"></i> 6.2%</div>
+        </div>
+    </div>
+
+    <div class="price-card">
+        <div>
+            <h5>Borivali West</h5>
+            <small>Mumbai</small>
+        </div>
+        <div class="text-end">
+            <div class="price">₹ 19,800 / sq.ft</div>
+            <div class="trend"><i class="fa-solid fa-arrow-up"></i> 4.8%</div>
+        </div>
+    </div>
+
+	 
+</div>
+
+	 <div th:replace="~{footer :: mainFooter}"></div>
+	 
+<script>
+const ctx = document.getElementById('trendChart');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        datasets: [
+            { label:'Kottivakkam', data:[98000,96000,93000,97000,105000,108000], borderColor:'#9acd32', tension:0.4 },
+            { label:'Korattur', data:[75000,82000,79000,63000,68000,70000], borderColor:'#e3b341', tension:0.4 },
+            { label:'Thoraipakkam', data:[70000,69000,65000,67000,69000,72000], borderColor:'#8b8be3', tension:0.4 },
+            { label:'Porur', data:[60000,62000,58000,65000,62000,66000], borderColor:'#2dd4bf', tension:0.4 },
+            { label:'OMR', data:[41000,43000,41000,42000,39000,41000], borderColor:'#ef4444', tension:0.4 }
+        ]
+    },
+    options:{
+        plugins:{ legend:{ display:false } },
+        scales:{
+            y:{ ticks:{ callback:value=>'₹'+value/1000+'k' } }
+        }
+    }
+});
+</script>
+ 
+
+
+</body>
+</html>

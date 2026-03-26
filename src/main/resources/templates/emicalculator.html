@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+    <style>
+        body{
+            margin:0;
+            font-family: "Segoe UI", sans-serif;
+            background:#f5f9fb;
+        }
+
+        .emi{
+            width:1100px;
+            margin:40px auto;
+            background:#fff;
+            border-radius:18px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.1);
+            display:flex;
+            overflow:hidden;
+        }
+
+        /* LEFT PANEL */
+        .left{
+            width:45%;
+            padding:40px;
+        }
+
+        .logo{
+            font-size:22px;
+            font-weight:700;
+            color:#e11d48;
+            margin-bottom:30px;
+        }
+
+        .field{
+            margin-bottom:25px;
+        }
+
+        .field label{
+            display:block;
+            font-size:14px;
+            color:#555;
+            margin-bottom:6px;
+        }
+
+        .field input, .field select{
+            width:100%;
+            border:none;
+            border-bottom:1px solid #ccc;
+            padding:8px 5px;
+            font-size:16px;
+            outline:none;
+        }
+
+        .radio{
+            display:flex;
+            gap:20px;
+            margin-top:10px;
+        }
+
+        .radio label{
+            font-size:14px;
+        }
+
+        button{
+            width:100%;
+            background:#dc2626;
+            color:#fff;
+            border:none;
+            padding:14px;
+            font-size:16px;
+            border-radius:30px;
+            cursor:pointer;
+            margin-top:30px;
+        }
+
+        /* RIGHT PANEL */
+        .right{
+            width:55%;
+            background:#f0faf8;
+            padding:40px;
+        }
+
+        .result-title{
+            font-size:18px;
+            color:#333;
+            margin-bottom:15px;
+        }
+
+        .result-title span{
+            font-weight:700;
+        }
+
+        .chart-box{
+            display:flex;
+            align-items:center;
+            gap:40px;
+            width: 250px;
+            height: 250px;
+            position: relative;
+        }
+
+        .chart-box canvas {
+            width: 312 !important;
+            height: 312 !important;
+        }
+
+
+        .amounts p{
+            margin:10px ;
+            font-size:15px;
+            width:150px
+        }
+
+        .amounts span{
+            font-weight:700;
+            margin-left: 20px;
+        }
+
+        .rupee::before {
+            content: "₹";
+            margin-right: 2px;
+        }
+
+
+        .bank-box{
+            margin-top:35px;
+        }
+
+        .bank-box h3{
+            font-size:16px;
+            margin-bottom:15px;
+        }
+
+        .banks{
+            display:flex;
+            gap:15px;
+        }
+
+        .bank{
+            background:#fff;
+            padding:15px;
+            border-radius:12px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+            font-size:14px;
+        }
+
+        .actions{
+            margin-top:30px;
+            display:flex;
+            gap:20px;
+        }
+
+        .actions button{
+            width:auto;
+            padding:12px 24px;
+        }
+
+        .secondary{
+            background:#fff;
+            border:1px solid #dc2626;
+            color:#dc2626;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="emi">
+	
+    <!-- LEFT -->
+    <div class="left">
+        <div class="logo">magic<span style="color:#f59e0b;">Loans</span></div>
+
+        <div class="field">
+            <label>Loan Amount</label>
+            <input type="number" id="loan"  placeholder="Enter Loan Amount">
+        </div>
+
+        <div class="field">
+            <label>Loan Tenure</label>
+            <select id="tenure">
+                <option >Select Loan Tenure</option>
+                <option value="5">5 yrs</option>
+                <option value="10">10 yrs</option>
+                <option value="20">20 yrs</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Interest Rate % (p.a.)</label>
+            <input type="number" id="rate" placeholder="Enter Interest Rate">
+        </div>
+
+        <div class="field">
+            <label>Have you finalized your property?</label>
+            <div class="radio">
+                <label><input type="radio" name="prop"> Yes</label>
+                <label><input type="radio" name="prop" checked> No</label>
+            </div>
+        </div>
+
+        <button onclick="calculate()">Recalculate Your EMI</button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <div class="result-title">
+            You are Eligible for EMI Amount <span>₹<span id="emi">0</span></span>
+        </div>
+
+        <div class="chart-box">
+            <canvas id="chart"></canvas>
+
+            <div class="amounts">
+                <p>🟢 Principal Amount<br><span  id="principal" class="rupee">0</span></p>
+                <p>🟡 Interest Amount<br><span id="interest" class="rupee">0</span></p>
+
+            </div>
+        </div>
+
+
+        <div class="bank-box">
+            <h3>Top Banks home loan Offers</h3>
+            <div class="banks">
+                <div class="bank">Bank of Baroda<br>Rate 8.4%</div>
+                <div class="bank">State Bank of India<br>Rate 8.5%</div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="secondary">Get Callback</button>
+            <button>Check Bank Offers</button>
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="~{footer :: mainFooter}"></div>
+
+<script>
+    let donut;
+
+    function calculate(){
+        let P = +loan.value;
+        let R = rate.value / 12 / 100;
+        let N = tenure.value * 12;
+
+        let EMI = (P*R*Math.pow(1+R,N))/(Math.pow(1+R,N)-1);
+        let total = EMI * N;
+        let interest = total - P;
+
+        emi.innerText = EMI.toFixed(0);
+        principal.innerText = P.toLocaleString();
+        document.getElementById("interest").innerText = interest.toFixed(0);
+
+        drawChart(P, interest);
+    }
+
+    function drawChart(p,i){
+        if(donut) donut.destroy();
+        donut = new Chart(chart,{
+            type:"doughnut",
+            data:{
+                labels:["Principal","Interest"],
+                datasets:[{
+                    data:[p,i],
+                    backgroundColor:["#059669","#facc15"]
+                }]
+            },
+            options:{
+                cutout:"65%"
+            }
+        });
+    }
+
+    calculate();
+</script>
+
+</body>
+
+</html>

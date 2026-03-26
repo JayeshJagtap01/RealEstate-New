@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paarsh</title>
+    <link rel="stylesheet"  th:href="@{/css/featureproject/featureone.css}">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+        <header class="pos">
+        <div class="dev1-main-header">
+          <div class="dev1-left-content">
+            <div class="dev1-logo">
+            <img src="images/fetured-img/paarsh.logo.png" th:src="@{/images/paarsh.logo.png}" alt="" width="160px">
+            </div>
+          
+            </div>
+          <div class="right-content">
+            <div class="dev1-login">
+              <a href="">Login 
+                <i class="fa-solid fa-angle-down" style="color: #fafafa;"></i>
+              </a>
+              <ul class="dev1-drop-link">
+              <li><span class="divider">My Activity <hr></span></li>
+                <li id="list"><a href="">Requested Properties
+                  <span class="badge">NEW</span></a>
+                </li><br>
+                <li id="list"><a href="">Contacted Properties</a></li><br>
+                <li id="list"><a href="">Viewed Properties</a></li><br>
+                <li id="list"><a href="">Shortlisted Properties</a></li><br>
+                <li id="list"><a href="">Searches</a></li><hr><br>
+                <li class="recomdation" id="list"><a href="">Recommendations</a></li>
+
+                <li class="profile" id="list"><a href="">My Profile</a></li><hr>
+                <button class="dev1-btn">
+                  <a href="">Login</a>
+                </button>
+                <li>New to Paarsh?</li>
+                <p><a href="">Sign up</a></p>
+              </ul>
+            </div>
+           <div class="dev1-postproperty">
+            <a href="">
+                Post Property 
+                <span class="dev1-badge">FREE</span>
+            </a>
+           </div>
+          </div>
+        </div>
+    </header>
+    <section class="dev1-sub-header">
+    <div class="dev1-sub-head">
+      <div class="dev1-buy">
+        <a href="">Buy <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i></a>
+          
+        <ul class="dev1-buy-dropdown">
+          <div class="dev1-popular">
+            <h4>Popular Choices</h4><hr>
+           <p><a href=""id="c1">Ready to Move</a></p>
+           <p><a href=""id="c1">Owner Properties</a></p>
+           <p><a href=""id="c1">Budget Home</a></p>
+           <p><a href=""id="c1">New Project</a></p>
+          </div>
+          <div class="dev1-p-types">
+            <h4>Property Types</h4><hr>
+           <p><a href=""id="c1">Flats in Nashik </a></p>
+           <p><a href=""id="c1">House For sale in Nashik</a></p>
+           <p><a href=""id="c1">Villa in Nashik</a></p>
+           <p><a href=""id="c1">Plot in Nashik</a></p>
+           <p><a href=""id="c1">Office Space in Nashik</a></p>
+           <p><a href=""id="c1">Commercial sapce in Nashik</a></p>
+          </div>
+          <div class="dev1-budget">
+            <h4>Budget</h4><hr>
+           <p><a href=""id="c1">Under ₹50lac </a></p>
+           <p><a href=""id="c1">₹50lac-₹1cr</a></p>
+           <p><a href=""id="c1">₹1cr-₹1.5cr</a></p>
+           <p><a href=""id="c1">Above ₹1.5cr</a></p>
+          </div>
+           <div class="dev1-explore">
+            <h4>Explore</h4><hr>
+           <p><a href=""id="c1">Localities in Nashik </a></p>
+           <p><a href=""id="c1">Projects in Nashik</a></p>
+           <p><a href=""id="c1">Investment Hotsspot</a></p>
+           <p><a href=""id="c1">Find an Agent</a></p>
+           <p><a href=""id="c1">Home Interiors in Nashik</a></p>
+          </div>
+          <div class="dev1-tools">
+            <h4>Buying Tools</h4><hr>
+           <p><a href=""id="c1">PropWorth </a></p>
+           <p><a href=""id="c1">Rates & Trends</a></p>
+           <p><a href=""id="c1">Buy vs Rent</a></p>
+           <p><a href=""id="c1">Tips and Guides</a></p>
+          </div>
+        </ul>
+      </div>
+      <div class="dev1-rent">
+        <a href="">Rent <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i> </a>
+         <ul class="dev1-rent-dropdown">
+          <div class="dev1-rent-popular">
+            <h4>Popular Choices</h4><hr>
+           <p><a href=""id="c1">Owner Properties</a></p>
+           <p><a href=""id="c1">verified Properties</a></p>
+           <p><a href=""id="c1">Furnished Home</a></p>
+           <p><a href=""id="c1">Bachelor Friendly house</a></p>
+           <p><a href=""id="c1">Immediately Available</a></p>
+          </div>
+          <div class="dev1-rent-p-types">
+            <h4>Property Types</h4><hr>
+           <p><a href=""id="c1">Flat for Rent in Nashik </a></p>
+           <p><a href=""id="c1">House For Rent in Nashik</a></p>
+           <p><a href=""id="c1">Villa for Rent in Nashik</a></p>
+           <p><a href=""id="c1">PG in Nashik</a></p>
+           <p><a href=""id="c1">Office Space in Nashik</a></p>
+           <p><a href=""id="c1">Commercial sapce in Nashik</a></p>
+           <p><a href=""id="c1">Coliving Space in Nashik</a></p>
+           <p><a href=""id="c1">Student in Nashik</a></p>
+          </div>
+          <div class="dev1-rent-budget">
+            <h4>Budget</h4><hr>
+           <p><a href=""id="c1">Under ₹10,000 </a></p>
+           <p><a href=""id="c1">₹10,000-₹15,000</a></p>
+           <p><a href=""id="c1">₹15,000-₹25,000</a></p>
+           <p><a href=""id="c1">Above ₹25,000</a></p>
+          </div>
+          <div class="dev1-rent-explore">
+            <h4>Explore</h4><hr>
+           <p><a href=""id="c1">Localities </a></p>
+           <p><a href=""id="c1">Buy vs Rent</a></p>
+           <p><a href=""id="c1">Find an Agent</a></p>
+           <p><a href=""id="c1">Share Requirement</a></p>
+           <p><a href=""id="c1">Property Service</a></p>
+            <p><a href=""id="c1">Rent Agreement</a></p>
+          </div>
+         </ul>
+      </div>
+      <div class="dev1-sell">
+       <a href="">Sell  <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i></a>
+        <ul class="dev1-sell-dropdown">
+          <div class="dev1-owner">
+            <h4>For Owner</h4><hr>
+           <p><a href=""id="c1">Post Property
+            <span class="dev1-badge">Free</span> </a></p>
+           <p class="dashboard"><a href=""id="c1">My Dashboard</a></p><hr>
+           <p class="sell-agent"><a href=""id="c1">Sell / Rent Ad Packages</a></p>
+           <p>+91 9870260 930 / Email us</p>
+          </div>
+           <div class="dev1-agent-builder">
+            <h4>For Agent & Builder</h4><hr>
+           <p><a href=""id="c1">My Dashboard</a></p>
+           <p><a href=""id="c1">Developer Lounge</a></p>
+           <p class="enquiry"><a href=""id="c1">Sales Enquiry</a></p><hr>
+            <p class="ad"><a href=""id="c1">Ad Packages</a></p>
+           <p>0120-51355525</p>
+          </div>
+          <div class="dev1-sell-tools">
+            <h4>Selling Tools</h4><hr>
+           <p><a href=""id="c1">Property Valuation</a></p>
+           <p><a href=""id="c1">Find an Agent</a></p>
+           <p><a href=""id="c1">Rates & Trends</a></p>
+            <p><a href=""id="c1">PropWorth </a></p>
+          </div>
+        </ul>
+      </div>
+      <div class="dev1-loan">
+        <a href="">Home Loan <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i></a>
+       
+        <ul class="dev1-loan-dropdown">
+           <div class="dev1-apply">
+            <h4>Apply Now</h4><hr>
+           <p><a href=""id="c1">Home Loan </a></p>
+           <p><a href=""id="c1">Balance Transfer</a></p>
+           <p><a href=""id="c1">Loan Against Property</a></p>
+           <p><a href=""id="c1">Tips and Guides</a></p>
+          </div>
+          <div class="dev1-partners">
+            <h4>Partners</h4><hr>
+           <p><a href=""id="c1">SBI Home Loan </a></p>
+           <p><a href=""id="c1">HDFC Ltd Home Loan</a></p>
+           <p><a href=""id="c1">Axis Home Loan</a></p>
+           <p><a href=""id="c1"> Kotak Home Loan</a></p>
+           <p><a href=""id="c1"> LIC HF Home Loan</a></p>
+          </div>
+          <div class="dev1-loan-explore">
+            <h4>Explore</h4><hr>
+           <p><a href=""id="c1">Home Loan EMI Calculator </a></p>
+           <p><a href=""id="c1">Home Loan Eligibility</a></p>
+           <p><a href=""id="c1">Get Home Loan Offers 
+            <span class="dev1-badge">New</span> </a></p>
+           <p><a href=""id="c1"> Check Credit Score</a></p>
+           <p><a href=""id="c1">Home Loan Prepayment</a></p>
+           <p><a href=""id="c1">Home Loan Interest Rate</a></p>
+           <p><a href=""id="c1">Home Loan Balance Transfer</a></p>
+           <p><a href=""id="c1">Home Loan Documentation</a></p>
+          </div>
+          <div class="dev1-calculator">
+            <h4>EMI Calculators</h4><hr>
+           <p><a href=""id="c1">SBI Home Loan EMI Calculator  </a></p>
+           <p><a href=""id="c1">HDFC Home Loan EMI Calculator</a></p>
+           <p><a href=""id="c1">Axis Home Loan EMI Calculator</a></p>
+           <p><a href=""id="c1"> Bajaj Home Loan EMI Calculator</a></p>
+           <p><a href=""id="c1"> Kotak Home Loan EMI Calculator</a></p>
+           <p><a href=""id="c1"> LIC HF Home Loan EMI Calculator</a></p>
+          </div>
+          <div class="dev1-interest">
+            <h4>Interest Rates</h4><hr>
+           <p><a href=""id="c1">SBI Home Loan Interest Rate  </a></p>
+           <p><a href=""id="c1">HDFC Home Loan Interest Rate</a></p>
+           <p><a href=""id="c1">Axis Home Loan Interest Rate</a></p>
+           <p><a href=""id="c1"> Bajaj Home Loan Interest Rate</a></p>
+           <p><a href=""id="c1"> Kotak Home Loan Interest Rate</a></p>
+           <p><a href=""id="c1"> LIC HF Home Loan Interest Rate</a></p>
+          </div>
+        </ul>
+      </div>
+      <div class="dev1-interior">
+        <a href="">Home Interiors <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i></a>
+      <ul class="dev1-interior-dropdown">
+        <h4>Explore Our Service</h4><hr>
+        <p><a href=""id="c1">Home Interior Design Service</a></p>
+      </ul>
+      </div>
+      <div class="dev1-mb-advice">
+        <a href="">MB Advice
+          <span class="dev1-badge">NEW</span> <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i>
+        </a>
+        <ul class="dev1-mb-advice-dropdown">
+          <div class="dev1-research">
+            <h4>MB Research</h4><hr>
+           <p><a href=""id="c1">Research & Insights </a></p>
+           <p><a href=""id="c1">Prop Index</a></p>
+           <p><a href=""id="c1">Find Pincode</a></p>
+          </div>
+          <div class="dev1-serv-tool">
+            <h4>Service & Tools</h4><hr>
+           <p><a href=""id="c1">Property Valuation</a></p>
+           <p><a href=""id="c1">Rates & Trends</a></p>
+           <p><a href=""id="c1">Area Converter</a></p>
+           <p><a href=""id="c1">PropWorth</a></p>
+           <p><a href=""id="c1">Buy v/s Rent</a></p>
+          </div>
+          <div class="dev1-project">
+            <h4>Localities & Projects</h4><hr>
+           <p><a href=""id="c1">Localities in Nashik</a></p>
+           <p><a href=""id="c1">Locality Review Videos</a></p>
+           <p><a href=""id="c1">Compare Localities</a></p>
+           <p><a href=""id="c1">New Projects in Nashik</a></p>
+           <p><a href=""id="c1">Project Review Videos</a></p>
+           <p><a href=""id="c1">MBTV Videos</a></p>
+          </div>
+          <div class="dev1-blogs">
+            <h4>News & Blogs</h4><hr>
+           <p><a href=""id="c1">Latest BLogs</a></p>
+           <p><a href=""id="c1">Lifestyle</a></p>
+           <p><a href=""id="c1">Policies</a></p>
+           <p><a href=""id="c1">Finance & Legal</a></p>
+           <p><a href=""id="c1">City Blogs</a></p>
+           <p><a href=""id="c1">Property News</a></p>
+           <p><a href=""id="c1">Trending Web Stories</a></p>
+          </div>
+        </ul> 
+      </div>
+      <div class="dev1-help">
+        <a href="">Help  <i class="fa-solid fa-angle-down" style="color: #ec0707;"id="arrow"></i></a>
+        <ul class="dev1-help-dropdown">
+          <p><a href=""id="c1">Help Center</a></p>
+           <p><a href=""id="c1">Sales Enquiry</a></p>
+        </ul>
+      </div>
+    </div>
+</section>
+  
+<section class="feture-banner">
+   <div class="project-logo">
+      <div class="p-logo">
+        <img  th:src="@{/images/feturedimg/projectlogo.jpg}" alt="" height="52px" width="135px">
+      </div>
+       <div class="c-logo">
+        <img th:src="@{/images/feturedimg/clogo.jpg}" alt=""  height="52px" width="135px">
+      </div>
+   </div>
+   <div class="photo">
+    <a href="">
+    <i class="fa-solid fa-camera" style="color: #0a0a0a;"></i>
+        <span>13 Photos</span>
+    </a>
+      </div>
+    <div class="rera-tag">
+      <img src="" alt="" height="20px" width="10px">
+      <span>RERA APPROVED</span>&nbsp;
+       <i class="fa-solid fa-circle-info"></i> 
+    </div>
+</section>
+<section class="p-navigation">
+  <p><a href="#oview" id="c1">Overview</a></p>
+  <p><a href="#ameniti"id="c1">Amenities</a></p>
+  <p><a href="#about-project"id="c1">About Project</a></p>
+  <p><a href="#ufp"id="c1">Floor Plan & Units</a></p>
+  <p><a href="#rating"id="c1">Rating & Reviews</a></p>
+  <p><a href="#locality"id="c1">About Locality</a></p>
+  <p><a href="#main-rera-ak"id="c1">Price Trends</a></p>
+  <p><a href="#main-rera-ak"id="c1">Project Details</a></p>
+</section>
+<section class="property-info">
+  <section class="Main-left">
+        <section class="overview">
+        <!-- added dynamic data -->
+   <div id="overview">
+
+  <div class="project-name">
+
+    <!-- Project Name -->
+    <h1 th:text="${project.projectName}"></h1>
+
+    <div class="review-btn">
+      <button type="button" class="btn btn-outline-danger btn-lg">
+        Write a review
+      </button>
+    </div>
+
+    <!-- Builder Name -->
+    <p class="adr">
+      By <span th:text="${project.builderName}"></span>
+    </p>
+
+    <!-- Location -->
+    <p>
+      <i class="fa-solid fa-location-dot" style="color:#909090;"></i>
+      <span th:text="${project.location + ', ' + project.city}"></span>
+    </p>
+
+    <!-- Completion Date -->
+    <span>
+      <i class="fa-solid fa-circle-check" style="color:#92f07f;"></i>
+      Completed in
+      <span th:text="${project.completionDate}"></span>
+    </span>
+
+  </div>
+
+
+  <!-- PRICE SECTION -->
+
+  <div class="project-value">
+
+    <div class="project-price">
+
+      <h5>
+        ₹ <span th:text="${project.price}"></span>
+      </h5>
+
+      <a href="">Check Market Value</a>
+
+      <p th:text="${project.projectType}"></p>
+
+    </div>
+
+
+    <!-- CONTACT -->
+
+    <div class="c-contact">
+
+      <button type="button" class="btn btn-danger" onclick="openPopup()">
+        Contact Now
+      </button>
+
+      <div class="brouch">
+
+        <a th:href="@{'/brochure/' + ${project.brochurePath}}">
+          <img th:src="@{/images/feturedimg/download-pdf.png}"
+               height="35px" width="40px">
+
+          <p>Download Brochure</p>
+        </a>
+
+      </div>
+    </div>
+    
+    <!-- contact popup -->
+    <div id="contactPopup" class="popup-overlay">
+
+  <div class="popup-box">
+
+    <span class="close-btn" onclick="closePopup()">✖</span>
+
+    <h4 th:text="${project.projectName}">Project Name</h4>
+    <p th:text="${project.city}">City</p>
+
+    <form th:action="@{/saveContact}" method="post">
+
+      <input type="text" name="name" placeholder="Name">
+
+      <input type="email" name="email" placeholder="Email">
+
+      <div class="phone-row">
+        <span>IND +91</span>
+        <input type="text" name="mobile" placeholder="Mobile Number">
+      </div>
+
+     <div class="dropdown">
+
+  <div class="dropdown-head" id="dropdownHead" onclick="toggleDropdown()">
+    Interested in (optional)
+    <span class="arrow">▾</span>
+  </div>
+
+  <div class="dropdown-body" id="interestDropdown">
+
+    <label class="option">
+      <input type="checkbox" value="Site Visit">
+      <span>Site Visit</span>
+    </label>
+
+    <label class="option">
+      <input type="checkbox" value="Immediate Purchase">
+      <span>Immediate Purchase</span>
+    </label>
+
+    <label class="option">
+      <input type="checkbox" value="Home Loan">
+      <span>Home Loan</span>
+    </label>
+
+    <label class="option">
+      <input type="checkbox" value="Investment">
+      <span>Investment</span>
+    </label>
+
+  </div>
+
+</div>
+
+<!-- ADD -->
+<input type="hidden" name="interest" id="selectedInterest">
+
+
+     <div class="terms">
+       <label>
+       
+       I Agree to MagicBricks'<a href="#">Terms of Use</a>
+       </label>
+     </div>
+
+      <button type="submit" class="contact-btn">Contact</button>
+
+    </form>
+
+  </div>
+
+</div>
+    
+   
+  </div>
+
+
+  <!-- SIMILAR PROPERTY TITLE -->
+
+  <div class="similar-property">
+
+    <h4>
+      Properties in
+      <span th:text="${project.projectName}"></span>
+    </h4>
+
+  </div>
+
+</div>
+<!-- end dynamic data  -->
+        </section>
+        <div id="amenities">
+          <h4 id="ameniti">Amenities Ravi Mahajan Anandvan</h4>
+          <div class="amenities-row1">
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/club.png}" alt="" height="50px" width="60px">
+                <p>Club House</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/backup.png}" alt="" height="50px" width="60px">
+                <p style="font-size: 15px;">Power Backup</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/elevator.png}" alt="" height="50px" width="60px">
+                <p>Lift</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/policeman.png}"alt="" height="50px" width="60px">
+                <p>Security</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/park.png}"alt="" height="50px" width="60px">
+                <p>Park</p>
+              </div>
+          </div>
+          <div class="amenities-row1">
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/reserved.png}"alt="" height="50px" width="60px">
+                <p>Reserverd Parking</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/intercom.png}"alt="" height="50px" width="60px">
+                <p>intercom Facility</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/fitness.png}" alt="" height="50px" width="60px">
+                <p>Gymnasium</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/area.png}" alt="" height="50px" width="60px">
+                <p>Indore Game Room</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/cctv-camera.png}" alt="" height="50px" width="60px">
+                <p>CCTV Camera</p>
+              </div>
+          </div>
+          <div class="amenities-row1">
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/kite.png}" alt="" height="50px" width="60px">
+                <p>Kids Play Area</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/basketball.png}" alt="" height="50px" width="60px">
+                <p>Basketball court</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/badminton-court.png}" alt="" height="50px" width="60px">
+                <p>Badminton Court</p>
+              </div>
+              <div class="a1">
+                <img  th:src="@{/images/feturedimg/fire-extinguisher.png}" alt="" height="50px" width="60px">
+                <p>Fire Fighting Equipment</p>
+              </div>
+          </div>
+          <button type="button" class="btn btn-danger btn-lg ">Contact Builder</button>
+        </div>
+        <!-- Dynamic for About section -->
+    <div class="container-main-about">
+
+    <!-- Dynamic Heading -->
+    <h2 style="font-weight:bold; color:#514e4e;" id="about-project">
+        About <span th:text="${project.projectName}">Project Name</span>
+    </h2>
+
+    <!-- Dynamic Description -->
+    <p id="p_m">
+        <span th:text="${project.description}">
+            Project description here
+        </span>
+        <a href="#" style="font-size:12px;">Read More</a>
+    </p>
+
+    <div class="main_box">
+
+        <div class="about_box">
+            <p>Project Size <br>
+                <b th:text="${project.projectSize} + ' Sq-m'">0 Sq-m</b>
+            </p>
+            <img th:src="@{/images/feturedimg/box-arrow.png}" height="30" width="30">
+        </div>
+
+        <div class="about_box">
+            <p>Launch Date <br>
+                <b th:text="${project.launchDate}">N/A</b>
+            </p>
+            <img th:src="@{/images/feturedimg/calender.png}" height="30" width="30">
+        </div>
+
+        <div class="about_box">
+            <p>Total Units <br>
+                <b th:text="${project.totalUnits}">0</b>
+            </p>
+            <img th:src="@{/images/feturedimg/key.png}" height="30" width="30">
+        </div>
+
+        <div class="about_box">
+            <p>Total Towers <br>
+                <b th:text="${project.totalTowers}">0</b>
+            </p>
+            <img th:src="@{/images/feturedimg/building.png}" height="30" width="30">
+        </div>
+
+        <div class="about_box">
+            <p>Project Type <br>
+                <b th:text="${project.projectType}">N/A</b>
+            </p>
+            <img th:src="@{/images/feturedimg/bed.png}" height="30" width="30">
+        </div>
+
+    </div>
+
+    <h4 id="home">
+        Home Loan Offers for 
+        <span th:text="${project.projectName}"></span>
+    </h4>
+
+    <a href="#">
+        <p>Apply for affordable home loan →</p>
+    </a>
+
+</div>           
+<!-- dynamic end -->
+
+
+        <!-- Dynamic for units & floor -->
+     <section id="units-floor">
+        <div class="container my-5">
+
+		<h2 class="fw-700" id="ufp">Units & Floor plans</h2>
+		<h2 class="fw-700 mt-5">Floor Plan & Units</h2>
+
+			<div class="row mt-5">
+			
+			<!-- Unit Card -->
+			<div class="col-md-4 mb-4">
+			<div class="card shadow-sm h-100">
+
+			<div class="card-body d-flex justify-content-between align-items-center">
+			<div>
+
+			<h6 class="text-danger fw-bold" th:text="${project.projectType}"> 2 BHK Flat</h6>
+		
+		    <p class="mb-1" th:text="${project.projectSize} + ' Sq-ft'"> 1080 Sq-ft </p>
+                  <p class="mb-0">Sale:<strong>₹ <span th:text="${project.price}">50 Lac</span></strong></p>
+               </div>
+         <div class="position-relative">
+
+          <img th:src="@{'/images/' + ${project.floorPlanPath}}" class="img-fluid rounded"alt="Floor Plan">
+              <span class="zoom-icon position-absolute bottom-0 end-0 bg-dark text-white p-1 rounded-square">
+              <i class="bi bi-search"></i>
+             </span>
+                  </div>
+               </div>
+            </div>
+        </div>
+     </div>
+
+
+               <!-- Master Plan -->
+
+           <div class="card-custom mt-5 col-md-8">
+          <div>
+
+			<div class="fw-bold">View Master Plan</div>
+			<div class="text-muted">Connection between buildings and surrounding environments.
+			</div>
+</div>
+
+           <div class="img-thumbnail-box">
+          <img th:src="@{'/images/' + ${project.masterPlanPath}}"alt="Master Plan">
+
+           <span class="zoom-icon">🔍</span>
+            </div>
+         </div>
+     </div>
+
+
+
+			<!-- REVIEW SECTION -->
+			
+			<div class="container mt-3">	
+			<h2 class="fw-700" id="rating">
+			<span th:text="${project.projectName}"></span>Reviews & Ratings
+			</h2>
+			
+			<button class="btn btn-outline-danger mt-4"> Write a review</button>
+			
+			<h2 class="mt-5 fw-700">
+			 About
+			<span th:text="${project.locality + '-' + project.city}"></span>
+			</h2>
+			
+			</div>
+		
+			<div class="container mt-4 col-md-7">
+			    <div class="review">
+			      <div class="d-flex justify-content-between">
+			        <div class="d-flex">
+			
+			<div class="user-avatar me-3">V</div>
+			<div>
+			
+				<strong th:text="${project.contactPersonName}"> Owner</strong>
+				<br/>
+			
+			<small class="text-muted">Owner</small>
+			
+			</div>
+			</div>
+			
+				<div class="text-end">
+				<div class="text-warning">★★★★★</div>
+			
+			<small class="text-muted">30/01/2023</small>
+			
+			</div>
+			</div>
+			
+			
+			<h5 class="mt-3 fw-bold" id="locality">Nice Locality</h5>
+			
+			      <p>Prime location near
+			
+			<span th:text="${project.locality}"></span>
+			      with easy access to transport and markets.
+			
+			<span class="text-danger fw-semibold">
+			Read More
+			</span>
+			
+			</p>
+			
+			<button class="btn-tab mb-0">
+			BUY
+			</button>
+			
+			<hr>
+		</div>
+	</div>
+			
+	</section>
+
+      <!--end Dynamic for units & floor -->
+      <!-- RERA section dynamic -->
+          <section class="main-rera-ak">
+				<div class="container-fluid">
+				<div class="rera-approved">
+				<div class="rera-info">
+				<h5 id="main-rera-ak">RERA Approved</h5>
+				<p id="what-rera">What is RERA?</p>
+
+                <p>The Real Estate (Regulation and Development) Act, 2016 is an Act of the
+					Parliament of India which protects buyers and boosts real estate investment.</p>
+                  <p id="rera-id">RERA ID</p>
+
+                       <!-- IF RERA REGISTERED -->
+                        <p th:if="${project.reraRegistered}"
+                           th:text="${project.reraId}">
+                        </p>
+
+              <!-- IF NOT REGISTERED -->
+               <p th:unless="${project.reraRegistered}">
+                 Not RERA Registered
+              </p>
+         </div>
+
+           <div class="rera-shield">
+              <p id="R">R</p>
+           </div>
+        </div>
+    </div>
+</section>
+<!-- RREA dynamic end -->
+
+      <!-- videos-photos section dynamic-->
+         <section class="videos-photos-ak" id="videos-photos-ak">
+
+          <div class="container-fluid">
+          <h5 class="text-ak">
+             Videos & Photos of
+             <span th:text="${project.projectName}"></span>
+             </h5>
+
+            <div class="anandvan-images-main">
+
+            <div class="anandvan-images-ak">
+
+                   <!-- IMAGE LOOP -->
+                 <div class="anandvan-images"
+                    th:each="img : ${#strings.arraySplit(project.projectImages, ',')}">
+               <a href="#">
+              <img th:src="@{'/images/' + ${img}}" alt="Project Image" height="188px" width="255px">
+              </a>
+              </div>
+                 </div>
+              </div>
+
+
+                  <!-- VIDEO SECTION -->
+                 <div th:if="${project.projectVideos != null}" class="mt-4">
+                       <h6>Project Video</h6>
+                       <video width="350" controls>
+                      <source th:src="@{'/videos/' + ${project.projectVideos}}" type="video/mp4">
+                    </video>
+                </div>
+
+                    <a href="#" class="see-all">See all Photos /Videos</a>
+
+                    <div class="feature-disclaimer" id="feature-disclaimer">
+
+                    <h5 id="disclaimer-heading">Disclaimer</h5>
+
+                    <p id="disclaimer-info">
+
+					Paarsh has endeavoured to ascertain the requirement and the particulars of
+					RERA registration. The advertiser...
+
+                     <a href="#">Read More</a>
+                   </p>
+                </div>
+            </div>
+     </section>
+<!-- dynamic img and vedio end -->
+  </section>
+  
+                  <!-- dynamic for contact -->
+                 <section class="main-right">
+                   <div class="form">
+                      <h6>Looking for a Property in<span th:text="${project.projectName}"></span></h6>
+                 <form th:action="@{/enquiry}" method="post">
+
+                  <div class="form-floating mb-3 name">
+                    <input type="text"class="form-control"name="name"placeholder="Name">
+
+                  <label>Name</label>
+                  </div>
+
+                    <div class="form-floating mb-3 email">
+                    <input type="email"class="form-control"name="email"placeholder="Email">
+
+                   <label>Email</label>
+           </div>
+
+
+						<select name="countryCode" id="call">
+						
+						<option value="+91">IND +91</option>
+						<option value="+1">USA +1</option>
+						<option value="+1">CAN +1</option>
+						<option value="+61">AUS +61</option>
+						<option value="+93">AFG +93</option>
+						
+						</select>
+
+
+                    <div class="form-floating mb-3 number">
+                    <input type="tel" class="form-control"name="phone"placeholder="Mobile Number">
+
+                    <label>Mobile Number</label>
+                    </div>
+
+                     <p>I Agree to Paarsh'<a href="">Terms of Use</a></p>
+
+
+                          <!-- SHOW BUILDER PHONE -->
+
+                    <button type="button"class="btn btn-danger"onclick="showNumber()">View phone No.</button>
+                    <p id="phoneNumber"style="display:none; margin-top:10px; font-weight:bold;"th:text="${project.contactPhone}"></p>
+
+                  </form>
+              </div>
+     </section>
+<!-- contact dynamic end -->
+</section>  <!--main section -->
+
+  <footer class="footer_info">
+        <div class="footer_about">
+            <div class="footer">
+                <h4 id="footer">About Paarsh</h4>
+                <p>As the largest platform connecting property buyers and sellers, ... <a href="#">Read more</a></p>
+
+                <h4>More from our Network</h4>
+                <div class="timesnow">
+                    <p>Times Now</p>
+                    <p>ET Now</p>
+                </div>
+
+                <div class="footer-social">
+                    <a href="#"><img src="fetured-img/playstore.png" alt="Google Play" width="120px" height="40px"></a>
+                    <a href="#"><img src="fetured-img/appstore.png" alt="App Store" width="120px" height="40px"></a>
+                    
+                    <div class="footer-icons">
+                        <a href="#"><img src="fetured-img/facebook.png" width="30px" height="30px"></a>
+                        <a href="#"><img src="fetured-img/twitter.png" width="30px" height="30px"></a>
+                        <a href="#"><img src="fetured-img/linkedin.png" width="30px" height="30px"></a>
+                        <a href="#"><img src="fetured-img/youtube.png" width="30px" height="30px"></a>
+                        <a href="#"><img src="fetured-img/instagram.png" width="30px" height="30px"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer2">
+                <div class="footer-column">
+                    <h4>Properties in India</h4>
+                    <a href="#">Property in New Delhi</a> |
+                    <a href="#">Property in Mumbai</a> |
+                    <a href="#">Property in Chennai</a> |
+                    <a href="#">Property in Pune</a> |<br>
+                    <a href="#">Property in Bangalore</a> |
+                    <a href="#">New Projects in Noida</a> |
+                    <a href="#">New Projects in Gurgaon</a> |
+                    <a href="#">Property in Ahmedabad</a>   
+                </div>
+
+                <div class="footer-column">
+                    <h4>New Projects in India</h4>
+                    <a href="#">New Projects in New Delhi</a> |
+                    <a href="#">New Projects in Mumbai</a> |
+                    <a href="#">New Projects in Chennai</a> |<br>
+                    <a href="#">New Projects in Pune</a> |
+                    <a href="#">New Projects in Noida</a> |
+                    <a href="#">New Projects in Gurgaon</a> |<br>
+                    <a href="#">New Projects in Bangalore</a> |
+                    <a href="#">New Projects in Ahmedabad</a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Property Services</h4>
+                    <a href="#">Home Loan</a> | 
+                    <a href="#">Home Interior</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="footer-links1">
+                <a href="">Sitemap</a> | 
+                <a href="#">Terms & Conditions</a> | 
+                <a href="#">Privacy Policy</a> | 
+                <a href="#">Whistle Blower Policy</a> | 
+                <a href="#">Blog</a> | 
+                <a href="#">Careers</a> | 
+                <a href="#">Testimonials</a> | 
+                <a href="#">Unsubscribe</a> | 
+                <a href="#">Help Center</a> | 
+                <a href="#">Sales Enquiry</a> | 
+                <a href="#">Buy Our Services</a>
+            </div>
+            <p class="disclaimer">Disclaimer: Paarsh Realty Services Limited is only an intermediary offering its platform to advertise properties of Seller for a Customer/Buyer/User coming on its Website and is not and cannot be a<br>
+             party to or privy to or control in any manner any transactions between the Seller and the Customer/Buyer/User. All the offers and discounts on this Website have been extended by <a href="#">Read more</a></p>
+        </div>
+        <div class="copyright">
+            <p>All trademarks, logos and names are properties of their respective owners. All Rights Reserved. © Copyright 2025 Paarsh infotech pvt. Ltd.</p>
+        </div>
+    </footer>
+
+
+
+<script>
+
+function showNumber(){
+document.getElementById("phoneNumber").style.display="block";
+}
+
+//contact now popup//
+function openPopup(){
+document.getElementById("contactPopup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("contactPopup").style.display="none";
+}
+
+function toggleDropdown(){
+let drop=document.getElementById("interestDropdown");
+
+if(drop.style.display==="block"){
+drop.style.display="none";
+}else{
+drop.style.display="block";
+}
+}
+
+/* contact dropdown */
+// dropdown toggle
+function toggleDropdown(){
+  let drop = document.getElementById("interestDropdown");
+
+  drop.style.display = (drop.style.display === "block") ? "none" : "block";
+}
+
+
+// checkbox selection logic
+document.querySelectorAll("#interestDropdown input").forEach(function(el){
+
+  el.addEventListener("change", function(){
+
+    let selected = [];
+
+    document.querySelectorAll("#interestDropdown input:checked").forEach(function(chk){
+      selected.push(chk.value);
+    });
+
+    // ✅ dropdown title update (safe way)
+    document.getElementById("dropdownHead").innerText =
+      selected.length > 0 ? selected.join(", ") : "Interested in (optional)";
+
+    // ✅ hidden field madhe value set (MOST IMPORTANT)
+    document.getElementById("selectedInterest").value =
+      selected.join(", ");
+
+  });
+
+});
+
+
+// outside click close
+document.addEventListener("click", function(e){
+
+  let dropdown = document.querySelector(".dropdown");
+
+  if(!dropdown.contains(e.target)){
+    document.getElementById("interestDropdown").style.display = "none";
+  }
+
+});
+
+</script>
+</body>
+</html>

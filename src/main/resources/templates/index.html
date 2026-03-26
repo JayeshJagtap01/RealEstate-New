@@ -1,0 +1,2550 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paarsh Projects</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+   <link rel="stylesheet" th:href="@{/css/index.css}">
+   <link rel="stylesheet" th:href="@{/css/footer.css}">
+   <link rel="stylesheet" th:href="@{/css/cms.css}">
+  
+   
+</head>
+ 
+<body>
+
+ 
+  <header class="pos" th:fragment="mainheader">
+        <div class="dev1-main-header">
+          <div class="dev1-left-content">
+            <div class="dev1-logo  d-flex align-items-center">
+            
+           <!-- FESTIVAL IMAGE FROM CMS -->
+<img th:if="${session.cmsAdmin != null
+       and session.cmsAdmin['header_img'] != null
+       and T(java.time.LocalDate).now() >= session.cmsAdmin['headerStartDate']
+       and T(java.time.LocalDate).now() <= session.cmsAdmin['headerEndDate']}"
+     th:src="'data:image/png;base64,' + ${session.cmsAdmin['header_img']}"
+     alt="Paarsh"
+     width="100"
+     height="50">
+
+         
+            <img src="images/paarsh.logo.png" alt="" width="160px" height="70px">
+            </div>
+  
+            
+            <div class="dev1-city">
+                <a href="">Nashik
+                <i class="fa-solid fa-angle-down" style="color: #fafafa;"id="arrow"></i>
+                </a>
+               <ul class="dev1-city-jk">
+                <div class="dev1-l-content">
+                <div class="dev1-ind">
+                    <a href="" id="ind"><i class="fa-solid fa-location-dot" style="color: #f21f07;"></i>
+                    <span class="ind">INDIA</span></a>
+                </div>
+                <div class="dev1-nearby-city">
+                   <h4>Nearby Cities</h4>
+                   <div class="dev1-n-city">
+                      <p> <a href="" id="c1">Thane</a> </p>
+                      <p> <a href="" id="c1">Navi Mumbai</a> </p>
+                      <p> <a href="" id="c1">Pune </a></p>
+                      <p><a href="" id="c1">Mumbai</a></p>
+                   </div>	
+                </div>
+                  <div class="dev1-heding-2"><h4>Popular Cities</h4></div>
+                  <div class="dev1-popular-city">
+                    <div class="p-1">
+                      <p> <a href=""id="c1"> Ahemdabad</a></p>
+                      <p><a href="" id="c1">  Hyderabad</a></p>
+                      <p><a href="" id="c1"> Mumbai</a></p>
+                      <p><a href="" id="c1"> Thane</a></p>
+                    </div>
+                    <div class="dev1-p-2">
+                      <p> <a href=""id="c1">Banglore</a></p>
+                      <p><a href=""id="c1">Indore</a></p>
+                      <p><a href=""id="c1">Navi Mumbai</a></p>
+                    </div>
+                    <div class="dev1-p-3">
+                      <p> <a href=""id="c1">Beyond Thane</a></p>
+                      <p><a href=""id="c1">Jaipur</a></p>
+                      <p><a href=""id="c1">New Dehli</a></p>
+                    </div>
+                    <div class="dev1-p-4">
+                      <p><a href=""id="c1">Chennai</a></p>
+                      <p><a href=""id="c1">Kolkata</a></p>
+                      <p><a href=""id="c1">Noida</a></p>
+                    </div>
+                    <div class="dev1-p-5">
+                      <p> <a href=""id="c1">Gurugaon</a></p>
+                      <p><a href=""id="c1">Lucknow</a></p>
+                      <p><a href=""id="c1">Pune</a></p>
+                    </div>
+                </div>
+                 <div class="dev1-heding-3"><h4>Other Cities</h4></div>
+                 <div class="dev1-other-city">
+                  <div class="dev1-oc-1">
+                    <p><a href=""id="c1">Agra</a></p>
+                    <p><a href=""id="c1">Aurangabad</a></p>
+                    <p><a href=""id="c1">Bhiwandi</a></p>
+                    <p><a href=""id="c1">Chenagalpattu</a></p>
+                    <p><a href=""id="c1">Erode</a></p>
+                    <p><a href=""id="c1">Greater Noida</a></p>
+                    <p><a href=""id="c1">Hosur</a></p>
+                    <p><a href=""id="c1">Jamshedpur</a></p>
+                    <p><a href=""id="c1">Khopli</a></p>
+                    <p><a href=""id="c1">Lonavala</a></p>
+                    <p><a href=""id="c1">Mysore</a></p>
+                    <p><a href=""id="c1">Navsari</a></p>
+                    <p><a href=""id="c1">Palghar</a></p>
+                    <p><a href=""id="c1">Raipur</a></p>
+                    <p><a href=""id="c1">Shimla</a></p>
+                    <p><a href=""id="c1">Thanjavur</a></p>
+                    <p><a href=""id="c1">Trichy</a></p>
+                    <p><a href=""id="c1">Vadodara</a></p>
+                    <p><a href=""id="c1">Vrindavan</a></p>
+                  </div>
+                  <div class="dev1-oc-2">
+                    <p><a href=""id="c1">Ahmadnagar</a></p>
+                    <p><a href=""id="c1">Badlapur</a></p>
+                    <p><a href=""id="c1">Bhopal</a></p>
+                    <p><a href=""id="c1">Coimbatore</a></p>
+                    <p><a href=""id="c1">Faridabad</a></p>
+                    <p><a href=""id="c1">Guntur</a></p>
+                    <p><a href=""id="c1">Hubli</a></p>
+                    <p><a href=""id="c1">Jodhpur</a></p>
+                    <p><a href=""id="c1">Kochi</a></p>
+                    <p><a href=""id="c1">Ludhiana</a></p>
+                    <p><a href=""id="c1">Nagpur</a></p>
+                    <p><a href=""id="c1">Nellore</a></p>
+                    <p><a href=""id="c1">Panchkula</a></p>
+                    <p><a href=""id="c1">Rajahmundry</a></p>
+                    <p><a href=""id="c1">Siliguri</a></p>
+                    <p><a href=""id="c1">Thrissur</a></p>
+                    <p><a href=""id="c1">Trivandrum</a></p>
+                    <p><a href=""id="c1">Vapi</a></p>
+                    <p><a href=""id="c1">Zirakpur</a></p>
+                  </div>
+                  <div class="dev1-oc-3">
+                    <p><a href=""id="c1">Allahbad</a></p>
+                    <p><a href=""id="c1">Bareily</a></p>
+                    <p><a href=""id="c1">Bhubaneswar</a></p>
+                    <p><a href=""id="c1">Dehardun</a></p>
+                    <p><a href=""id="c1">Ghaziabad</a></p>
+                    <p><a href=""id="c1">Guwahati</a></p>
+                    <p><a href=""id="c1">Jabalpur</a></p>
+                    <p><a href=""id="c1">Kalyan</a></p>
+                    <p><a href=""id="c1">Kodaikanal</a></p>
+                    <p><a href=""id="c1">Madurai</a></p>
+                    <p><a href=""id="c1">Nainital</a></p>
+                    <p><a href=""id="c1">Newtown</a></p>
+                    <p><a href=""id="c1">Patiala</a></p>
+                    <p><a href=""id="c1">Ranchi</a></p>
+                    <p><a href=""id="c1">Solapur</a></p>
+                    <p><a href=""id="c1">Tirunelveli</a></p>
+                    <p><a href=""id="c1">Tumkur</a></p>
+                    <p><a href=""id="c1">Varanasi</a></p>
+                  </div>
+                  <div class="dev1-oc-4">
+                    <p><a href=""id="c1">Aluva</a></p>
+                    <p><a href=""id="c1">Belgaum</a></p>
+                    <p><a href=""id="c1">Bokaro</a></p>
+                    <p><a href=""id="c1">Durgapur</a></p>
+                    <p><a href=""id="c1">Goa</a></p>
+                    <p><a href=""id="c1">Gwalior</a></p>
+                    <p><a href=""id="c1">Jalandhar</a></p>
+                    <p><a href=""id="c1">Kannur</a></p>
+                    <p><a href=""id="c1">Kottayam</a></p>
+                    <p><a href=""id="c1">Mangalore</a></p>
+                    <p><a href=""id="c1">Nanded</a></p>
+                    <p><a href=""id="c1">Ooty</a></p>
+                    <p><a href=""id="c1">Patana</a></p>
+                    <p><a href=""id="c1">Salem</a></p>
+                    <p><a href=""id="c1">Sonipat</a></p>
+                    <p><a href=""id="c1">Tirupati</a></p>
+                    <p><a href=""id="c1">Udaipur</a></p>
+                    <p><a href=""id="c1">Vijaywada</a></p>
+                  </div>
+                  <div class="dev1-oc-5">
+                    <p><a href=""id="c1">Amritsar</a></p>
+                    <p><a href=""id="c1">Bhiwandi</a></p>
+                    <p><a href=""id="c1">Chandigarh</a></p>
+                    <p><a href=""id="c1">Ernakulam</a></p>
+                    <p><a href=""id="c1">Gorakhpur</a></p>
+                    <p><a href=""id="c1">Haridwar</a></p>
+                    <p><a href=""id="c1">Jammu</a></p>
+                    <p><a href=""id="c1">Kanpur</a></p>
+                    <p><a href=""id="c1">Kozhikode</a></p>
+                    <p><a href=""id="c1">Mohali</a></p>
+                    <p><a href=""id="c1">Nashik</a></p>
+                    <p><a href=""id="c1">Palakkad</a></p>
+                    <p><a href=""id="c1">Pondichery</a></p>
+                    <p><a href=""id="c1">satara</a></p>
+                    <p><a href=""id="c1">Surat</a></p>
+                    <p><a href=""id="c1">Tirupur</a></p>
+                    <p><a href=""id="c1">udupi</a></p>
+                    <p><a href=""id="c1">Vishakhapatnam</a></p>
+                  </div>
+                 </div>
+                </div>
+                <div class="dev1-r-content">
+                  <div class="dev1-heding-4">
+                   <i class="fa-solid fa-earth-americas" style="color: #c93713;"></i>
+                    International
+                  </div>
+                  <div class="dev1-contry">
+                  <i class="fa-solid fa-house"></i>&nbsp;&nbsp;<a href="" id="c1">NRI Home</a><br>
+                   <img src="images/US.png" alt=""height="20px" width="25px"><a href="" id="c1">US</a><br>
+                    <img src="images/uae.png" alt=""height="20px" width="25px"><a href=""id="c1">UAE</a><br>
+                    <img src="images/canada.png" alt=""height="20px" width="25px"><a href=""id="c1">Canada</a><br>
+                    <img src="images/australia.png" alt=""height="20px" width="25px"><a href=""id="c1">Australia</a><br>
+                    <img src="images/singapore.png" alt=""height="20px" width="25px"><a href=""id="c1">Singapore</a><br>
+                  </div>
+                </div>
+                </ul>
+              </div>
+            </div>
+          <div class="right-content">
+            <div class="mb-prime">
+              <a href="">MB Prime 
+              <i class="fa-solid fa-angle-down" style="color:white;" id="arrow"></i>
+              </a>
+              <ul class="prime-dropdown">
+                <div class="prime">
+                  <i class="fa-solid fa-crown" style="color: #FFD43B;"></i><br>
+                  <span id="heding" style="color: white;">Introducing</span>
+                  <span style="color:white">MB</span>
+                  <span style="color: #FFD43B;">Prime</span>
+                  <p>Pay Zero Commission | save time & Money</p>
+                </div>
+                <div class="c-1">
+                  <i class="fa-solid fa-check" style="color: #005000;"></i>
+                  Contact upto 30 Owners directly
+                </div>
+                <div class="c-1">
+                  <i class="fa-solid fa-check" style="color: #005000;"></i>
+                  Access to Prime Exclusive Properties
+                </div>
+                <button class="btn2">
+                   <a th:href="@{'/subscription'}">Join Now</a>
+                </button>
+              </ul>
+            </div>
+             
+          
+            <div class="dev1-login">
+     
+    <div th:if="${session.user == null}">
+        <a href="">
+            Login 
+            <i class="fa-solid fa-angle-down" style="color: #fafafa;"></i>
+        </a>
+        <ul class="dev1-drop-link">
+        <li><span class="divider">My Activity <hr></span></li>
+                <li id="list"><a href="">Requested Properties
+                  <span class="badge">NEW</span></a>
+                </li><br>
+                <li id="list"><a href="">Contacted Properties</a></li><br>
+                <li id="list"><a href="">Viewed Properties</a></li><br>
+                <li id="list"><a href="">Shortlisted Properties</a></li><br>
+                <li id="list"><a href="">Searches</a></li><hr><br>
+                <li class="recomdation" id="list"><a href="">Rcommendations</a></li>
+                <li class="profile" id="list"><a th:href="@{'/login'}">My Profile</a></li><hr>
+            <a th:href="@{'/login'}">
+              <button class="dev1-btn">
+               Login
+            </button>
+            </a>
+            <li>New to Paarsh?</li>
+            <p><a th:href="@{'/signup'}">Sign up</a></p>
+        </ul>
+    </div>
+
+     
+    <div th:if="${session.user != null}">
+        <a href="">
+            Welcome, <b th:text="${session.user.name}"></b>
+            <i class="fa-solid fa-angle-down" style="color: #fafafa;"></i>
+        </a>
+        <ul class="dev1-drop-link">
+        		<li><span class="divider">My Activity <hr></span></li>
+                <li id="list"><a href="">Requested Properties
+                  <span class="badge">NEW</span></a>
+                </li><br>
+                <li id="list"><a href="">Contacted Properties</a></li><br>
+                <li id="list"><a href="">Viewed Properties</a></li><br>
+                <li id="list"><a href="">Shortlisted Properties</a></li><br>
+                <li id="list"><a href="">Searches</a></li><hr><br>
+                <li class="recomdation" id="list"><a href="">Rcommendations</a></li>
+                <li class="profile" id="list"><a th:href="@{'/profile'}">My Profile</a></li><hr>
+            <li>
+                <a href="/logout">
+                    <button class="btn-log">Sign out</button>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<div id="userNotificationWrapper"
+     th:if="${session.user != null}"
+     th:attr="data-user-id=${session.user.id}">
+
+    <div class="bell-icon">
+        🔔
+        <span class="notifi-badge" id="userNotificationCount">0</span>
+    </div>
+     
+    <div id="userNotificationDropdown"
+         class="notification-card hidden">
+        <div class="empty">No notifications</div>
+        
+       <!--   <a href="${n.agent ? '/user/reject-reason-page/' + n.agent.id : '#'}"
+     title="View Reject Reason"
+      style="text-decoration:none; font-size:18px;">
+     👁️
+    </a>-->
+
+        
+    </div>
+</div>
+
+
+
+             <a th:href="@{'/agentpos'}">
+           <div class="dev1-postproperty" style="color:black;">
+                Post Property 
+                <span class="dev1-badge">FREE</span>
+           </div>
+           </a> 
+           
+
+          </div>
+        </div>
+    </header>
+
+    <nav class="nav-header">
+        <div class="nav-container">
+            <!-- Desktop Menu -->
+            <div class="desktop-menu">
+                <div class="menu-items">
+                    <!-- Buy Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="buy">
+                            Buy
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Rent Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="rent">
+                            Rent
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Sell Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="sell">
+                            Sell
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Home Loans Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="loans" style="width: 143px;">
+                            Home Loans
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Home Interiors Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="interiors" style="width: 143px;">
+                            Home Interiors
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- MB Advice Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="advice" style="width: 163px;">
+                            MB Advice
+                            <span class="badge-new">NEW</span>
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Help Menu -->
+                    <div class="menu-item">
+                        <button class="menu-button" data-menu="help">
+                            Help
+                            <svg class="icon-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <div class="mobile-header">
+                <span class="mobile-title">Menu</span>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menus (Desktop) -->
+        <div class="mega-menu" id="megaMenu">
+            <div class="mega-menu-container">
+                <!-- Buy Dropdown -->
+                <div class="dropdown-content" id="buy-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(5, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Popular Choices</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Ready to Move</a></li>
+                                <li><a href="#">Owner Properties</a></li>
+                                <li><a href="#">Budget Homes</a></li>
+                                <li><a href="#">Premium Homes</a></li>
+                                <li><a href="#">New Projects <span class="badge-magic">magicHomes</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Property Types</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Flats in Mumbai</a></li>
+                                <li><a href="#">House for sale in Mumbai</a></li>
+                                <li><a href="#">Villa in Mumbai</a></li>
+                                <li><a href="#">Plot in Mumbai</a></li>
+                                <li><a href="#">Office Space in Mumbai</a></li>
+                                <li><a href="#">Commercial Space in Mumbai</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Budget</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Under ₹ 50 Lac</a></li>
+                                <li><a href="#">₹ 50 Lac - ₹ 1 Cr</a></li>
+                                <li><a href="#">₹ 1 Cr - ₹ 1.5 Cr</a></li>
+                                <li><a href="#">Above ₹ 1.5 Cr</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Explore</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Localities in Mumbai</a></li>
+                                <li><a href="#">Projects in Mumbai</a></li>
+                                <li><a href="#">Find an Agent</a></li>
+                                <li><a href="#">Home Interiors in Mumbai</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Buying Tools</h3>
+                            <ul class="column-list">
+                                <li><a href="#">PropWorth</a></li>
+                                <li><a th:href="@{/ratestrends}">Rates & Trends</a></li>
+                                <li><a href="#">Buy vs Rent</a></li>
+                                <li><a href="#">Tips and Guides</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rent Dropdown -->
+                <div class="dropdown-content" id="rent-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Popular Choices</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Ready to Move</a></li>
+                                <li><a href="#">Owner Properties</a></li>
+                                <li><a href="#">Verified Properties</a></li>
+                                <li><a href="#">Furnished Homes</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Property Types</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Flats for Rent in Mumbai</a></li>
+                                <li><a href="#">House for Rent in Mumbai</a></li>
+                                <li><a href="#">Villa for Rent in Mumbai</a></li>
+                                <li><a href="#">Office Space for Rent</a></li>
+                                <li><a href="#">Commercial Space for Rent</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Budget</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Under ₹ 10,000</a></li>
+                                <li><a href="#">₹ 10,000 - ₹ 20,000</a></li>
+                                <li><a href="#">₹ 20,000 - ₹ 30,000</a></li>
+                                <li><a href="#">Above ₹ 30,000</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Explore</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Localities in Mumbai</a></li>
+                                <li><a href="#">PG in Mumbai</a></li>
+                                <li><a href="#">Flatmates</a></li>
+                                <li><a href="#">Rental Agreement</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sell Dropdown -->
+                <div class="dropdown-content" id="sell-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Selling Tools</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Post Property FREE</a></li>
+                                <li><a href="#">Property Valuation</a></li>
+                                <li><a href="#">Selling Guide</a></li>
+                                <li><a href="#">Expert Consultation</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Services</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Legal Services</a></li>
+                                <li><a href="#">Property Management</a></li>
+                                <li><a href="#">Home Staging</a></li>
+                                <li><a href="#">Professional Photography</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home Loans Dropdown -->
+                <div class="dropdown-content" id="loans-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Loan Products</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Home Loan</a></li>
+                                <li><a href="#">Loan Against Property</a></li>
+                                <li><a href="#">Balance Transfer</a></li>
+                                <li><a href="#">Top-up Loan</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Tools & Calculators</h3>
+                            <ul class="column-list">
+                                <li><a href="#">EMI Calculator</a></li>
+                                <li><a href="#">Eligibility Calculator</a></li>
+                                <li><a href="#">Compare Rates</a></li>
+                                <li><a href="#">Apply for Loan</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Resources</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Loan Guide</a></li>
+                                <li><a href="#">Tax Benefits</a></li>
+                                <li><a href="#">Documentation</a></li>
+                                <li><a href="#">FAQs</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home Interiors Dropdown -->
+                <div class="dropdown-content" id="interiors-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Services</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Modular Kitchen</a></li>
+                                <li><a href="#">Wardrobe Design</a></li>
+                                <li><a href="#">Full Home Design</a></li>
+                                <li><a href="#">Renovation</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Inspiration</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Design Gallery</a></li>
+                                <li><a href="#">Room Ideas</a></li>
+                                <li><a href="#">Style Guide</a></li>
+                                <li><a href="#">Cost Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Get Started</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Free Consultation</a></li>
+                                <li><a href="#">Get Quote</a></li>
+                                <li><a href="#">Design Packages</a></li>
+                                <li><a href="#">Partner with Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MB Advice Dropdown -->
+                <div class="dropdown-content" id="advice-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Expert Advice</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Property Advice</a></li>
+                                <li><a href="#">Legal Advice</a></li>
+                                <li><a href="#">Investment Tips</a></li>
+                                <li><a href="#">Market Insights</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Resources</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Buying Guide</a></li>
+                                <li><a href="#">Selling Guide</a></li>
+                                <li><a href="#">Renting Guide</a></li>
+                                <li><a href="#">Home Loan Guide</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Dropdown -->
+                <div class="dropdown-content" id="help-dropdown">
+                    <div class="dropdown-grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <div class="dropdown-column">
+                            <h3 class="column-title">Support</h3>
+                            <ul class="column-list">
+                                <li><a th:href="@{/contactus}">Contact Us</a></li>
+                                <li><a th:href="@{/faqs}">FAQs</a></li>
+                                <li><a th:href="@{/feedback}">Feedback</a></li>
+                                <li><a th:href="@{/reportissue}">Report Issue</a></li>
+                            </ul>
+                        </div>
+                        <div class="dropdown-column">
+                            <h3 class="column-title">About Us</h3>
+                            <ul class="column-list">
+                                <li><a th:href="@{/companyinfo}">Company Info</a></li>
+                                <li><a th:href="@{/career}">Careers</a></li>
+                                <li><a th:href="@{/terms}">Terms & Conditions</a></li>
+                                <li><a th:href="@{/privacypolicy}">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <!-- Buy Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="buy">
+                        <span>Buy</span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="buy-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Popular Choices</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Ready to Move</a></li>
+                                <li><a href="#">Owner Properties</a></li>
+                                <li><a href="#">Budget Homes</a></li>
+                                <li><a href="#">Premium Homes</a></li>
+                                <li><a href="#">New Projects <span class="badge-magic">magicHomes</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Property Types</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Flats in Mumbai</a></li>
+                                <li><a href="#">House for sale in Mumbai</a></li>
+                                <li><a href="#">Villa in Mumbai</a></li>
+                                <li><a href="#">Plot in Mumbai</a></li>
+                                <li><a href="#">Office Space in Mumbai</a></li>
+                                <li><a href="#">Commercial Space in Mumbai</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Budget</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Under ₹ 50 Lac</a></li>
+                                <li><a href="#">₹ 50 Lac - ₹ 1 Cr</a></li>
+                                <li><a href="#">₹ 1 Cr - ₹ 1.5 Cr</a></li>
+                                <li><a href="#">Above ₹ 1.5 Cr</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Explore</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Localities in Mumbai</a></li>
+                                <li><a href="#">Projects in Mumbai</a></li>
+                                <li><a href="#">Find an Agent</a></li>
+                                <li><a href="#">Home Interiors in Mumbai</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Buying Tools</h3>
+                            <ul class="column-list">
+                                <li><a href="#">PropWorth</a></li>
+                                <li><a th:href="@{/ratestrends}">Rates & Trends</a></li>
+                                <li><a href="#">Buy vs Rent</a></li>
+                                <li><a href="#">Tips and Guides</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rent Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="rent">
+                        <span>Rent</span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="rent-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Popular Choices</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Ready to Move</a></li>
+                                <li><a href="#">Owner Properties</a></li>
+                                <li><a href="#">Verified Properties</a></li>
+                                <li><a href="#">Furnished Homes</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Property Types</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Flats for Rent in Mumbai</a></li>
+                                <li><a href="#">House for Rent in Mumbai</a></li>
+                                <li><a href="#">Villa for Rent in Mumbai</a></li>
+                                <li><a href="#">Office Space for Rent</a></li>
+                                <li><a href="#">Commercial Space for Rent</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Budget</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Under ₹ 10,000</a></li>
+                                <li><a href="#">₹ 10,000 - ₹ 20,000</a></li>
+                                <li><a href="#">₹ 20,000 - ₹ 30,000</a></li>
+                                <li><a href="#">Above ₹ 30,000</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Explore</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Localities in Mumbai</a></li>
+                                <li><a href="#">PG in Mumbai</a></li>
+                                <li><a href="#">Flatmates</a></li>
+                                <li><a href="#">Rental Agreement</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sell Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="sell">
+                        <span>Sell</span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="sell-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Selling Tools</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Post Property FREE</a></li>
+                                <li><a href="#">Property Valuation</a></li>
+                                <li><a href="#">Selling Guide</a></li>
+                                <li><a href="#">Expert Consultation</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Services</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Legal Services</a></li>
+                                <li><a href="#">Property Management</a></li>
+                                <li><a href="#">Home Staging</a></li>
+                                <li><a href="#">Professional Photography</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home Loans Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="loans">
+                        <span>Home Loans</span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="loans-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Loan Products</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Home Loan</a></li>
+                                <li><a href="#">Loan Against Property</a></li>
+                                <li><a href="#">Balance Transfer</a></li>
+                                <li><a href="#">Top-up Loan</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Tools & Calculators</h3>
+                            <ul class="column-list">
+                                <li><a href="#">EMI Calculator</a></li>
+                                <li><a href="#">Eligibility Calculator</a></li>
+                                <li><a href="#">Compare Rates</a></li>
+                                <li><a href="#">Apply for Loan</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Resources</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Loan Guide</a></li>
+                                <li><a href="#">Tax Benefits</a></li>
+                                <li><a href="#">Documentation</a></li>
+                                <li><a href="#">FAQs</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Home Interiors Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="interiors">
+                        <span>Home Interiors</span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="interiors-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Services</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Modular Kitchen</a></li>
+                                <li><a href="#">Wardrobe Design</a></li>
+                                <li><a href="#">Full Home Design</a></li>
+                                <li><a href="#">Renovation</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Inspiration</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Design Gallery</a></li>
+                                <li><a href="#">Room Ideas</a></li>
+                                <li><a href="#">Style Guide</a></li>
+                                <li><a href="#">Cost Calculator</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Get Started</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Free Consultation</a></li>
+                                <li><a href="#">Get Quote</a></li>
+                                <li><a href="#">Design Packages</a></li>
+                                <li><a href="#">Partner with Us</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MB Advice Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="advice">
+                        <span>
+                            MB Advice
+                            <span class="badge-new">NEW</span>
+                        </span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="advice-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Expert Advice</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Property Advice</a></li>
+                                <li><a href="#">Legal Advice</a></li>
+                                <li><a href="#">Investment Tips</a></li>
+                                <li><a href="#">Market Insights</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">Resources</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Buying Guide</a></li>
+                                <li><a href="#">Selling Guide</a></li>
+                                <li><a href="#">Renting Guide</a></li>
+                                <li><a href="#">Home Loan Guide</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Mobile -->
+                <div class="mobile-menu-item">
+                    <button class="mobile-menu-button" data-mobile-menu="help">
+                        <span>Help</span>
+                        <svg class="icon-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <div class="mobile-submenu" id="help-mobile">
+                        <div class="mobile-column">
+                            <h3 class="column-title">Support</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Contact Us</a></li>
+                                <li><a href="#">FAQs</a></li>
+                                <li><a href="#">Feedback</a></li>
+                                <li><a href="#">Report Issue</a></li>
+                            </ul>
+                        </div>
+                        <div class="mobile-column">
+                            <h3 class="column-title">About Us</h3>
+                            <ul class="column-list">
+                                <li><a href="#">Company Info</a></li>
+                                <li><a href="#">Careers</a></li>
+                                <li><a href="#">Terms & Conditions</a></li>
+                                <li><a href="#">Privacy Policy</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+ 
+  <div class="search-header">
+    <h1><span th:text="${cmsAdmin.cms_caption}"></span></h1>
+</div>
+ 
+  <div class="main-wrapper">
+        <!-- Left Section -->
+        <div class="left-section">
+            <!-- Tabs -->
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="Buy">Buy</button>
+                <button class="tab-btn" data-tab="Rent">Rent</button>
+                <button class="tab-btn" data-tab="magicBricks" style="width: 120px;">paarsh project</button>
+                <button class="tab-btn" data-tab="Plot">Plot</button>
+                <button class="tab-btn" data-tab="Commercial">Commercial</button>
+                <button class="tab-btn" data-tab="Post" style="width: 180px;">Post Free Property Ad</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-wrapper">
+                <!-- Location Input -->
+                <div class="input-field">
+                    <svg class="red-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <input type="text" id="locationsInput" placeholder="Enter City, Locality, Project">
+                </div>
+
+                <!-- Property Type -->
+                <div class="input-field">
+                    <svg class="red-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <select id="propertyType">
+                        <option>Flat +1</option>
+                        <option>Flat +2</option>
+                        <option>Flat +3</option>
+                        <option>Villa</option>
+                        <option>House</option>
+                        <option>Office</option>
+                        <option>Shop</option>
+                    </select>
+                </div>
+
+                <!-- Budget -->
+                <div class="input-field">
+                    <span class="rupee-symbol">₹</span>
+                    <select id="budgetSelect">
+                        <option value="">Budget</option>
+                        <option>Under 50L</option>
+                        <option>50L - 1Cr</option>
+                        <option>1Cr - 2Cr</option>
+                        <option>2Cr - 5Cr</option>
+                        <option>5Cr+</option>
+                    </select>
+                </div>
+
+                <!-- Search Button -->
+                <button class="search-btn" id="searchButton">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="11" cy="11" r="8" stroke-width="2"/>
+                        <path d="m21 21-4.35-4.35" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Search
+                </button>
+            </div>
+
+            <!-- Search Results -->
+            <div class="results-box" id="resultsBox">
+                <p id="resultsText"></p>
+            </div>
+        </div>
+
+         
+     <!-- Right Section - Banner--> 
+<div class="right-section">
+    <div class="banner-box">
+
+        <div class="banner-slider">
+
+            <div th:if="${cmsAdmin != null and cmsAdmin.banner_image != null}"
+                 th:each="img : ${#strings.arraySplit(cmsAdmin.banner_image, ',')}"
+                 class="slide-img">
+
+                <img th:src="'data:image/jpeg;base64,' + ${img}" />
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+    
+    
+    </div>
+    
+
+  <section>
+    <div class="container mt-4">
+
+      <h2>Because you searched Nashik</h2>
+
+      <div class="card-c">
+
+      
+        <div class="c">
+          <div>
+            <a href="because section/because.html">
+            <p><strong><img src="images/14K_plus_no_bg.png" alt="" height="25px"></strong><span th:text="${cards['card1'] ?: 'Card 1'}">Properties listed for you</span></p>
+            Continue last search →</a>
+          </div>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="6" x2="12" y2="12" />
+            <line x1="12" y1="12" x2="16" y2="14" />
+          </svg>
+        </div>
+
+       
+        <div class="c">
+          <div>
+            <p th:text="${cards['card2'] ?: 'Card 2'}">Get personalised property<br>recommendations from us</p>
+            <a href="#">See all →</a>
+          </div>
+         
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <circle cx="15" cy="9" r="3" />
+            <path d="M9 15L15 9M9 15H5v4h4v-4z" />
+          </svg>
+        </div>
+
+      
+        <div class="c">
+          <div>
+            <p th:text="${cards['card3'] ?: 'Card 3'}">Top Handpicked Projects<br>for you</p>
+            <a href="#">See all →</a>
+          </div>
+         
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <line x1="9" y1="3" x2="9" y2="21" />
+            <line x1="15" y1="3" x2="15" y2="21" />
+            <line x1="3" y1="9" x2="21" y2="9" />
+            <line x1="3" y1="15" x2="21" y2="15" />
+          </svg>
+        </div>
+
+       
+        <div class="c">
+          <div>
+            <a href="because section/because.html">
+           <p th:text="${cards['card4'] ?: 'Card 4'}">Top Exclusive Owner Properties</p>
+           
+            See all →</a>
+          </div>
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z" />
+            <circle cx="12" cy="11" r="2" />
+          </svg>
+        </div>
+      </div>
+      <br><br>
+      <div class="section-title">
+        <h2>Featured Projects </h2><a href="#" class="float-end text-danger">See all Projects</a>
+      </div>
+      <div class="container mt-5">
+        <div class="scroll-wrapper">
+  
+
+         
+          <div class="scroll-container" id="cardContainer" >
+
+            <!-- Card 1 -->
+            <div class="card" th:each="project : ${projects}">
+			    <a th:href="@{/featureproject/featureone/{id}(id=${project.id})}">
+			        <!-- ✅ Image (if available) -->
+			        <div class="card_img"
+			             th:if="${project.projectImages != null and !#strings.isEmpty(project.projectImages)}">
+			
+			            <img th:src="'data:image/jpeg;base64,' + ${project.projectImages.split(',')[0]}"
+			                 class="card-img-top"
+			                 alt="Project Image">
+			        </div>
+			        <!-- ❌ No Image -->
+			        <div class="card_img"
+			             th:if="${project.projectImages == null or #strings.isEmpty(project.projectImages)}">
+			            <img src="/images/no-image.png"
+			                 class="card-img-top"
+			                 alt="No Image">
+			        </div>
+			
+			        <div class="card-body">
+			            <!-- Builder Logo -->
+			            <div class="builder_logo">
+			                <img src="https://cdn.staticmb.com/property/microsite/mbimages/01203039/projectshowcase-logo.jpg"
+			                     alt="Builder Logo">
+			            </div>
+			            <!-- Project Info -->
+			            <div class="project_info">
+			                <h6 class="card-title" th:text="${project.projectName}"></h6>
+			                <p class="card-text property-tag">
+			                    by <span th:text="${project.builderName}"></span><br>
+			                    <span th:text="${project.location}"></span>,
+			                    <span th:text="${project.city}"></span>
+			                </p>
+			            </div>
+			            <!-- Price + Type -->
+			            <div class="card_1">
+			                <p>
+			                    <span th:text="${project.projectType}"></span><br>
+			                    <b>₹<span th:text="${project.price}"></span></b>
+			                </p>
+			                <button type="button">View Detail</button>
+			            </div>
+			        </div>
+			    </a>
+			</div>
+          
+            <!-- Card 2 -->
+            <div class="card" >
+               <a href="Fetured project/feture1.html">
+              <div class="card_img">
+                <img src="images/b2.jfif" class="card-img-top" alt="...">
+              </div>
+              <div class="card-body">
+                <div>
+                  <img src="https://cdn.staticmb.com/property/microsite/mbimages/01203039/projectshowcase-logo.jpg"
+                    alt="">
+                </div>
+                <div>
+                  <h6 class="card-title" >Anandvan</h6>
+                  
+                  <p class="card-text property-tag" >
+                    by Ravi Mahajan Builders & Developers<br>
+                    Devdaya Nashik, Nashik<br>Marketed by Ravi Mahajan Builders & Developers
+                  </p>
+                </div>
+                <div class="card_1">
+                  <p>2, 3 BHK Flats<br><b >₹50.8 Lac</b></p>
+                  <button>View Detail</button>
+                </div>
+              </div>
+             </a>
+            </div>
+                       
+          </div>
+        </div>
+      </div>
+      <br><br>
+      <div class="section-title">
+        <h2>Popular Owner Properties </h2><a href="#" class="float-end text-danger">See all Properties &rarr;</a>
+      </div>
+
+      <div class="container mt-5">
+        <div class="scroll-wrapper">
+        
+          
+          <div class="scroll-container" id="cardCon">
+            <!-- Card 1 -->
+            <div class="card">
+               <a th:href="@{'/propertyowner'}">
+              <div class="card_img">
+                <img src="images/p1.jfif" class="card-img-top" alt="...">
+              </div>
+              <div class="card-body">
+                <div>
+                  <p class="card-text property-tag">1 BHK Flat<br>
+                    <b>₹33 Lac | 750 sqft</b><br>
+                    sneha nagar, nashik<br>
+                  <p class="p">Ready to move</p>
+                  <button class="b">View Detail</button>
+                  </p>
+                </div>
+              </div>
+               </a>
+            </div>
+            <div class="card">
+               <a th:href="@{'/propertyowner'}">
+              <div class="card_img">
+                <img src="images/p2.jfif" class="card-img-top" alt="...">
+              </div>
+              <div class="card-body">
+                <div>
+                  <p class="card-text property-tag">1 BHK Flat<br>
+                    <b>₹33 Lac | 750 sqft</b><br>
+                    sneha nagar, nashik<br>
+                  <p class="p">Ready to move</p>
+                  <button class="b">View Detail</button>
+                  </p>
+                </div>
+              </div>
+               </a>
+            </div>
+            <div class="card">
+               <a th:href="@{'/propertyowner'}">
+              <div class="card_img">
+                <img src="images/p3.jfif" class="card-img-top" alt="...">
+              </div>
+              <div class="card-body">
+                <div>
+                  <p class="card-text property-tag">1 BHK Flat<br>
+                    <b>₹33 Lac | 750 sqft</b><br>
+                    sneha nagar, nashik<br>
+                  <p class="p">Ready to move</p>
+                  <button class="b">View Detail</button>
+                  </p>
+                </div>
+              </div>
+               </a>
+            </div>
+            <div class="card">
+               <a th:href="@{'/propertyowner'}">
+              <div class="card_img">
+                <img src="images/p4.jfif" class="card-img-top" alt="...">
+              </div>
+              <div class="card-body">
+                <div>
+                  <p class="card-text property-tag">1 BHK Flat<br>
+                    <b>₹33 Lac | 750 sqft</b><br>
+                    sneha nagar, nashik<br>
+                  <p class="p">Ready to move</p>
+                  <button class="b">View Detail</button>
+                  </p>
+                </div>
+              </div>
+               </a>
+            </div>
+            <div class="card">
+               <a th:href="@{'/propertyowner'}">
+              <div class="card_img">
+                <img src="images/p5.jfif" class="card-img-top" alt="...">
+              </div>
+              <div class="card-body">
+                <div>
+                  <p class="card-text property-tag">1 BHK Flat<br>
+                    <b>₹33 Lac | 750 sqft</b><br>
+                    sneha nagar, nashik<br>
+                  <p class="p">Ready to move</p>
+                  <button class="b">View Detail</button>
+                  </p>
+                </div>
+              </div>
+               </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+  </section>
+ 
+  <section class="container mb-5">
+    <div class="mb-3">
+      <h2 class="section-title-ps">Property Services</h2>
+    </div>
+    <div class="PropertyDeals">
+      <div class="property">
+        <a href="Home loan/homeloan.html">
+        <img th:if="${cmsAdmin != null and cmsAdmin.card1Image != null}"
+     th:src="'data:image/jpeg;base64,' + ${cmsAdmin.card1Image}"
+     alt="Card Image">
+<img th:unless="${cmsAdmin != null and cmsAdmin.card1Image != null}"
+     th:src="@{/images/image1.jpg}"
+     alt="Default">
+             
+        <div class="text">
+          <h2 th:text="${cmsAdmin.card1Title}">Best Home Loan Deals</h2>
+          <p th:text="${cmsAdmin.card1Desc}">Compare & choose from 34+ banks to get the best home loan deal</p>
+        </div>
+        </a>
+      </div>
+      <div class="property">
+        <!-- CARD 2 IMAGE -->
+<img th:if="${cmsAdmin != null and cmsAdmin.card2Image != null}"
+     th:src="'data:image/jpeg;base64,' + ${cmsAdmin.card2Image}"
+     alt="Card 2 Image">
+
+<img th:unless="${cmsAdmin != null and cmsAdmin.card2Image != null}"
+     th:src="@{/images/image2.jpg}"
+     alt="Default">
+     
+        <div class="text">
+          <h2 th:text="${cmsAdmin.card2Title}">Home Interiors</h2>
+          <p th:text="${cmsAdmin.card2Desc}">Transform your space with our trusted Decor partners</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mb-5">
+    <div class="Propworth">
+      <div class="prop-content">
+        <img src="images/rs.jpg"  alt="Propworth Icon">
+        <strong>PropWorth</strong>
+        <h2>Check Estimated Transaction Price of any Property</h2>
+        <ul>
+          <li>98% accuracy backed by ML models</li>
+          <li>Insight from 1 Crore + listings posted annually</li>
+        </ul>
+      </div>
+      <div>
+        <div class="estimate-box">
+          <input type="text" placeholder="Enter Project/Locality">
+          <button>Get Estimate</button>
+        </div>
+        <small>Most accurate estimate in just 30 seconds</small>
+      </div>
+    </div>
+  </section>
+
+  
+  <div class="vp-box-section">
+    <div class="vp-box-header">
+      <h2>Top Projects <span class="vp-box-badge">PaarshHomes</span></h2>
+      <a href="#">See all Projects →</a>
+    </div>
+    <div class="vp-box-scroll">
+      <div class="vp-box-card">
+          <a href="Fetured project/feture1.html">
+        <img src="images/b1.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>The Grand By Parksyde Ph...</h4>
+          <p>by Parksyde</p>
+          <p>Chandsi, Nashik</p>
+          <p>3, 4 BHK Flats</p>
+          <p class="vp-box-price">₹95 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Parksyde</p>
+        </div>
+          </a>
+      </div>
+      <div class="vp-box-card">
+         <a href="Fetured project/feture1.html">
+        <img src="images/b2.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>Parksyde Nest</h4>
+          <p>Jaikumar Constructions Ltd</p>
+          <p>Panchvati, Nashik</p>
+          <p>2, 3 BHK Flats</p>
+          <p class="vp-box-price">₹40 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Jaikumar Constructions Ltd</p>
+        </div>
+         </a>
+      </div>
+      <div class="vp-box-card">
+         <a href="Fetured project/feture1.html">
+        <img src="images/b3.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>The Grand By Parksyde Ph...</h4>
+          <p>Parksyde</p>
+          <p>Chandsi, Nashik</p>
+          <p>3, 4 BHK Flats</p>
+          <p class="vp-box-price">₹95 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Parksyde</p>
+        </div>
+         </a>
+        </div>
+        <div class="vp-box-card">
+           <a href="Fetured project/feture1.html">
+        <img src="images/b4.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>The Grand By Parksyde Ph...</h4>
+          <p>by Parksyde</p>
+          <p>Chandsi, Nashik</p>
+          <p>3, 4 BHK Flats</p>
+          <p class="vp-box-price">₹95 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Parksyde</p>
+        </div>
+          </a>
+      </div>
+      <div class="vp-box-card">
+         <a href="Fetured project/feture1.html">
+        <img src="images/b5.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>Parksyde Nest</h4>
+          <p>Jaikumar Constructions Ltd</p>
+          <p>Panchvati, Nashik</p>
+          <p>2, 3 BHK Flats</p>
+          <p class="vp-box-price">₹40 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Jaikumar Constructions Ltd</p>
+        </div>
+         </a>
+      </div>
+      <div class="vp-box-card">
+       <a href="Fetured project/feture1.html">
+        <img src="images/b6.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>The Grand By Parksyde Ph...</h4>
+          <p>Parksyde</p>
+          <p>Chandsi, Nashik</p>
+          <p>3, 4 BHK Flats</p>
+          <p class="vp-box-price">₹95 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Parksyde</p>
+        </div>
+       </a>
+      </div>
+      <div class="vp-box-card">
+         <a href="Fetured project/feture1.html">
+        <img src="images/b6.jfif" alt="">
+        <div class="vp-box-body">
+          <h4>Shyam Vista</h4>
+          <p>Shyam Group</p>
+          <p>Param Pujya Ravishankarji Marg, Na...</p>
+          <p>3 BHK Flats</p>
+          <p class="vp-box-price">₹61.6 Lac onwards</p>
+          <p class="vp-box-note">Marketed by Shyam Group</p>
+        </div>
+         </a>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="vp-box-section">
+    <div class="vp-box-header">
+      <h2><span class="vp-box-underline">Tre</span>nding in Nashik</h2>
+      <a href="#">See all Properties →</a>
+    </div>
+    <div class="vp-box-scroll">
+      <div class="vp-box-card">
+         <a th:href="@{'/propertyowner'}">
+        <img src="images/p1.jfif" alt="">
+        <div class="vp-box-body">
+          <p>2 BHK Multistorey Apartment</p>
+          <p class="vp-box-price">₹1.70 Cr | 1000 sqft</p>
+          <p>Nashik Road, Nashik</p>
+          <span class="vp-box-ready">Ready to Move</span>
+        </div>
+         </a>
+      </div>
+      <div class="vp-box-card">
+         <a th:href="@{'/propertyowner'}">
+        <img src="images/p2.jfif" alt="">
+        <div class="vp-box-body">
+          <p>1 BHK Multistorey Apartment</p>
+          <p class="vp-box-price">₹1.32 Cr | 750 sqft</p>
+          <p>Gangapur road, Nashik</p>
+          <span class="vp-box-ready">Ready to Move</span>
+        </div>
+      </a>
+      </div>
+      <div class="vp-box-card">
+         <a th:href="@{'/propertyowner'}">
+        <img src="images/p3.jfif" alt="">
+        <div class="vp-box-body">
+          <p>2 BHK Multistorey Apartment</p>
+          <p class="vp-box-price">₹2.38 Cr | 780 sqft</p>
+          <p>Panchvati,Nashik</p>
+          <span class="vp-box-ready">Ready to Move</span>
+        </div>
+         </a>
+      </div>
+      <div class="vp-box-card">
+         <a th:href="@{'/propertyowner'}">
+        <img src="images/p4.jfif" alt="">
+        <div class="vp-box-body">
+          <p>4 BHK Residential House</p>
+          <p class="vp-box-price">₹4 Cr | 1940 sqft</p>
+          <p>Satpur, Nashik</p>
+          <span class="vp-box-ready">Ready to Move</span>
+        </div>
+         </a>
+      </div>
+       <div class="vp-box-card">
+         <a th:href="@{'/propertyowner'}">
+        <img src="images/p5.jfif" alt="">
+        <div class="vp-box-body">
+          <p>2 BHK Multistorey Apartment</p>
+          <p class="vp-box-price">₹2.38 Cr | 780 sqft</p>
+          <p>Indira Nagar, Nashik</p>
+          <span class="vp-box-ready">Ready to Move</span>
+        </div>
+         </a>
+      </div>
+      <div class="vp-box-card">
+         <a th:href="@{'/propertyowner'}">
+        <img src="images/p6.jfif" alt="">
+        <div class="vp-box-body">
+          <p>4 BHK Residential House</p>
+          <p class="vp-box-price">₹4 Cr | 1940 sqft</p>
+          <p>Govind Nagar, Nashik</p>
+          <span class="vp-box-ready">Ready to Move</span>
+        </div>
+         </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="new">
+    <h2>New Project Gallary
+      <hr>
+    </h2>
+    <span>PaarshHomes</span>
+    <!-- <img src="logo.svg" alt=""> -->
+    <a href="">
+      <P>See All Projects &#8594;</P>
+    </a>
+  </div>
+
+  <div class="mainsection">
+
+    <div class="mysection">
+      <div class="pg1">
+        <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil1.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+            <a href="Fetured project/feture1.html">
+            <h3>Seven Colors</h3>
+            <p>Agrawal Associate <br>Govind nagar</p>
+            <p id="p1">3 BHK Flats</p>
+            <b>₹ 85 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Agrawal Associate</p>
+          </a>
+        </div>
+        </a>
+      </div>
+
+      <div class="pg1">
+        <div class="buil1">
+            <a href="Fetured project/feture1.html">
+          <img src="images/buil2.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+          <a href="Fetured project/feture1.html">
+            <h3>Shilpa Mdhuvan</h3>
+            <p>Shilpa Estates <br>Nashik Road</p>
+            <p id="p1">2,3,4 BHK Flats</p>
+            <b>₹ 33.7 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Shilpa Mdhuvan</p>
+          </a>
+        </div>
+      </a>
+      </div>
+
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil3.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+           <a href="Fetured project/feture1.html">
+            <h3>Govind Riverine</h3>
+            <p>Govind Madhwai & Associate <br>Gangapur Road</p>
+            <p id="p1">2,3,4 BHK Flat</p>
+            <b>₹ 85 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Govind Madhwai</p>
+          </a>
+        </div>
+          </a>
+      </div>
+
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil4.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+           <a href="Fetured project/feture1.html">
+            <h3>Highland sky</h3>
+            <p>Viraj Developers <br>Adgaon</p>
+            <p id="p1">2,3 BHK Flats</p>
+            <b>₹ 32.2 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Viraj Developers</p>
+          </a>
+        </div>
+          </a>
+      </div>
+
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil1.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+            <a href="Fetured project/feture1.html">
+            <h3>Highland sky</h3>
+            <p>Viraj Developers <br>Adgaon</p>
+            <p id="p1">2,3 BHK Flats</p>
+            <b>₹ 32.2 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Viraj Developers</p>
+          </a>
+        </div>
+          </a>
+      </div>
+    </div>
+
+
+    <div class="mysection">
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil5.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+          <a href="Fetured project/feture1.html">
+            <h3>Anand Vatika</h3>
+            <p>Vishvakarma Builders & Dev... <br>Nashik Road</p>
+            <p id="p1">3 BHK Flat</p>
+            <b>₹ 83.7 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Vishvakarma Builders</p>
+          </a>
+        </div>
+          </a>
+      </div>
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil6.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+          <a href="Fetured project/feture1.html">
+            <h3>Keystone Vasant Vihar</h3>
+            <p>Keystone Construction <br>Gangapur Road</p>
+            <p id="p1">3 BHK Flats</p>
+            <b>₹ 1.16 cr</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Keystone Construction</p>
+          </a>
+        </div>
+          </a>
+      </div>
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil7.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+            <a href="Fetured project/feture1.html">
+            <h3>Shilpa Mdhuvan</h3>
+            <p>Shilpa Estates <br>Gangapur Road</p>
+            <p id="p1">1,2 BHK Flats</p>
+            <b>₹ 19.8 Lakhs</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Shilpa Mdhuvan</p>
+          </a>
+        </div>
+          </a>
+      </div>
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil8.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+          <a href="Fetured project/feture1.html">
+            <h3>Ram Regency</h3>
+            <p>Rakasheth Mali Builders LLP <br>Gangapur Road</p>
+            <p id="p1">3,4 BHK Flats & Penthouse</p>
+            <b>₹ 1.25 cr</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Rakasheth Mali Builders</p>
+          </a>
+        </div>
+          </a>
+      </div>
+
+      <div class="pg1">
+          <a href="Fetured project/feture1.html">
+        <div class="buil1">
+          <img src="images/buil1.jpg" alt="" height="182px" width="136px">
+        </div>
+        <div class="s1">
+           <a href="Fetured project/feture1.html">
+            <h3>Ram Regency</h3>
+            <p>Rakasheth Mali Builders LLP <br>Gangapur Road</p>
+            <p id="p1">3,4 BHK Flats & Penthouse</p>
+            <b>₹ 1.25 cr</b>
+            <span>Onwards</span>
+            <p id="p2">Marketed By Rakasheth Mali Builders</p>
+          </a>
+        </div>
+          </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mysection2">
+
+    <div class="explore_k">
+      <h3>Explore</h3>
+      <p>Popular Localities<br> In Mumbai
+        <hr>
+      </p>
+    </div>
+
+    <div class="mainexplore">
+      <div class="explore1">
+        <a href="">
+          <h4>Western Express Highway</h4>
+          <p>₹ 11,290 - 34,960 per sqft</p>
+          <b>4.1 </b>
+          <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+          <span id="r1">14 Reviews</span>
+          <div class="e1">
+            <img src="images/2buil1.png" alt="" height="56px" width="56px">
+            <p>14 Properties For Sale &#8594;</p>
+          </div>
+        </a>
+      </div>
+      <div class="explore1">
+        <a href="">
+          <h4>Eastern Express Highway</h4>
+          <p>₹ 13,394 - 32,469 per sqft</p>
+          <b>4.1 </b>
+          <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+          <span id="r1">8 Reviews</span>
+          <div class="e1">
+            <img src="images/2buil2.png" alt="" height="56px" width="56px">
+            <p>11 Properties For Sale &#8594;</p>
+          </div>
+        </a>
+      </div>
+      <div class="explore1">
+        <a href="">
+          <h4>Laal Bahadur Shastri Marg</h4>
+          <p>₹ 16,540 - 38,320 per sqft</p>
+          <b>4.1 </b>
+          <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+          <span id="r1">54 Reviews</span>
+          <div class="e1">
+            <img src="images/2buil3.png" alt="" height="56px" width="56px">
+            <p>26 Properties For Sale &#8594;</p>
+          </div>
+        </a>
+      </div>
+      <div class="explore1">
+        <a href="">
+          <h4>New Link Road</h4>
+          <p>₹ 14,210 - 31,810 per sqft</p>
+          <b>4.1 </b>
+          <i class="fa-solid fa-star" style="color: #FFD43B;"></i>
+          <span id="r1">24 Reviews</span>
+          <div class="e1">
+            <img src="images/2buil4.png" alt="" height="56px" width="56px">
+            <p>17 Properties For Sale &#8594;</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+
+
+  
+  <div class="container-lg">
+ 
+    <section class="mb-5">
+      <div class="section-header">
+        <h2>Exclusive Owner Properties in Nashik</h2>
+        <a href="#" class="see-all-link">See all Properties &rarr;</a>
+      </div>
+      <div class="horizontal-scroll-section">
+        <div class="horizontal-scroll-wrapper" id="exclusive-properties-scroller">
+         
+          <div class="scroll-card">
+              <a th:href="@{'/propertyowner'}">
+            <div class="property-card">
+              <div class="img-container"><img src="images/1.jpg" class="card-img-top" alt="Property Image">
+                <div class="img-overlay"><i class="fa-solid fa-camera"></i> 20</div>
+              </div>
+              <div class="card-bodyy">
+                <p class="card-text mb-1">4 BHK Flat</p>
+                <h5 class="card-title">₹1.60 Cr</h5>
+                <p class="card-text">Gangapur Road, Nashik</p>
+                <p class="property-status">Ready to Move</p>
+              </div>
+            </div>
+              </a>
+          </div>
+          <div class="scroll-card">
+              <a th:href="@{'/propertyowner'}">
+            <div class="property-card">
+              <div class="img-container"><img src="images/1.jpg" class="card-img-top" alt="Property Image">
+                <div class="img-overlay"><i class="fa-solid fa-camera"></i> 19</div>
+              </div>
+              <div class="card-bodyy">
+                <p class="card-text mb-1">1 BHK Flat</p>
+                <h5 class="card-title">₹33 Lac</h5>
+                <p class="card-text">Sneh Nagar, Nashik</p>
+                <p class="property-status">Ready to Move</p>
+              </div>
+            </div>
+              </a>
+          </div>
+          <div class="scroll-card">
+              <a th:href="@{'/propertyowner'}">
+            <div class="property-card">
+              <div class="img-container"><img src="images/1.jpg" class="card-img-top" alt="Property Image">
+                <div class="img-overlay"><i class="fa-solid fa-camera"></i> 20</div>
+              </div>
+              <div class="card-bodyy">
+                <p class="card-text mb-1">1 BHK Flat</p>
+                <h5 class="card-title">₹29 Lac</h5>
+                <p class="card-text">Sneh Nagar, Nashik</p>
+                <p class="property-status">Ready to Move</p>
+              </div>
+            </div>
+              </a>
+          </div>
+          <div class="scroll-card">
+              <a th:href="@{'/propertyowner'}">
+            <div class="property-card">
+              <div class="img-container"><img src="images/1.jpg" class="card-img-top" alt="Property Image">
+                <div class="img-overlay"><i class="fa-solid fa-camera"></i> 2</div>
+              </div>
+              <div class="card-bodyy">
+                <p class="card-text mb-1">3 BHK Flat</p>
+                <h5 class="card-title">₹78.5 Lac</h5>
+                <p class="card-text">Nashik Road, Nashik</p>
+                <p class="property-status">Ready to Move</p>
+              </div>
+            </div>
+              </a>
+          </div>
+          <div class="scroll-card">
+              <a th:href="@{'/propertyowner'}">
+            <div class="property-card">
+              <div class="img-container"><img src="images/1.jpg" class="card-img-top" alt="Property Image">
+                <div class="img-overlay"><i class="fa-solid fa-camera"></i> 15</div>
+              </div>
+              <div class="card-bodyy">
+                <p class="card-text mb-1">2 BHK Villa</p>
+                <h5 class="card-title">₹95 Lac</h5>
+                <p class="card-text">Indira Nagar, Nashik</p>
+                <p class="property-status">Ready to Move</p>
+              </div>
+            </div>
+              </a>
+          </div>
+        </div>
+        <div class="scroll-arrow prev-arrow disabled" id="exclusive-prev"><i class="fas fa-chevron-left"></i>
+        </div>
+        
+      </div>
+    </section>
+
+   
+    <section class="my-5 py-4">
+      <div class="section-header">
+        <h2>Advice & Tools</h2>
+      </div>
+      <div class="row">
+       
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="advice-card">
+            <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h5>Rates & Trends</h5>
+            <p>Know all about Property Rates & Trends in your city.</p><a th:href="@{/ratestrends}" class="view-now-link">View now
+              &rarr;</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="advice-card">
+            <div class="icon"><i class="fa-solid fa-calculator"></i></div>
+            <h5>EMI Calculator</h5>
+            <p>Know how much you'll have to pay every month on your loan.</p><a th:href="@{'/emicalculator'}" class="view-now-link">View now
+              &rarr;</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="advice-card">
+            <div class="icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <h5>Investment Hotspot</h5>
+            <p>Discover the top localities in your city for investment.</p><a th:href="@{/investmenthotspot}" class="view-now-link">View now
+              &rarr;</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4">
+          <div class="advice-card">
+            <div class="icon"><i class="fa-solid fa-file-signature"></i></div>
+            <h5>Research Insights</h5>
+            <p>Get experts insights and research reports on real estate.</p><a th:href="@{'/researchinsights'}" class="view-now-link">View now
+              &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+      <section class="my-5">
+  <div class="section-header">
+    <h2 class="guide-title">Your Real Estate Guide</h2>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- Industry Insights -->
+    <div class="col-lg-6">
+      <div class="guide-card">
+        <h4>Industry Insights</h4>
+
+        <ul class="guide-list" th:if="${industry != null and !#lists.isEmpty(industry)}">
+          <li th:each="g : ${industry}">
+            <span>
+              <i class="fa-regular"
+                 th:classappend="${g.type == 'video'} ? ' fa-circle-play' : ' fa-file-lines'"></i>
+              <span th:text="${g.title}">Title</span>
+            </span>
+          </li>
+        </ul>
+
+        <p th:if="${industry == null or #lists.isEmpty(industry)}">
+          No industry insights available.
+        </p>
+
+        <a href="#" class="see-all-link mt-4 d-inline-block">See all →</a>
+      </div>
+    </div>
+
+   <!-- Legal Updates -->
+<div class="col-lg-6">
+  <div class="guide-card h-100 d-flex flex-column">
+    <h4>Legal Updates</h4>
+
+    <div th:if="${legal != null and !#lists.isEmpty(legal)}">
+      <div class="legal-update-item" th:each="l : ${legal}">
+
+        <!-- Image -->
+        <img src="/images/people.avif" alt="Thumbnail">
+
+        <div class="content">
+          <p th:text="${l.title}">Title</p>
+
+          <!-- Arrow text -->
+          <a href="#"
+             th:text="${l.type == 'video'} ? 'Watch video →' : 'Read article →'">
+            Read article →
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <p th:if="${legal == null or #lists.isEmpty(legal)}">
+      No legal updates available.
+    </p>
+
+    <div class="mt-auto d-flex justify-content-between align-items-end">
+      <a href="#" class="see-all-link">See all →</a>
+      <button class="explore-btn">Explore Services</button>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+    
+    <section class="mb-5">
+      <div class="section-header">
+        <h2>Fresh Properties in Nashik</h2>
+        <a href="#" class="see-all-link">See all Properties &rarr;</a>
+      </div>
+      <div class="horizontal-scroll-section">
+        <div class="horizontal-scroll-wrapper" id="fresh-properties-scroller">
+          <!-- Property Cards... -->
+          <div class="scroll-card"  th:each="agent : ${listagents}">
+              <a  th:href="@{'/propertyowner/' + ${agent.id}}">
+            <div class="property-card">
+        <div class="property-image-box">
+             <img th:if="${agent.image != null}" th:src="|data:image/jpeg;base64,${#strings.arraySplit(agent.image, ',')[0]}|"  width=299.44px; height=206.56px; />
+        </div>
+              <div class="card-bodyy">
+                <p class="card-text mb-1" th:text="${agent.flat_type} + ' Flat '">3 BHK Flat</p> 
+               
+                 <h5 class="card-title" th:text="${'₹' + (agent.price >= 10000000 ? #numbers.formatDecimal(agent.price / 10000000.0, 1, 2) + ' Cr' 
+               		: (agent.price >= 100000 ? #numbers.formatDecimal(agent.price / 100000.0, 1, 2) + ' Lac' : #numbers.formatDecimal(agent.price, 0, 0))) + ' | ' + agent.carp_area + ' sqft'}">
+               	</h5>
+            
+                <p class="card-text" th:text="${agent.loc_locality}">Dwarka, Nashik</p>    
+                <p class="property-status" th:classappend="${agent.p_status == 'Under Construction'} ? 'text-warning' : 'text-dark'" th:text="${agent.p_status}"></p>
+              </div>
+            </div>
+              </a>
+          </div>
+           <div class="scroll-card">
+               <a  th:href="@{'/propertyowner'}">
+            <div class="property-card"><img src="images/2.jpg" class="card-img-top" alt="Property Image">
+              <div class="card-bodyy">
+                <p class="card-text mb-1">2 BHK Flat</p>
+                <h5 class="card-title">₹56 Lac | 1236 sqft</h5>
+                <p class="card-text">Gangapur Road, Nashik</p>
+                <p class="property-status under-construction">Under Construction</p>
+              </div>
+            </div>
+              </a>
+          </div>
+    
+        </div>
+        <div class="scroll-arrow prev-arrow disabled" id="fresh-prev"><i class="fas fa-chevron-left"></i></div>
+       
+      </div>
+    </section>
+  </div>
+  <!-- dev jk -->
+    <!-- dev omkar -->
+
+ <div class="property-search-container">
+        <div class="property-search-wrapper">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-button tab-button--active" data-tab="buy">
+                    Buy
+                </button>
+                <button class="tab-button" data-tab="rent">
+                    Rent
+                </button>
+            </div>
+
+            <!-- Buy Tab Content -->
+            <div class="tab-content tab-content--active" id="buy-content">
+                <div class="search-categories-grid">
+                    <!-- Popular Residential Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular Residential Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Property for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Studio Apartments in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Resale House in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Villas for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Penthouse in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Ready To Move Flats in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Resale Flats in Nashik</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular BHK Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular BHK Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">1 BHK Flats in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">2 BHK Flats in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">3 BHK Flats in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">4 BHK Flats in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">1 BHK House for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">2 BHK House for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">3 BHK House for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">4 BHK House for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">2 BHK Villa for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">3 BHK Villa for Sale in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">4 BHK Villa for Sale in Nashik</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular Flat Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular Flat Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Gangapur Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Indira Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Pathardi Phata</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Nashik Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Ashoka Marg</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Serene Meadows</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Dwarka-Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Panchvati</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Sadguru Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Sale in Dhruv Nagar</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular House Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular House Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Pathardi Phata</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Gangapur Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Nashik Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Indira Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Jail Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Panchvati</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Deolali Camp</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Sale in Makhmalabad Road</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rent Tab Content -->
+            <div class="tab-content" id="rent-content">
+                <div class="search-categories-grid">
+                    <!-- Popular Rental Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular Rental Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Property for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flats for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Studio Apartments for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Hostels in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Single Room for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Lease in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Fully Furnished Flat for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Villa for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">PG in Nashik</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular BHK Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular BHK Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">1 BHK Flat for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">2 BHK Flat for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">3 BHK Flat for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">4 BHK Flat for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">1 BHK House for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">2 BHK House for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">3 BHK House for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">4 BHK House for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">2 BHK Villa for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">3 BHK Villa for Rent in Nashik</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">4 BHK Villa for Rent in Nashik</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular Flat Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular Flat Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Gangapur Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Serene Meadows</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Indira Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Govind Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Anandvalli</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in College Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Pipelane Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Rameshwar Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Mahatma Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">Flat for Rent in Ashoka Marg</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Popular House Searches -->
+                    <div class="search-category">
+                        <h3 class="search-category__title">Popular House Searches</h3>
+                        <ul class="search-category__list">
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Gangapur Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Indira Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Pathardi Phata</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Ashwin Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Mahatma Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Pathardi Road</a>
+             	               </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Sadguru Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Rajiv Nagar</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Tapovan Link Road</a>
+                            </li>
+                            <li class="search-category__item">
+                                <a href="#" class="search-category__link">House for Rent in Hanuman Nagar</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+
+  
+ <div class="container1">
+        <!-- New Projects Section -->
+        <section class="projects-section">
+            <h1 class="section-title">New Projects in Nashik</h1>
+            
+            <div class="tabs-wrapper">
+			    <div class="tabs location-tabs" id="locationTabs">
+			        <input type="button" class="tab active" data-location="panchvati" value="Panchvati">
+			        <input type="button" class="tab" data-location="pathardi" value="Pathardi Phata">
+			        <input type="button" class="tab" data-location="gangapur" value="Gangapur Road">
+			        <input type="button" class="tab" data-location="govind" value="Govind Nagar">
+			        <input type="button" class="tab" data-location="indira" value="Indira Nagar">
+			        <input type="button" class="tab" data-location="dwarka" value="Dwarka">
+			        <input type="button" class="tab" data-location="nashik" value="Nashik Road">
+			    </div>
+			</div>
+
+
+            <div class="project-list">
+                <div class="project-item">THE LEAF Apartment</div>
+                <div class="project-item">Parksyde Nest</div>
+            </div>
+        </section>
+
+        <!-- Recommended Section -->
+        <section class="recommended-section">
+            <h2 class="section-title">Recommended for You</h2>
+            
+           <div class="tabs-wrapper">
+			    <div class="tabs category-tabs" id="categoryTabs">
+			        <input type="button" class="tab active" data-category="govt" value="Govt Portals">
+			        <input type="button" class="tab" data-category="celebrity" value="Celebrity Homes">
+			        <input type="button" class="tab" data-category="decor" value="Home Decor">
+			        <input type="button" class="tab" data-category="visual" value="Visual Stories">
+			        <input type="button" class="tab" data-category="land" value="Land Records">
+			        <input type="button" class="tab" data-category="housing" value="Housing Schemes">
+			        <input type="button" class="tab" data-category="rera" value="RERA">
+			    </div>
+			
+			    <input type="button" class="scroll-arrow right" id="scrollRight" value="→">
+			</div>
+
+
+            <!-- Content for each category -->
+            <div class="category-content" id="categoryContent">
+                <div class="content-panel active" data-category="govt">
+                    <div class="property-grid">
+                        <div class="property-card">Mukesh Ambani House Antilia</div>
+                        <div class="property-card">Mannat - Shahrukh Khan House</div>
+                        <div class="property-card">Pataudi Palace</div>
+                        <div class="property-card">Salman Khan House</div>
+                        <div class="property-card">Alia Bhatt House</div>
+                        <div class="property-card">Virat Kohli House</div>
+                    </div>
+                    <div class="property-grid">
+                        <div class="property-card">MS Dhoni Farm House</div>
+                        <div class="property-card">Ajay Devgan House</div>
+                        <div class="property-card">Hrithik Roshan House</div>
+                        <div class="property-card">Amitabh Bachchan House</div>
+                        <div class="property-card">Gautam Adani House</div>
+                    </div>
+                </div>
+
+                <div class="content-panel" data-category="celebrity">
+                    <div class="property-grid">
+                        <div class="property-card">Celebrity Home 1</div>
+                        <div class="property-card">Celebrity Home 2</div>
+                        <div class="property-card">Celebrity Home 3</div>
+                    </div>
+                </div>
+
+                <div class="content-panel" data-category="decor">
+                    <div class="property-grid">
+                        <div class="property-card">Modern Decor Ideas</div>
+                        <div class="property-card">Classic Interior</div>
+                        <div class="property-card">Contemporary Design</div>
+                    </div>
+                </div>
+
+                <div class="content-panel" data-category="visual">
+                    <div class="property-grid">
+                        <div class="property-card">Visual Story 1</div>
+                        <div class="property-card">Visual Story 2</div>
+                        <div class="property-card">Visual Story 3</div>
+                    </div>
+                </div>
+
+                <div class="content-panel" data-category="land">
+                    <div class="property-grid">
+                        <div class="property-card">Land Record 1</div>
+                        <div class="property-card">Land Record 2</div>
+                        <div class="property-card">Land Record 3</div>
+                    </div>
+                </div>
+
+                <div class="content-panel" data-category="housing">
+                    <div class="property-grid">
+                        <div class="property-card">Housing Scheme 1</div>
+                        <div class="property-card">Housing Scheme 2</div>
+                        <div class="property-card">Housing Scheme 3</div>
+                    </div>
+                </div>
+
+                <div class="content-panel" data-category="rera">
+                    <div class="property-grid">
+                        <div class="property-card">RERA Information 1</div>
+                        <div class="property-card">RERA Information 2</div>
+                        <div class="property-card">RERA Information 3</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Area Calculator Section -->
+        <section class="calculator-section">
+            <h2 class="section-title">Area Calculator</h2>
+            <div class="tabs-wrapper">
+                <div class="calculator-tabs" id="calculatorTabs">
+                    <a th:href="@{/sqft-sqm}" class="calc-tab active" data-calc="sqft-sqm">Square Feet to Square M...</a>
+                    <a th:href="@{/sqm-sqf}" class="calc-tab" data-calc="sqm-sqf">Square Meter to Square F...</a>
+                    <a th:href="@{/hectare-acre}" class="calc-tab" data-calc="hectare">Hectare to Acre</a>
+                    <a th:href="@{/sqft-sqy}" class="calc-tab" data-calc="sqft-sqy">Square Feet to Square Ya...</a>
+                    <a th:href="@{/acre-sqft}" class="calc-tab" data-calc="acre-sqft">Acre to Square Feet</a>
+                    <a th:href="@{/cent-sqft}" class="calc-tab" data-calc="cent-sqft">Cent to Square Feet</a>
+                    <a th:href="@{/sqft-gaj}" class="calc-tab" data-calc="sqft-gaj">Square Feet to Gaj</a>
+                    <a th:href="@{/acre-sqm}" class="calc-tab" data-calc="acre-sqm">Acre to Square Meter</a>
+                    <a th:href="@{/hectare-bigha}" class="calc-tab" data-calc="hectare-bigha">Hectare to Bigha</a>
+                    <a th:href="@{/acre-bigha}" class="calc-tab" data-calc="acre-bigha">Acre to Bigha</a>
+                </div>
+                <input type="button" class="scroll-arrow right" id="calcScrollRight" value="→">
+            </div>
+        </section>
+    </div>
+
+
+  <div th:replace="~{footer :: mainFooter}"></div>
+
+
+ <script th:inline="javascript">
+    var adminId = /*[[${session.admin != null ? session.admin.id : 0}]]*/ 0;
+    var userId  = /*[[${session.user != null ? session.user.id : 0}]]*/ 0;
+</script>
+	
+<script src="/js/notification.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script th:src="@{/js/main.js}"></script>
+  
+  
+<div id="userRejectPopup" class="reject-popup hidden">
+    <h4>Rejection Reason</h4>
+    <textarea id="userRejectReason" readonly></textarea>
+    <button onclick="closeRejectPopup()">Close</button>
+</div>
+
+  
+  
+</body>
+
+</html>

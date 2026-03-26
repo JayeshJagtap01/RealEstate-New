@@ -1,0 +1,123 @@
+ <!DOCTYPE html>
+   <html lang="en" xmlns:th="http://www.thymeleaf.org">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+
+      <!--=============== CSS ===============-->
+      <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+
+      <title>Responsive sidebar menu - Bedimcode</title>
+   </head>
+   <body>
+      <!-- Sidebar bg -->
+      <!-- <img src="assets/img/sidebar-bg.jpg" alt="sidebar img" class="bg-image"> -->
+
+      <!--=============== HEADER ===============-->
+      <div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      <!--=============== SIDEBAR ===============-->
+      <div th:replace="admin/mainDashboard :: adminSidebar"></div>
+      
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+		<div class="container mt-5 " style="max-width: 900px; width:100%; margin-bottom:20px; background-color:white;">
+		        <div class="admin-body" >		
+					<div class="content" id="editAdminSection" th:style="${editMode} ? 'display:block;' : 'display:none;'">
+		
+						    <div class="container-fluid">
+		        <section class="a-form" style="height: 930px;">
+		            <!-- <h1 class="admin">Edit Admin</h1> -->
+		            <p class="admin">Fill in the details below to update admin info.</p>
+		
+		            <form th:action="@{/admin/update}" th:object="${admin}" method="post" enctype="multipart/form-data">
+		            <input type="hidden" th:field="*{id}"/>
+		                <p class="admin">Basic Information</p><hr>
+		
+		                <div class="f1">
+		                    <div class="col-md-6">
+		                        <label for="fullname" class="form-label">Full Name *</label>
+		                        <input type="text" th:field="*{name}" class="form-control" id="fullname">
+		                    </div>
+		
+		                    <div class="col-md-6">
+		                        <label for="mobilenumber" class="form-label">Mobile Number *</label>
+		                        <input class="form-control" th:field="*{mnum}" id="mobilenumber" placeholder="Mobile Number" type="text" pattern="[0-9]{10}" maxlength="10"
+		                               title="Please enter a 10-digit contact number" onblur="validateMobileNo()" oninput="removeError()"/>
+		                    </div>
+		                </div>
+		
+		                <div class="f2">
+		                    <div class="col-md-6">
+		                        <label for="Email" class="form-label">Email Address *</label>
+		                        <input type="email" th:field="*{email}" class="form-control" id="Email" readonly>
+		                    </div>
+		
+		                    <div class="col-md-6">
+		                        <label for="designation" class="form-label">Designation *</label>
+		                        <input type="text" th:field="*{designation}" class="form-control" id="designation">
+		                    </div>
+		                </div>
+		
+		             <p class="admin" style="margin-top:10px">Security</p><hr>
+		                <div class="f3">
+		                    <div class="col-md-6">
+		                        <label for="Password" class="form-label">Password *</label>
+		                        <input type="password"  th:value="${admin.password}"  class="form-control1" id="password" readonly>
+		                    </div>
+		
+		                    <div class="col-md-6">
+		                        <label for="inputPassword4" class="form-label">Confirm Password *</label>
+		                        <input type="password" th:value="${admin.password}" class="form-control1" id="inputPassword4" readonly>
+		                    </div>
+		                </div>
+		                <p class="admin" style="margin-top:10px">Role & Profile</p><hr>
+		                            <div class="f4">
+		                                <div class="role" style="margin-left:15px;">
+		                                    <label for="role" class="form-label">Role *</label>
+		                                    <select class="form-select" th:field="*{role}">
+		                                        <option value="">Select a role</option>
+		                                        <option value="Sub Admin">Sub Admin</option>
+		                                        <option value="Staff Admin">Staff Admin</option>
+		                                        <option value="Super Admin">Super Admin</option>
+		                                    </select>
+		                                </div>
+		
+		                                <div class="mb-3" style=" margin-left:33px;">
+		                                    <label for="formFile" class="form-label">Profile Picture</label>
+		                                    <input type="file" name="imageFile" class="form-control" id="formFile" accept=".jpg,.jpeg,.png">
+		                                </div>
+		                            </div>
+		
+		                <p class="admin" style="margin-top:10px">Address</p><hr>
+		                <div class="f5">
+		                    <div class="col-md-12">
+		                        <label for="Address" class="form-label">Address *</label>
+		                        <input type="text" th:field="*{address}" class="form-control" id="Address">
+		                    </div>
+		                </div>
+		
+		                <hr>
+		
+		                <div class="btng">
+		                   <a class="btn btn-light" th:href="@{/mainDashboard}" id="cancelEditAdmin">Cancel</a>
+		
+		                    <button type="submit" class="btn btn-primary">Update Admin</button>
+		                </div>
+		            </form>
+		        </section>
+		    </div>
+			</div>
+		</div>
+		</div>
+		</main>
+     
+
+      <!--=============== MAIN JS ===============-->
+      <script th:src="@{/assets/js/main.js}"></script>
+
+   </body>
+</html>

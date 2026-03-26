@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Check Credit Score</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+  
+  
+  
+  
+
+  <style>
+    :root{
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --text:#111827;
+      --border:#e5e7eb;
+      --shadow:0 14px 35px rgba(0,0,0,.10);
+      --red:#dc2626;
+    }
+    body{background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);}
+
+    .wrap{max-width:1150px;margin:0 auto;padding:14px 14px 70px;}
+    .crumb{font-size:12px;color:var(--muted);margin:10px 0 14px;}
+
+    /* section background like MB */
+    .hero{
+      background:linear-gradient(90deg,#fff 0%, #fff 55%, #fff0f0 55%, #fff0f0 100%);
+      border-radius:18px;
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      padding:28px;
+      overflow:hidden;
+    }
+
+    .hTitle{font-size:38px;font-weight:900;line-height:1.1;margin:0;}
+    .hTitle span{display:block;}
+    .hDesc{color:#4b5563;max-width:520px;line-height:1.8;margin-top:10px;}
+
+    /* left benefit cards */
+    .benefits{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:18px;
+      margin-top:22px;
+      max-width:520px;
+    }
+    .bCard{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:0 10px 22px rgba(0,0,0,.08);
+      padding:18px;
+      min-height:110px;
+      position:relative;
+    }
+    .bIcon{
+      width:44px;height:44px;border-radius:12px;
+      background:#fff1f2;
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid #ffe4e6;
+      margin-bottom:10px;
+      font-size:20px;
+    }
+    .bText{font-weight:800;color:#374151;line-height:1.3;}
+    .bText small{display:block;font-weight:600;color:var(--muted);margin-top:4px;}
+
+    /* right form */
+    .formCard{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow:0 14px 30px rgba(0,0,0,.12);
+      padding:22px;
+      max-width:420px;
+      margin-left:auto;
+    }
+    .formTitle{font-size:18px;font-weight:900;margin:0 0 14px;}
+    .inp{
+      width:100%;
+      border:none;
+      border-bottom:1px solid #d1d5db;
+      padding:10px 0;
+      outline:none;
+      font-size:14px;
+      background:transparent;
+    }
+    .inp:focus{border-bottom-color:#9ca3af;}
+    .lbl{font-size:12px;color:var(--muted);margin-top:14px;}
+    .radioRow{display:flex;gap:18px;align-items:center;margin-top:10px;}
+    .tiny{font-size:12px;color:var(--muted);line-height:1.6;}
+    .btnRed{
+      width:100%;
+      border:none;
+      border-radius:10px;
+      background:var(--red);
+      color:#fff;
+      font-weight:900;
+      padding:14px 16px;
+      margin-top:14px;
+    }
+    .btnRed:hover{filter:brightness(.95);}
+
+    /* responsive */
+    @media (max-width: 992px){
+      .hero{background:#fff;}
+      .formCard{max-width:100%;margin-left:0;margin-top:18px;}
+      .hTitle{font-size:30px;}
+      .benefits{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="crumb">Home &gt; Home Loan &gt; Check Credit Score</div>
+
+  <div class="hero">
+    <div class="row g-4 align-items-start">
+      <!-- LEFT -->
+      <div class="col-lg-7">
+        <h1 class="hTitle">
+          Your credit score matters for
+          <span>Home Loan</span>
+        </h1>
+
+        <div class="hDesc">
+          Lenders tend to check your credit score after you apply for a home loan.
+          Credit score tells your creditworthiness and helps you get the best home loan deal.
+        </div>
+
+        <div class="benefits">
+          <div class="bCard">
+            <div class="bIcon">🤝</div>
+            <div class="bText">Get More Negotiating Power
+              <small>Better rates & terms</small>
+            </div>
+          </div>
+
+          <div class="bCard">
+            <div class="bIcon">📌</div>
+            <div class="bText">Make Better Decisions
+              <small>Know where you stand</small>
+            </div>
+          </div>
+
+          <div class="bCard">
+            <div class="bIcon">📊</div>
+            <div class="bText">Get Detailed Insights
+              <small>Understand your profile</small>
+            </div>
+          </div>
+
+          <div class="bCard">
+            <div class="bIcon">🏦</div>
+            <div class="bText">Get Better Interest Rate
+              <small>Higher score = lower ROI</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="col-lg-5">
+        <div class="formCard">
+          <div class="formTitle">Enter your details to access your credit score</div>
+
+          <div class="lbl">First Name As Per Bank Records</div>
+          <input class="inp" id="firstName" placeholder=""/>
+
+          <div class="lbl">Last Name As Per Bank Records</div>
+          <input class="inp" id="lastName" placeholder=""/>
+
+          <div class="lbl">Enter Your Email Address</div>
+          <input class="inp" id="email" type="email" placeholder=""/>
+
+          <div class="lbl">Mobile Number As Per Bank Records</div>
+          <input class="inp" id="mobile" maxlength="10" placeholder=""/>
+
+          <div class="lbl">Have you finalized your property?</div>
+          <div class="radioRow">
+            <label class="tiny"><input type="radio" name="prop" value="yes"> Yes</label>
+            <label class="tiny"><input type="radio" name="prop" value="no" checked> No</label>
+          </div>
+
+          <div class="form-check mt-3">
+            <input class="form-check-input" type="checkbox" id="agree">
+            <label class="form-check-label tiny" for="agree">
+              By clicking the Get Free Report you authorize us to access your credit information and agree to Terms &amp; Conditions.
+            </label>
+          </div>
+
+          <button class="btnRed" onclick="submitCreditScore()">Get Free Report</button>
+          <div id="msg" class="tiny mt-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function submitCreditScore(){
+    const fn = document.getElementById("firstName").value.trim();
+    const ln = document.getElementById("lastName").value.trim();
+    const em = document.getElementById("email").value.trim();
+    const mo = document.getElementById("mobile").value.trim();
+    const agree = document.getElementById("agree").checked;
+    const msg = document.getElementById("msg");
+
+    msg.style.color = "#6b7280";
+    msg.innerText = "";
+
+    if(!fn){ msg.innerText="Enter first name"; return; }
+    if(!ln){ msg.innerText="Enter last name"; return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ msg.innerText="Enter valid email"; return; }
+    if(!/^[0-9]{10}$/.test(mo)){ msg.innerText="Enter valid 10 digit mobile"; return; }
+    if(!agree){ msg.innerText="Please accept Terms & Conditions"; return; }
+
+    msg.style.color = "#059669";
+    msg.innerText = "Submitted! (UI demo). Connect API/DB later.";
+  }
+</script>
+
+
+<!-- FOOTER -->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+</body>
+</html>

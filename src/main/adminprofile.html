@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<title>Admin Profile</title>
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+ <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+      
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+
+<style>
+
+body{
+background:#f1f3f6;
+font-family:Arial;
+}
+
+/* profile card */
+
+.profile-card{
+max-width:900px;
+margin:auto;
+border-radius:15px;
+overflow:hidden;
+}
+
+/* left section */
+
+.profile-left{
+background:#f8f9fa;
+text-align:center;
+padding:40px;
+}
+
+/* profile image */
+
+.profile-image{
+width:140px;
+height:140px;
+border-radius:50%;
+object-fit:cover;
+border:4px solid white;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* image container */
+
+.image-container{
+position:relative;
+display:inline-block;
+}
+
+/* edit icon */
+
+.edit-icon{
+position:absolute;
+bottom:0;
+right:0;
+background:#0d6efd;
+color:white;
+border-radius:50%;
+padding:8px;
+cursor:pointer;
+}
+
+/* table */
+
+.table th{
+width:150px;
+color:#555;
+}
+
+/* button area */
+
+.btn-area{
+margin-top:20px;
+}
+
+
+/*new for profile card*/
+.profile-left{
+background:#fff;
+padding:25px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.image-container{
+width:130px;
+height:130px;
+margin:auto;
+border-radius:50%;
+overflow:hidden;
+border:4px solid #eee;
+}
+
+.profile-image{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.profile-right{
+background:#fff;
+padding:25px;
+border-radius:10px;
+box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+.table th{
+width:160px;
+font-weight:600;
+color:#555;
+}
+
+.btn-primary,
+.btn-warning{
+background:#3b5bdb;
+border:none;
+color:#fff;
+height:42px;
+min-width:150px;
+padding:0 20px;
+border-radius:8px;
+font-size:14px;
+font-weight:500;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+transition:all 0.3s ease;
+}
+
+/* hover effect */
+
+.btn-primary:hover,
+.btn-warning:hover{
+background:#2f4acb;
+color:#fff;
+transform:translateY(-2px);
+box-shadow:0 6px 14px rgba(0,0,0,0.15);
+}
+
+/* remove yellow click effect */
+
+.btn-primary:focus,
+.btn-warning:focus,
+.btn-primary:active,
+.btn-warning:active{
+background:#3b5bdb !important;
+color:#fff !important;
+box-shadow:none !important;
+outline:none !important;
+}
+
+/*for eidt form*/
+/* Modal size */
+#editModal .modal-dialog{
+max-width:420px;
+}
+
+/* Modal content */
+#editModal .modal-content{
+border-radius:12px;
+border:none;
+box-shadow:0 8px 25px rgba(0,0,0,0.15);
+}
+
+/* Header */
+#editModal .modal-header{
+background:#3b5bdb;
+color:white;
+border-top-left-radius:12px;
+border-top-right-radius:12px;
+padding:12px 18px;
+}
+
+#editModal .modal-header h5{
+font-size:18px;
+font-weight:600;
+margin:0;
+}
+
+/* Body */
+#editModal .modal-body{
+padding:20px;
+}
+
+/* Inputs */
+#editModal .form-control{
+height:42px;
+border-radius:8px;
+font-size:14px;
+}
+
+#editModal .form-control:focus{
+border-color:#3b5bdb;
+box-shadow:0 0 0 0.15rem rgba(59,91,219,0.2);
+}
+
+/* Label */
+#editModal .form-label{
+font-weight:500;
+font-size:14px;
+margin-bottom:6px;
+}
+
+/* Image preview */
+#profilePreview{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+border:3px solid #f1f3f6;
+box-shadow:0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* Footer */
+#editModal .modal-footer{
+border-top:none;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+}
+
+/* Buttons */
+.btn-update{
+background:#3b5bdb;
+color:white;
+border:none;
+padding:8px 20px;
+border-radius:6px;
+font-size:14px;
+transition:0.3s;
+}
+
+.btn-update:hover{
+background:#2f4acb;
+}
+
+.btn-cancel{
+background:#3b5bdb;
+color:white;
+border:none;
+padding:8px 18px;
+border-radius:6px;
+font-size:14px;
+}
+
+
+/*for changepassword */
+/* Modal size */
+
+#passwordModal .modal-dialog{
+max-width:400px;
+}
+
+/* modal design */
+
+.password-modal{
+border-radius:12px;
+border:none;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* header */
+
+.password-modal .modal-header{
+background:#3b5bdb;
+color:white;
+border-top-left-radius:12px;
+border-top-right-radius:12px;
+padding:14px 18px;
+}
+
+/* body */
+
+.password-modal .modal-body{
+padding:25px;
+}
+
+/* input */
+
+.password-modal .form-control{
+height:42px;
+border-radius:8px;
+font-size:14px;
+}
+
+.password-modal .form-control:focus{
+border-color:#3b5bdb;
+box-shadow:0 0 0 0.15rem rgba(59,91,219,0.2);
+}
+
+/* footer */
+
+.password-modal .modal-footer{
+border-top:none;
+padding:15px 20px;
+display:flex;
+justify-content:space-between;
+}
+
+/* buttons */
+
+.btn-update{
+background:#3b5bdb;
+color:white;
+border:none;
+padding:8px 20px;
+border-radius:6px;
+transition:0.3s;
+}
+
+.btn-update:hover{
+background:#2f4acb;
+}
+
+.btn-cancel{
+background:#3b5bdb;
+color:white;
+border:none;
+padding:8px 18px;
+border-radius:6px;
+}
+
+.btn-cancel:hover{
+background:#2f4acb;
+ }
+
+</style>
+
+</head>
+
+<body>
+<div th:replace="admin/admindashboard :: adminHeader"></div>
+
+<!--=============== SIDEBAR ===============-->
+<div th:replace="admin/admindashboard :: adminSidebar"></div>
+      
+
+<main class="main container" id="main">
+
+<div class="card shadow-lg profile-card">
+
+<div class="row g-0">
+
+<!-- LEFT PROFILE -->
+
+<div class="col-md-4 profile-left">
+
+<div class="image-container">
+
+<img th:src="${admin.image != null} ? 'data:image/jpeg;base64,' + ${admin.image} : '/images/admin.png'"
+     class="profile-image">
+
+</div>
+
+<h4 class="mt-3" th:text="${admin.name}">Admin Name</h4>
+
+<p class="text-muted" th:text="${admin.designation}" >Designation</p>
+
+</div>
+
+<!-- RIGHT DETAILS -->
+
+<div class="col-md-8 p-4">
+
+<h3 class="mb-4">Profile Details</h3>
+
+<table class="table table-borderless">
+
+<tr>
+<th>Email</th>
+<td th:text="${admin.email}"></td>
+</tr>
+
+<tr>
+<th>Mobile</th>
+<td th:text="${admin.mnum}"></td>
+</tr>
+
+<tr>
+<th>Designation</th>
+<td th:text="${admin.designation}"></td>
+</tr>
+
+<tr>
+<th>Role</th>
+<td>Admin</td>
+</tr>
+
+</table>
+
+<div class="btn-area">
+
+<button class="btn btn-primary me-2"
+data-bs-toggle="modal"
+data-bs-target="#editModal">
+Edit Profile
+</button>
+
+<button class="btn btn-warning"
+data-bs-toggle="modal"
+data-bs-target="#passwordModal">
+Change Password
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="modal fade" id="editModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Edit Profile</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<form action="/admin/updateprofile"
+method="post"
+enctype="multipart/form-data">
+
+<div class="modal-body">
+
+<!-- Name -->
+<input class="form-control mb-3"
+type="text"
+name="name"
+th:value="${admin.name}"
+placeholder="Enter Name"
+required>
+
+<!-- Mobile -->
+<input class="form-control mb-3"
+type="text"
+name="mobile"
+th:value="${admin.mnum}"
+placeholder="Enter Mobile"
+required>
+
+<!-- Image Upload -->
+<label class="form-label">Profile Image</label>
+
+<input class="form-control"
+type="file"
+name="image"
+id="imageUpload"
+accept="image/*"
+onchange="previewImage(event)">
+
+<div class="text-center mt-3">
+
+<img id="profilePreview"
+th:src="${admin.image != null} ? 'data:image/jpeg;base64,' + ${admin.image} : '/images/admin.png'">
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-update" type="submit">
+Update
+</button>
+
+<button class="btn-cancel" data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CHANGE PASSWORD MODAL -->
+
+<!-- Change Password Modal -->
+
+<div class="modal fade" id="passwordModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content password-modal">
+
+<div class="modal-header">
+
+<h5>Change Password</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<form action="/admin/changepassword" method="post">
+
+<div class="modal-body">
+
+<label class="form-label">New Password</label>
+
+<input class="form-control"
+type="password"
+name="password"
+placeholder="Enter New Password"
+required>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-update"
+type="submit">
+Update Password
+</button>
+
+<button class="btn-cancel"
+data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function previewImage(event){
+
+	const reader = new FileReader();
+
+	reader.onload = function(){
+
+	document.getElementById("profilePreview").src = reader.result;
+
+	}
+
+	reader.readAsDataURL(event.target.files[0]);
+
+	}
+
+</script>
+
+</body>
+</html>

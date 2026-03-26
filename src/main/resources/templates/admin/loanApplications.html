@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+   <html lang="en" xmlns:th="http://www.thymeleaf.org">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+
+      <!--=============== CSS ===============-->
+      <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+
+      <title>Responsive sidebar menu - Bedimcode</title>
+   </head>
+   <body>
+      <!-- Sidebar bg -->
+      <!-- <img src="assets/img/sidebar-bg.jpg" alt="sidebar img" class="bg-image"> -->
+
+      <!--=============== HEADER ===============-->
+      <div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      <!--=============== SIDEBAR ===============-->
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+         <div class="sidebar__logo">
+            	-------
+               <!-- <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text"> -->
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link active-link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+
+      
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+
+			<div class="card-wrapper">
+			
+			   <div class="dashboard-card">
+			      <div class="card-count" th:text="${totalLoanApplications}">0</div>
+			      <div class="card-title">Total Loan Applications</div>
+			      <!-- <div class="card-action" onclick="filterByCard('all')">
+			         <i class="ri-eye-line"></i>
+			      </div> -->
+			   </div>
+			
+			   <div class="dashboard-card">
+			      <div class="card-count" th:text="${pendingLoans}">0</div>
+			      <div class="card-title">Pending Requests</div>
+			      <!-- <div class="card-action" onclick="filterByCard('pending')">
+			         <i class="ri-eye-line"></i>
+			      </div> -->
+			   </div>
+			
+			   <div class="dashboard-card">
+			      <div class="card-count" th:text="${approvedLoans}">0</div>
+			      <div class="card-title">Approved Loans</div>
+			      <!-- <div class="card-action" onclick="filterByCard('approved')">
+			         <i class="ri-eye-line"></i>
+			      </div> -->
+			   </div>
+			
+			   <div class="dashboard-card">
+			      <div class="card-count" th:text="${rejectedLoans}">0</div>
+			      <div class="card-title">Rejected Loans</div>
+			      <!-- <div class="card-action" onclick="filterByCard('rejected')">
+			         <i class="ri-eye-line"></i>
+			      </div> -->
+			   </div>
+			
+			</div>
+         
+         <div class="property-filter-bar">
+         
+         <div class="highlight"></div>
+
+		   <div class="filter-option active" onclick="filterByCard('', this)">All Applications</div>
+		   <div class="filter-option" onclick="filterByCard('PENDING', this)">Pending</div>
+		   <div class="filter-option" onclick="filterByCard('APPROVED', this)">Approved</div>
+		   <div class="filter-option" onclick="filterByCard('REJECTED', this)">Rejected</div>
+		
+		</div>
+
+         <div class="property-table-section">
+
+			<div class="table-header">
+			   <h3>Loan Applications</h3>
+		
+			
+			   <!-- Page Size Filter -->
+			   <select id="pageFilter" onchange="admin_changePageSize()">
+			      <option value="5">5 / page</option>
+			      <option value="10" selected>10 / page</option>
+			      <option value="20">20 / page</option>
+			   </select>
+			
+			   <!-- Contact / Export Button -->
+			   <button class="add-btn" onclick="exportLoanData()">Export Data</button>
+			   <!-- Add New Offers -->
+			   <button class="add-btn" onclick="openAddAdmin()">+ Add Offers</button>
+			</div>
+
+			<div class="table-responsive">
+			   <table class="property-table">
+			      <thead>
+			         <tr>
+			            <th>ID</th>
+			            <th>Loan Amount</th>
+			            <th>Mobile</th>
+			            <th>City</th>
+			            <th>Finalized</th>
+			            <th>Date</th>
+			            <th>Status</th>
+			            <th>Action</th>
+			         </tr>
+			      </thead>
+			      <tbody>
+			         <tr th:each="loan : ${loans}" class="property-row">
+			
+			            <td th:text="${loan.id}"></td>
+			
+			            <td th:text="${loan.loanAmount}"></td>
+			
+			            <td th:text="${loan.mobileNumber}"></td>
+			
+			            <td th:text="${loan.city}"></td>
+			
+			            <td>
+			               <span th:text="${loan.propertyFinalized ? 'Yes' : 'No'}"
+			                     th:classappend="${loan.propertyFinalized ? 'text-success' : 'text-danger'}">
+			               </span>
+			            </td>
+			
+			            <td th:text="${loan.createdDate}"></td>
+			
+			            <td th:text="${loan.status}"
+			                th:class="'status-badge ' + ${#strings.toLowerCase(loan.status)}">
+			            </td>
+			
+			            <td>
+			               <div class="action-buttons">
+			
+			                  <!-- View -->
+			                  <a th:href="@{/admin/loan/view/{id}(id=${loan.id})}"
+			                     class="icon-btn icon-view"
+			                     title="View">
+			                     <i class="ri-eye-line"></i>
+			                  </a>
+			
+			                  <!-- Approve -->
+			                  <form th:action="@{/admin/loan/approve/{id}(id=${loan.id})}"
+			                        method="post"
+			                        style="display:inline;">
+			                     <button type="submit"
+			                             class="icon-btn icon-approve"
+			                             title="Approve">
+			                        <i class="ri-check-line"></i>
+			                     </button>
+			                  </form>
+			
+			                  <!-- Reject -->
+			                  <form th:action="@{/admin/loan/reject/{id}(id=${loan.id})}"
+			                        method="post"
+			                        style="display:inline;">
+			                     <button type="submit"
+			                             class="icon-btn icon-delete"
+			                             title="Reject">
+			                        <i class="ri-close-line"></i>
+			                     </button>
+			                  </form>
+			
+			                  <!-- Contact User -->
+			                  <a th:href="'tel:' + ${loan.mobileNumber}"
+			                     class="icon-btn icon-view"
+			                     title="Contact User">
+			                     <i class="ri-phone-line"></i>
+			                  </a>
+			
+			               </div>
+			            </td>
+			
+			         </tr>
+			      </tbody>
+			   </table>
+			</div>
+            
+         </div>
+
+      </main>
+      
+      <div class="admin-modal" id="addAdminModal">
+
+    <div class="admin-modal-content">
+
+        <div class="modal-header">
+            <h2>Add Bank Offer</h2>
+            <i class="ri-close-line close-btn" onclick="closeAddAdmin()"></i>
+        </div>
+
+        <form th:action="@{/admin/offers/save}"
+              th:object="${offer}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <!-- Bank Info -->
+            <div class="form-section">
+                <h5>Bank Information</h5>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Bank Name *</label>
+                        <input type="text" th:field="*{bankName}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Bank Logo</label>
+                        <input type="file" name="logoFile">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Offer Info -->
+            <div class="form-section">
+                <h5>Offer Details</h5>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Offer Title *</label>
+                        <input type="text" th:field="*{offerTitle}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Badge</label>
+                        <input type="text" th:field="*{badge}" placeholder="Best Seller / Low Interest">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Description</label>
+                        <textarea th:field="*{description}"></textarea>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Loan Details -->
+            <div class="form-section">
+                <h5>Loan Details</h5>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" step="0.01" th:field="*{interestRate}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Processing Fee</label>
+                        <input type="number" step="0.01" th:field="*{processingFee}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Min Amount</label>
+                        <input type="number" th:field="*{minAmount}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Max Amount</label>
+                        <input type="number" th:field="*{maxAmount}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Min Tenure (Years)</label>
+                        <input type="number" th:field="*{minTenure}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Max Tenure (Years)</label>
+                        <input type="number" th:field="*{maxTenure}">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Offer Validity -->
+            <div class="form-section">
+                <h5>Offer Validity</h5>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" th:field="*{startDate}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" th:field="*{endDate}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Apply Link</label>
+                        <input type="text" th:field="*{applyLink}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Slug (SEO URL)</label>
+                        <input type="text" th:field="*{slug}">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Active</label>
+                        <input type="checkbox" th:field="*{active}">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" onclick="closeAddOffer()">Cancel</button>
+                <button type="submit" class="btn-save">Save Offer</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+	
+	<!-- Edit Admin Modal -->
+
+      <!--=============== MAIN JS ===============-->
+      <script th:src="@{/assets/js/main.js}"></script>
+   </body>
+</html>

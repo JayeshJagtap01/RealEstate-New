@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MagicHomes | Campaign</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  
+  
+  <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+  
+  
+
+
+
+
+  <style>
+    :root{
+      --mb-red:#e11d48;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --bg:#ffffff;
+      --soft:#f9fafb;
+      --shadow:0 18px 44px rgba(0,0,0,.12);
+      --shadow2:0 12px 30px rgba(17,24,39,.10);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 18px}
+
+    /* ===== TOP STRIP (Magicbricks vibe) ===== */
+    .topStrip{
+      background:#111827;
+      color:#fff;
+      font-size:13px;
+    }
+    .topStrip .row{
+      height:40px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .stripLeft{display:flex;align-items:center;gap:14px;opacity:.95;font-weight:700}
+    .stripRight{display:flex;align-items:center;gap:14px;opacity:.92}
+    .pill{
+      background:rgba(255,255,255,.14);
+      border:1px solid rgba(255,255,255,.18);
+      padding:6px 10px;border-radius:999px;
+      font-weight:800;
+    }
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative;
+      background:linear-gradient(135deg,#fde68a,#fbcfe8,#e9d5ff);
+      padding:64px 0 120px;
+      overflow:hidden;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:34px;
+      align-items:center;
+    }
+    .hero h1{margin:0 0 10px;font-size:46px;line-height:1.05;font-weight:1000}
+    .hero p{margin:0 0 18px;font-size:18px;color:#374151;font-weight:700}
+    .hero .hashBtn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      background:var(--mb-red);
+      color:#fff;
+      border:none;
+      padding:14px 22px;
+      border-radius:999px;
+      font-weight:1000;
+      cursor:pointer;
+      box-shadow:0 12px 26px rgba(225,29,72,.25);
+    }
+
+    .promoCard{
+      background:#fff;
+      border-radius:24px;
+      padding:16px;
+      box-shadow:0 26px 70px rgba(0,0,0,.16);
+      width:min(380px,100%);
+      justify-self:end;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .promoCard img{height:190px;width:100%;object-fit:cover;border-radius:18px}
+    .promoCard h3{margin:12px 0 6px;font-size:18px;font-weight:1000}
+    .promoCard p{margin:0;color:#374151;font-weight:800}
+    .ctaBtn{
+      margin-top:12px;
+      display:inline-flex;
+      width:100%;
+      justify-content:center;
+      padding:12px 14px;
+      border-radius:999px;
+      background:#111827;
+      color:#fff;
+      font-weight:1000;
+    }
+    /* ===== CONTEST MODAL ===== */
+
+.contestOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+
+  opacity:0;
+  pointer-events:none;
+  transition:.25s ease;
+}
+
+.contestOverlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.contestModal{
+  width:100%;
+  max-width:480px;
+  background:#fff;
+  border-radius:22px;
+  padding:24px;
+  transform:scale(.9);
+  transition:.25s ease;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+}
+
+.contestOverlay.active .contestModal{
+  transform:scale(1);
+}
+
+.modalHeader span{
+  cursor:pointer;
+  font-size:18px;
+  font-weight:900;
+}
+
+.modalHeader h3{
+  margin:10px 0 4px;
+  font-weight:1000;
+}
+
+.modalHeader p{
+  margin:0 0 18px;
+  color:#6b7280;
+  font-weight:600;
+}
+
+.contestForm label{
+  font-weight:900;
+  margin-top:14px;
+  display:block;
+}
+
+.contestForm textarea,
+.contestForm input,
+.contestForm select{
+  width:100%;
+  padding:14px;
+  margin-top:6px;
+  border-radius:16px;
+  border:1px solid #e5e7eb;
+  font-weight:700;
+  outline:none;
+}
+
+.contestForm textarea{
+  resize:none;
+  height:110px;
+}
+
+.row2{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.submitBtn{
+  margin-top:18px;
+  width:100%;
+  padding:14px;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(90deg,#ec4899,#ef4444);
+  color:#fff;
+  font-weight:1000;
+  cursor:pointer;
+  font-size:16px;
+}
+
+.submitBtn:hover{
+  opacity:.92;
+}
+
+@media(max-width:600px){
+  .row2{grid-template-columns:1fr}
+}
+    
+    
+
+    /* ===== FLOAT SEARCH CARD ===== */
+    .searchSection{margin-top:-64px;padding-bottom:26px}
+    .searchCard{
+      background:#fff;
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(0,0,0,.06);
+      padding:16px;
+    }
+
+   
+    /* chips */
+    .chips{
+      margin-top:12px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .chipBtn{
+      position:relative;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:#fff;
+      font-weight:1000;
+      cursor:pointer;
+      user-select:none;
+    }
+    .caret{
+      width:0;height:0;
+      border-left:6px solid transparent;
+      border-right:6px solid transparent;
+      border-top:7px solid #777;
+      transition:transform .18s ease;
+    }
+    .chipBtn.open .caret{transform:rotate(180deg)}
+
+    /* dropdown */
+    .dropdown{
+      position:absolute;
+      right:0;
+      top:46px;
+      width:270px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      box-shadow:0 20px 50px rgba(0,0,0,.16);
+      padding:10px;
+      z-index:50;
+
+      opacity:0;
+      transform:translateY(-8px) scale(.98);
+      pointer-events:none;
+      transition:.18s ease;
+      transform-origin:top right;
+    }
+    .chipBtn.open .dropdown{
+      opacity:1;
+      transform:translateY(0) scale(1);
+      pointer-events:auto;
+    }
+    .ddTitle{
+      font-size:13px;
+      font-weight:1000;
+      padding:6px 6px 8px;
+    }
+    .ddList{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      padding:0 6px 8px;
+    }
+    .ddOpt{
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:#fff;
+      font-weight:900;
+      font-size:13px;
+      cursor:pointer;
+    }
+    .ddOpt.active{
+      background:rgba(225,29,72,.10);
+      border-color:rgba(225,29,72,.22);
+      color:#9f1239;
+    }
+    .ddActions{
+      display:flex;gap:10px;padding:8px 6px;
+    }
+    .ddActions button{
+      flex:1;
+      border:none;
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:1000;
+      cursor:pointer;
+    }
+    .ddActions .clear{background:#f3f4f6}
+    .ddActions .apply{background:var(--mb-red);color:#fff}
+
+    /* Ready toggle */
+    .chipReady.active{
+      background:rgba(225,29,72,.10);
+      border-color:rgba(225,29,72,.22);
+      color:#9f1239;
+    }
+
+    /* ===== CITY PROJECTS SLIDER ===== */
+    .citySection{
+      background:#fff3dc;
+      padding:44px 0 66px;
+    }
+    .cityHead{text-align:center}
+    .cityHead h2{margin:0 0 8px;font-size:34px;font-weight:1000}
+    .cityHead p{margin:0;color:var(--muted);font-weight:800}
+
+    .cityTabs{
+      display:flex;justify-content:center;gap:22px;flex-wrap:wrap;
+      margin-top:18px;font-weight:1000;
+    }
+    .cityTabs span{
+      cursor:pointer;
+      padding-bottom:6px;
+      opacity:.75;
+    }
+    .cityTabs span.active{
+      opacity:1;
+      border-bottom:3px solid var(--mb-red);
+    }
+
+    .sliderWrap{
+      position:relative;
+      max-width:980px;
+      margin:34px auto 0;
+    }
+    .slider{overflow:hidden}
+    .track{display:flex;transition:transform .35s ease}
+    .slide{min-width:100%;padding:6px}
+    .cardRow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+    .projectCard{
+      background:#fff;
+      border-radius:22px;
+      overflow:hidden;
+      box-shadow:0 16px 40px rgba(0,0,0,.14);
+    }
+    .projectCard img{width:100%;height:170px;object-fit:cover}
+    .pcBody{padding:14px 14px 16px}
+    .tag{
+      display:inline-flex;align-items:center;
+      padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:1000;
+      background:#eafff2;border:1px solid #bbf7d0;color:#166534;
+    }
+    .pcBody h4{margin:10px 0 6px;font-weight:1000}
+    .pcBody small{display:block;color:var(--muted);font-weight:800;margin-top:2px}
+
+    .arrow{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:44px;height:44px;border-radius:999px;
+      background:#fff;
+      border:1px solid var(--line);
+      box-shadow:0 10px 22px rgba(0,0,0,.12);
+      display:grid;place-items:center;
+      cursor:pointer;
+      user-select:none;
+    }
+    .arrow.left{left:-10px}
+    .arrow.right{right:-10px}
+
+    .exploreBtn{
+      margin-top:22px;
+      display:inline-flex;
+      padding:14px 22px;
+      border-radius:999px;
+      background:var(--mb-red);
+      color:#fff;
+      font-weight:1000;
+      box-shadow:0 12px 26px rgba(225,29,72,.22);
+    }
+
+    /* ===== SERVICES ===== */
+    .services{background:#fde68a;padding:68px 0}
+    .services h2{text-align:center;margin:0 0 24px;font-weight:1000}
+    .serviceGrid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:22px;
+    }
+    .serviceCard{
+      background:#fff;
+      border-radius:24px;
+      padding:18px;
+      box-shadow:0 16px 40px rgba(0,0,0,.12);
+    }
+    .serviceCard img{width:100%;height:180px;object-fit:cover;border-radius:16px}
+    .serviceCard h3{margin:12px 0 6px;font-weight:1000}
+    .serviceCard p{margin:0 0 12px;color:#374151;font-weight:800}
+    .miniBtn{
+      display:inline-flex;
+      padding:11px 14px;
+      border-radius:999px;
+      background:#111827;
+      color:#fff;
+      font-weight:1000;
+    }
+
+    /* ===== APP ===== */
+    .app{
+      background:linear-gradient(135deg,#fde2e2,#fbcfe8);
+      padding:70px 0;
+    }
+    .appGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+    .appGrid img{height:320px;object-fit:cover;border-radius:30px}
+    .storeBtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .storeBtns a{background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-weight:1000}
+
+    footer{padding:26px 18px;text-align:center;font-size:14px;color:#6b7280;border-top:1px solid #eee}
+
+    @media(max-width:1020px){
+      .heroGrid{grid-template-columns:1fr}
+      .promoCard{justify-self:start}
+      .cardRow{grid-template-columns:1fr}
+      .arrow.left{left:6px}
+      .arrow.right{right:6px}
+      .appGrid{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .hero h1{font-size:34px}
+      .cityHead h2{font-size:26px}
+    }
+  </style>
+</head>
+
+<body>
+
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="heroGrid">
+      <div>
+        <h1>PATA BADLO LIFE BADLO</h1>
+        <p>A lot can change with a change of address</p>
+        <button class="hashBtn" type="button">#PataBadloLifeBadlo</button>
+      </div>
+
+      <div class="promoCard">
+        <img alt="campaign"
+             src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop">
+        <h3>Share your story & win</h3>
+        <p><b>₹5,000</b> vouchers</p>
+    <a class="ctaBtn" th:href="@{/campaign/contest}">
+  Participate Now
+</a>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= CONTEST MODAL ================= -->
+<div class="contestOverlay" id="contestOverlay">
+
+  <div class="contestModal">
+
+    <div class="modalHeader">
+      <span id="closeContest">&larr;</span>
+      <h3>#PataBadloLifeBadlo Contest</h3>
+      <p>Share your story and stand a chance to win vouchers worth Rs 5000!</p>
+    </div>
+
+    <form th:action="@{/campaign/submit}" method="post" class="contestForm">
+
+      <label>Your PataBadloLifeBadlo Story *</label>
+      <textarea name="story" maxlength="550"
+        placeholder="How did your life change when you changed your address?"
+        required></textarea>
+      <small id="charCount">0 / 550 Characters</small>
+
+      <div class="row2">
+        <div>
+          <label>Shifted from *</label>
+          <select name="fromCity" required>
+            <option value="">Select city</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Noida</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Shifted to *</label>
+          <select name="toCity" required>
+            <option value="">Select city</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Noida</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Your Name *</label>
+      <input type="text" name="name" placeholder="Full Name" required>
+
+      <label>Phone Number *</label>
+      <input type="tel" name="phone" placeholder="99XXX XXXXX" required>
+
+      <button type="submit" class="submitBtn">Submit</button>
+
+    </form>
+  </div>
+</div>
+
+
+
+<!-- CITY PROJECTS SLIDER -->
+<section class="citySection">
+  <div class="container">
+    <div class="cityHead">
+      <h2>Explore new project launches in your city</h2>
+      <p>Handpicked launches with pricing and possession details</p>
+    </div>
+
+    <div class="cityTabs" id="cityTabs">
+      <span class="active" data-city="delhi">Delhi NCR</span>
+      <span data-city="mumbai">Mumbai</span>
+      <span data-city="bangalore">Bangalore</span>
+      <span data-city="pune">Pune</span>
+    </div>
+
+    <div class="sliderWrap">
+      <div class="arrow left" id="prevBtn" title="Prev">‹</div>
+
+      <div class="slider">
+        <div class="track" id="track"></div>
+      </div>
+
+      <div class="arrow right" id="nextBtn" title="Next">›</div>
+    </div>
+
+    <div style="text-align:center">
+      <a class="exploreBtn" th:href="@{/handpicked-project}">Explore More Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="container">
+    <h2>Magicbricks Services</h2>
+
+    <div class="serviceGrid">
+      <div class="serviceCard">
+        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=1200&auto=format&fit=crop" alt="">
+        <h3>MagicLoans</h3>
+        <p>Choose home loans from 45+ banks and NBFCs.</p>
+        <a class="miniBtn" th:href="@{/homeloan}">View all Banks →</a>
+      </div>
+
+      <div class="serviceCard">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop" alt="">
+        <h3>MagicInteriors</h3>
+        <p>Transform your home — get instant cost estimates.</p>
+        <a class="miniBtn" href="#">Explore MagicInterior →</a>
+      </div>
+
+      <div class="serviceCard">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="">
+        <h3>PropWorth</h3>
+        <p>Check estimated transaction price of any property.</p>
+        <a class="miniBtn" href="#">Get Estimate →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section class="app">
+  <div class="container">
+    <div class="appGrid">
+      <div>
+        <h2 style="margin:0 0 10px;font-weight:1000">Find Your Dream Home</h2>
+        <h2 style="margin:0 0 16px;color:var(--mb-red);font-weight:1000">Faster, Smarter, Better</h2>
+        <p style="margin:0;color:#374151;font-weight:800">Download the MagicHomes App Today</p>
+
+        <div class="storeBtns">
+          <a href="#">Google Play</a>
+          <a href="#">App Store</a>
+        </div>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+  </div>
+</section>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ======================
+     SLIDER
+  ====================== */
+  const PROJECTS = {
+    delhi: [
+      {title:"The Omaxe State", price:"₹37.5 Lac – ₹120 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1599423300746-b62533397364?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Smartworld The Edition", price:"₹5.45 Cr – ₹7.57 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1200&auto=format&fit=crop"},
+      {title:"M3M Golf Hills Phase 1", price:"₹1.84 Cr – ₹12.47 Cr", tag:"NEW", img:"https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1200&auto=format&fit=crop"},
+      {title:"DLF Midtown", price:"₹3.2 Cr – ₹6.5 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Godrej South Estate", price:"₹2.1 Cr – ₹4.9 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1200&auto=format&fit=crop"},
+      {title:"ATS Knightsbridge", price:"₹6.2 Cr – ₹12 Cr", tag:"LUXE", img:"https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1200&auto=format&fit=crop"},
+    ],
+    mumbai: [
+      {title:"Lodha Park", price:"₹2.5 Cr – ₹9 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Godrej RKS", price:"₹3.9 Cr – ₹8.2 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Runwal Bliss", price:"₹1.6 Cr – ₹4.8 Cr", tag:"NEW", img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Oberoi Sky City", price:"₹2.2 Cr – ₹7 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Rustomjee Crown", price:"₹6 Cr – ₹18 Cr", tag:"LUXE", img:"https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Kalpataru Avana", price:"₹2.7 Cr – ₹6.8 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1560185127-6a8c0f77f3a9?q=80&w=1200&auto=format&fit=crop"},
+    ],
+    bangalore: [
+      {title:"Prestige Lakeside", price:"₹1.1 Cr – ₹3.6 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Sobha Dream Acres", price:"₹72L – ₹1.5 Cr", tag:"NEW", img:"https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Brigade Utopia", price:"₹95L – ₹2.8 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Godrej Ananda", price:"₹65L – ₹1.2 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Purva Atmosphere", price:"₹1.6 Cr – ₹4.2 Cr", tag:"LUXE", img:"https://images.unsplash.com/photo-1484154218962-a197022b5858?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Assetz Marq", price:"₹1.3 Cr – ₹2.9 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=1200&auto=format&fit=crop"},
+    ],
+    pune: [
+      {title:"Kumar Primus", price:"₹85L – ₹2.1 Cr", tag:"NEW", img:"https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1200&auto=format&fit=crop"},
+      {title:"VTP Blue Waters", price:"₹70L – ₹1.7 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Kolte Patil 24K", price:"₹1.2 Cr – ₹3.9 Cr", tag:"LUXE", img:"https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Godrej Hillside", price:"₹58L – ₹1.4 Cr", tag:"RERA", img:"https://images.unsplash.com/photo-1560185127-6a8c0f77f3a9?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Nyati Evolve", price:"₹92L – ₹2.6 Cr", tag:"NEW", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop"},
+      {title:"Shapoorji Joyville", price:"₹68L – ₹1.9 Cr", tag:"POPULAR", img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1200&auto=format&fit=crop"},
+    ]
+  };
+
+  let activeCity = "delhi";
+  let slideIndex = 0;
+
+  function buildSlides(city){
+    const track = document.getElementById("track");
+    if(!track) return;
+
+    const list = PROJECTS[city] || [];
+    track.innerHTML = "";
+
+    const chunkSize = 3;
+    for(let i=0;i<list.length;i+=chunkSize){
+      const group = list.slice(i,i+chunkSize);
+
+      const slide = document.createElement("div");
+      slide.className = "slide";
+
+      const row = document.createElement("div");
+      row.className = "cardRow";
+
+      group.forEach(p=>{
+        const card = document.createElement("div");
+        card.className = "projectCard";
+        card.innerHTML = `
+          <img src="${p.img}" alt="">
+          <div class="pcBody">
+            <span class="tag">${p.tag}</span>
+            <h4>${p.title}</h4>
+            <small>${p.price}</small>
+            <small>Possession: 2027 • 2,3,4 BHK</small>
+          </div>
+        `;
+        row.appendChild(card);
+      });
+
+      slide.appendChild(row);
+      track.appendChild(slide);
+    }
+
+    slideIndex = 0;
+    updateSlider();
+  }
+
+  function updateSlider(){
+    const track = document.getElementById("track");
+    if(!track) return;
+    track.style.transform = `translateX(-${slideIndex * 100}%)`;
+  }
+
+  function nextSlide(){
+    const track = document.getElementById("track");
+    if(!track) return;
+    const total = track.children.length;
+    slideIndex = Math.min(slideIndex+1, total-1);
+    updateSlider();
+  }
+
+  function prevSlide(){
+    slideIndex = Math.max(slideIndex-1, 0);
+    updateSlider();
+  }
+
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  if(nextBtn) nextBtn.addEventListener("click", nextSlide);
+  if(prevBtn) prevBtn.addEventListener("click", prevSlide);
+
+  const cityTabs = document.getElementById("cityTabs");
+  if(cityTabs){
+    cityTabs.addEventListener("click",(e)=>{
+      const tab = e.target.closest("span[data-city]");
+      if(!tab) return;
+      cityTabs.querySelectorAll("span").forEach(s=>s.classList.remove("active"));
+      tab.classList.add("active");
+      activeCity = tab.dataset.city;
+      buildSlides(activeCity);
+    });
+  }
+
+  buildSlides(activeCity);
+
+
+  /* ======================
+     CONTEST MODAL (FIXED)
+  ====================== */
+  const overlay = document.getElementById("contestOverlay");
+  const openBtn = document.getElementById("openContestBtn");
+  const closeBtn = document.getElementById("closeContest");
+  const textarea = overlay ? overlay.querySelector("textarea[name='story']") : null;
+  const charCount = document.getElementById("charCount");
+
+  // IMPORTANT: modal should be BLANK before open
+  if(overlay) overlay.classList.remove("active");
+
+  function openModal(){
+    if(!overlay) return;
+    overlay.classList.add("active");
+    document.body.classList.add("modalOpen");
+
+    // focus + optional reset
+    setTimeout(()=> textarea && textarea.focus(), 120);
+  }
+
+  function closeModal(){
+    if(!overlay) return;
+    overlay.classList.remove("active");
+    document.body.classList.remove("modalOpen");
+  }
+
+  if(openBtn) openBtn.addEventListener("click", openModal);
+  if(closeBtn) closeBtn.addEventListener("click", closeModal);
+
+  // click outside modal closes it
+  if(overlay){
+    overlay.addEventListener("click",(e)=>{
+      if(e.target === overlay) closeModal();
+    });
+  }
+
+  // ESC key closes
+  document.addEventListener("keydown", (e)=>{
+    if(e.key === "Escape") closeModal();
+  });
+
+  // character counter
+  if(textarea && charCount){
+    textarea.addEventListener("input", ()=>{
+      charCount.textContent = `${textarea.value.length} / 550 Characters`;
+    });
+  }
+
+});
+
+  
+</script>
+
+<!-- FOOTER -->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+
+</body>
+</html>

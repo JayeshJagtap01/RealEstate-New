@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+   <html lang="en" xmlns:th="http://www.thymeleaf.org">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+
+      <!--=============== CSS ===============-->
+      <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+
+      <title>Responsive sidebar menu - Bedimcode</title>
+   </head>
+   <body>
+      <!-- Sidebar bg -->
+      <!-- <img src="assets/img/sidebar-bg.jpg" alt="sidebar img" class="bg-image"> -->
+
+      <!--=============== HEADER ===============-->
+      <div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      <!--=============== SIDEBAR ===============-->
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a href="#" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link active-link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+
+                  <a href="#" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+
+      
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+
+         <div class="card-wrapper">
+
+    <div class="dashboard-card">
+        <div class="card-count" th:text="${totalCount}">0</div>
+        <div class="card-title">Total Subscription</div>
+        <!-- <div class="card-action">
+            <a th:href="@{/subscriptionlist}">
+            <i class="ri-eye-line"></i>
+        </a>
+        </div> -->
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-count" th:text="${freeCount}">0</div>
+        <div class="card-title">Free Plan</div>
+        <!-- <div class="card-action">
+            <a th:href="@{/subscriptionlist(planType='free')}">
+            <i class="ri-eye-line"></i>
+        </a>
+        </div> -->
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-count" th:text="${basicCount}">0</div>
+        <div class="card-title">Basic Plan</div>
+        <!-- <div class="card-action">
+            <a th:href="@{/subscriptionlist(planType='basic')}">
+            <i class="ri-eye-line"></i>
+        </a>
+        </div> -->
+    </div>
+
+    <div class="dashboard-card">
+        <div class="card-count" th:text="${proCount}">0</div>
+        <div class="card-title">Pro Plan</div>
+        <!-- <div class="card-action">
+            <a th:href="@{/subscriptionlist(planType='pro')}">
+            <i class="ri-eye-line"></i>
+        </a>
+        </div> -->
+    </div>
+
+</div>
+
+<div class="property-filter-bar">
+
+		   <div class="highlight"></div>
+		
+		   <div class="filter-option active"><a th:href="@{/subscriptionlist}">Total Plans</a></div>
+		   <div class="filter-option"><a th:href="@{/subscriptionlist(planType='free')}">Free Plans</a></div>
+		   <div class="filter-option"><a th:href="@{/subscriptionlist(planType='basic')}">Basic Plans</a></div>
+		   <div class="filter-option"><a th:href="@{/subscriptionlist(planType='pro')}">Pro projects</a></div>
+		
+		 </div>
+
+         <div class="property-table-section">
+
+            <div class="table-header">
+    <h3>Recent Payment</h3>
+
+    <form method="get" action="/subscriptionlist">
+
+    <select name="status" onchange="this.form.submit()" id="subscribe">
+        <option value="">All Status</option>
+
+        <option value="PENDING"
+                th:selected="${selectedStatus == 'PENDING'}">
+            Pending
+        </option>
+
+        <option value="SUCCESS"
+                th:selected="${selectedStatus == 'SUCCESS'}">
+            Success
+        </option>
+    </select>
+
+</form>
+
+    <button class="add-btn"
+        onclick="window.location.href='/subscription-management'">
+    + Add Plan
+</button>
+</div>
+
+            <div class="table-responsive">
+               <table class="property-table">
+                  <thead>
+                     <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>mobile</th>
+                        <th>Amount</th>
+                        <th>PaymentBy</th>
+                        <th>PlanType</th>
+                        <th>Status</th>
+                        <th>expiryDate</th>
+                        <th>planStatus</th>
+                        <th>Action</th>
+                        
+                     </tr>
+                  </thead>
+                    <tbody>
+                     <tr th:each="payment : ${payments}">
+                        <td th:text="${payment.id}"></td>
+                        <td th:text="${payment.name}"></td>
+                         <td th:text="${payment.email}"></td>
+                          <td th:text="${payment.mobile}"></td>
+                           <td th:text="${payment.amount}"></td>
+                          <td th:text="${payment.paymentMethod}"></td>
+                          <td th:text="${payment.planType}"></td>
+                           <td>
+                    <span th:text="${payment.status}"
+                     th:classappend="${payment.status == 'PENDING'} ? 'status-pending' :
+                          (${payment.status == 'SUCCESS'} ? 'status-success' : '')">
+                    </span>
+                    </td>
+                          <td th:text="${payment.expiryDate}"></td>
+                          
+                        <td>
+                     <span th:text="${payment.planStatus}"
+                      th:classappend="${payment.planStatus == 'SUCCESS'} ? 'text-success' : 'text-warning'">
+                    </span>
+                    </td>
+                        <td>
+                               <div class="action-buttons">
+                            <form th:action="@{/admin/payment/delete/{id}(id=${payment.id})}"
+                             method="post"
+                           style="display:inline;"
+                        onsubmit="return confirm('Are you sure you want to delete this record?');">
+         
+                         <button type="submit"
+                            class="icon-btn icon-delete"
+                            title="Delete">
+                       <i class="ri-delete-bin-line"></i>
+                             </button>
+                                 </form> 
+                         </div>
+                          </td>
+                     </tr> 
+                  </tbody>
+               </table>
+            </div>
+
+         </div>
+
+      </main>
+	
+	<!-- Edit Admin Modal -->
+
+      <!--=============== MAIN JS ===============-->
+      <script th:src="@{/assets/js/main.js}"></script>
+      <script>
+      document.addEventListener("DOMContentLoaded", function () {
+
+    	    const dropdown = document.querySelector(".dropdown-toggle");
+
+    	    if (dropdown) {
+    	        dropdown.addEventListener("click", function () {
+
+    	            const submenu = this.nextElementSibling;
+    	            const arrow = this.querySelector(".arrow-icon");
+
+    	            submenu.classList.toggle("active");
+    	            arrow.classList.toggle("rotate");
+
+    	        });
+    	    } else {
+    	        console.log("Dropdown not found");
+    	    }
+
+    	});
+         // ======= Property Filter & Pagination =======
+
+let currentFilter = "all";
+let pageSize = 10;
+let currentPage = 1;
+
+
+function filterProperties(status) {
+    currentFilter = status;
+    currentPage = 1;
+    applyFilterAndPagination();
+}
+
+function agent_changePageSize() {
+    pageSize = parseInt(document.getElementById("agentpageSize").value);
+    currentPage = 1;
+    applyFilterAndPagination();
+}
+
+function applyFilterAndPagination() {
+
+    let rows = document.querySelectorAll(".property-row");
+
+    let filteredRows = [];
+
+    rows.forEach(row => {
+
+        if (currentFilter === "all" || row.classList.contains(currentFilter)) {
+            filteredRows.push(row);
+        }
+
+        row.style.display = "none";
+    });
+
+    let start = (currentPage - 1) * pageSize;
+    let end = start + pageSize;
+
+    filteredRows.forEach((row, index) => {
+        if (index >= start && index < end) {
+            row.style.display = "";
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    applyFilterAndPagination();
+});
+
+// ======= Role Filter =======
+
+function filterByRole() {
+
+    let selectedRole = document.getElementById("roleFilter").value;
+    let rows = document.querySelectorAll(".property-row");
+
+    rows.forEach(row => {
+
+        if (selectedRole === "all" || row.classList.contains(selectedRole)) {
+            row.style.display = "";
+        } else {
+            row.style.display = "none";
+        }
+
+    });
+}
+
+
+
+var adminId = /*[[${session.admin != null ? session.admin.id : 0}]]*/ 0;
+var userId  = /*[[${session.user != null ? session.user.id : 0}]]*/ 0;
+
+
+
+
+
+// ----------------------
+// Get Admin ID
+// ----------------------
+function getAdminId() {
+    const wrapper = document.getElementById("adminNotificationWrapper");
+    return wrapper ? wrapper.dataset.adminId : 0;
+}
+
+// ----------------------
+// Render Notifications
+// ----------------------
+function renderAdminNotifications(list) {
+    const dropdown = document.getElementById("notificationDropdown");
+    dropdown.innerHTML = "";
+
+    if (!list || list.length === 0) {
+        dropdown.innerHTML = `<div class="empty" style="text-align:center;padding:10px;">No notifications</div>`;
+        return;
+    }
+
+    list.forEach(n => {
+        // Only render property added, approved, rejected
+        if (["NEW_PROPERTY","APPROVED","REJECTED"].includes(n.type)) {
+            const item = document.createElement("div");
+            item.className = "notification-item";
+            item.style = "display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;";
+
+            // Left: icon + message
+            let iconHTML = '';
+            if (n.type === "NEW_PROPERTY") {
+                iconHTML = `<i class="la la-home" style="color:#007bff;margin-right:8px;"></i>`;
+            } else if (n.type === "REJECTED") {
+            	iconHTML = `<i class="la la-comment text-danger icon-reject" 
+                    data-id="${n.property ? n.property.id : ''}" 
+                    style="cursor:pointer;margin-right:8px;"
+                    title="Reject">
+                  </i>`;
+            }
+
+            // Right: clear icon
+            // Right: clear icon
+const rightHTML = `
+    <i class="la la-trash text-secondary icon-clear-admin"
+       data-id="${n.id}"
+       title="Clear"
+       style="cursor:pointer;">
+    </i>
+`;
+
+item.innerHTML = `
+    <div style="display:flex;align-items:center;">
+        ${iconHTML}
+        ${n.message}
+    </div>
+    <div>
+        ${rightHTML}
+    </div>
+`;
+
+            dropdown.appendChild(item);
+        }
+    });
+}
+
+// ----------------------
+// Fetch Notifications
+// ----------------------
+function fetchAdminNotifications() {
+    const adminId = getAdminId();
+    if (!adminId || adminId === "0") return;
+
+    fetch(`/api/notifications/admin/${adminId}`)
+        .then(res => res.json())
+        .then(list => renderAdminNotifications(list))
+        .catch(err => console.error("Admin notification error:", err));
+}
+
+// ----------------------
+// Fetch Notification Count
+// ----------------------
+function fetchAdminNotificationCount() {
+    const adminId = getAdminId();
+    if (!adminId || adminId === "0") return;
+
+    fetch(`/api/notifications/admin/${adminId}/count`)
+        .then(res => res.text())
+        .then(count => {
+            document.getElementById("notificationCount").innerText = count;
+        })
+        .catch(err => console.error("Admin count error:", err));
+}
+
+// ----------------------
+// Toggle Dropdown
+// ----------------------
+var notificationBtn = document.getElementById("adminNotificationBtn");
+var notificationDropdown = document.getElementById("notificationDropdown");
+
+notificationBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    notificationDropdown.style.display = notificationDropdown.style.display === "block" ? "none" : "block";
+});
+
+// Close dropdown on outside click
+document.addEventListener("click", () => {
+    notificationDropdown.style.display = "none";
+});
+
+ // ----------------------
+// Handle Clear & Reject Clicks
+// ----------------------
+/* notificationDropdown.addEventListener("click", (e) => {
+    const target = e.target;
+
+    // Clear Notification
+    if (target.classList.contains("icon-clear-admin")) {
+        const id = target.dataset.id;
+        fetch(`/api/notifications/admin/clear/${id}`, { method: "POST" })
+            .then(() => {
+                fetchAdminNotifications();
+                fetchAdminNotificationCount();
+            })
+            .catch(err => console.error(err));
+    }
+
+    // Reject Reason
+    if (target.classList.contains("icon-reject")) {
+        const id = target.dataset.id;
+        alert(`Show reject reason for notification ${id}`);
+    }
+});  */
+
+// ----------------------
+// Initial Load & Polling
+// ----------------------
+document.addEventListener("DOMContentLoaded", () => {
+    fetchAdminNotifications();
+    fetchAdminNotificationCount();
+});
+
+setInterval(() => {
+    fetchAdminNotifications();
+    fetchAdminNotificationCount();
+}, 5000);
+
+//
+notificationDropdown.addEventListener("click", function (e) {
+
+    const clearBtn = e.target.closest(".icon-clear-admin");
+    if (!clearBtn) return;
+
+    e.stopPropagation();
+
+    const id = clearBtn.dataset.id;
+    if (!id) return;
+
+    if (!confirm("Delete this notification?")) return;
+
+    fetch(`/api/notifications/delete/${id}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "same-origin"
+    })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("Delete failed with status " + response.status);
+        }
+        return response.text();
+    })
+    .then(() => {
+        fetchAdminNotifications();
+        fetchAdminNotificationCount();
+    })
+    .catch(error => {
+        console.error("Delete error:", error);
+    });
+});
+//
+document.addEventListener("DOMContentLoaded", function () {
+
+   
+
+}); 
+
+
+</script>
+      
+   </body>
+</html>

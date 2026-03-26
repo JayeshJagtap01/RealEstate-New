@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Handpicked Projects</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --mb-red:#d8232a;
+      --mb-yellow:#f7b500;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --line:#e5e7eb;
+      --bg:#f6f7fb;
+      --shadow:0 10px 30px rgba(0,0,0,.10);
+    }
+
+    body{ margin:0; background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    /* ✅ FULL WIDTH SECTION even if inside container */
+    .full-bleed{
+      width:100vw;
+      margin-left:calc(50% - 50vw);
+      margin-right:calc(50% - 50vw);
+    }
+
+    /* HERO */
+    .hero{
+      position:relative;
+      min-height:420px;
+      background:
+        radial-gradient(1200px 520px at 30% 30%, rgba(0,0,0,.25), rgba(0,0,0,.65)),
+        url("https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80&w=1600&auto=format&fit=crop") center/cover no-repeat;
+      overflow:hidden;
+    }
+    .hero .crumbs{
+      font-size:13px;
+      color:rgba(255,255,255,.85);
+      padding-top:14px;
+    }
+    .heroTitleWrap{
+      padding:56px 0 150px;
+      text-align:center;
+      color:#fff;
+    }
+    .heroBrand{
+      letter-spacing:.5px;
+      opacity:.9;
+      font-size:40px;
+      font-weight:700;
+      margin-bottom:6px;
+    }
+    .heroH1{
+      font-size:52px;
+      font-weight:800;
+      margin:0;
+      color:var(--mb-yellow);
+      text-shadow:0 10px 30px rgba(0,0,0,.25);
+    }
+    .heroCity{
+      margin-top:10px;
+      font-size:18px;
+      opacity:.95;
+    }
+/* HERO must reserve space for floating tiles */
+.hero{
+  position:relative;
+  padding-bottom: 110px;   /* ✅ reserve space so white section doesn't overlap */
+  overflow: visible;       /* ✅ allow tiles to show outside hero */
+}
+
+/* 3 tiles floating */
+.heroTiles{
+  position:absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 28px)); /* ✅ same width as content */
+  bottom: -52px;
+  z-index: 10;
+}
+
+.tileRow{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:18px;
+}
+
+/* tiles */
+.heroTile{
+  background: rgba(255,255,255,.92);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 16px 40px rgba(0,0,0,.20);
+  display:flex;
+  align-items:center;
+  gap:14px;
+  min-height:110px;
+  border:1px solid rgba(255,255,255,.45);
+  backdrop-filter: blur(6px);
+}
+
+/* ✅ next section should start AFTER tiles */
+.mainPanelWrap{
+  margin-top: 70px;  /* ✅ space for tiles overlap */
+}
+
+/* responsive */
+@media (max-width: 992px){
+  .hero{ padding-bottom: 170px; }
+  .heroTiles{ bottom: -70px; }
+  .tileRow{ grid-template-columns: 1fr; }
+}
+    /* BIG WHITE ROUNDED SECTION like MB */
+    .roundSection{
+      margin-top:0;
+      padding-top:96px; /* space for tiles overlap */
+    }
+    .whitePanel{
+      background:#fff;
+      border-radius:46px 46px 0 0;
+      box-shadow:0 -10px 30px rgba(0,0,0,.06);
+      padding:28px 0 34px;
+    }
+
+    /* Tabs like MB */
+    .tabsBar{
+      display:flex;
+      gap:14px;
+      border-bottom:1px solid var(--line);
+      padding:0 0 10px;
+      align-items:flex-end;
+    }
+    .tabBtn{
+      border:none;
+      background:transparent;
+      font-weight:800;
+      padding:10px 14px;
+      border-radius:12px;
+      color:#374151;
+      cursor:pointer;
+    }
+    .tabBtn.active{
+      background:#ffecef;
+      color:var(--mb-red);
+    }
+
+    /* Search + filters row */
+    .filterRow{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:18px 0 4px;
+      flex-wrap:wrap;
+    }
+    .searchBox{
+      flex:1;
+      min-width:260px;
+      background:#f8fafc;
+      border:1px solid #e8edf3;
+      border-radius:999px;
+      padding:12px 16px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .searchBox input{
+      border:none;
+      outline:none;
+      background:transparent;
+      width:100%;
+      font-size:14px;
+    }
+    .chipBtn{
+      border:1px solid #e6eaf0;
+      background:#fff;
+      border-radius:999px;
+      padding:10px 14px;
+      font-weight:700;
+      font-size:13px;
+      cursor:pointer;
+      color:#374151;
+    }
+    .chipBtn:hover{ border-color:#d8dee8; }
+
+    /* SECTION TITLE */
+    .sectionTitle{
+      font-size:34px;
+      font-weight:900;
+      margin:26px 0 18px;
+    }
+    .sectionTitle small{
+      display:block;
+      font-size:14px;
+      font-weight:700;
+      color:var(--muted);
+      margin-top:8px;
+    }
+
+    /* PROJECT CARD (MB style) */
+    .projectCard{
+      background:#fff;
+      border-radius:22px;
+      box-shadow:0 12px 30px rgba(0,0,0,.08);
+      border:1px solid #eef2f7;
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 390px 1fr 320px;
+      min-height:260px;
+      margin-bottom:22px;
+    }
+    .projectMedia{
+      position:relative;
+      background: #111;
+      display:flex;
+      align-items:flex-end;
+      padding:18px;
+      color:#fff;
+      background-size:cover;
+      background-position:center;
+    }
+    .projectMedia::before{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.75));
+    }
+    .mediaText{
+      position:relative; z-index:2;
+    }
+    .mediaText h4{ margin:0; font-weight:900; font-size:20px; }
+    .mediaText .meta{ opacity:.9; font-size:13px; margin-top:6px; }
+    .mediaText .price{ font-weight:900; margin-top:8px; }
+    .badgeMini{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      margin-top:8px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+    .projectBody{
+      padding:18px 18px 18px 18px;
+    }
+    .projectBody h5{ font-weight:900; margin:0; }
+    .projectBody .loc{ color:var(--muted); font-weight:700; font-size:13px; margin-top:4px; }
+    .tagRow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .pill{
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:800;
+      border:1px solid #eef2f7;
+      background:#f8fafc;
+    }
+    .pill.red{ color:var(--mb-red); background:#fff1f2; border-color:#ffd7dc; }
+    .pill.green{ color:#047857; background:#ecfdf5; border-color:#b7f7da; }
+    .pill.gray{ color:#374151; }
+
+    .projectBody .desc{
+      margin-top:12px;
+      color:#6b7280;
+      font-weight:600;
+      font-size:13px;
+      line-height:1.5;
+    }
+
+    .projectCta{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:14px;
+      border-left:1px solid #f0f2f6;
+      background:linear-gradient(180deg,#fff,#fbfcff);
+    }
+    .btnPrimary{
+      border:none;
+      padding:14px 18px;
+      font-weight:900;
+      border-radius:999px;
+      background:var(--mb-red);
+      color:#fff;
+      cursor:pointer;
+    }
+    .btnGhost{
+      border:1px solid #ffd1d7;
+      padding:14px 18px;
+      font-weight:900;
+      border-radius:999px;
+      background:#fff;
+      color:var(--mb-red);
+      cursor:pointer;
+    }
+
+    /* TOP AGENT CARD */
+    .agentCard{
+      background:#fff;
+      border-radius:18px;
+      border:1px solid #e9eef6;
+      box-shadow:0 10px 22px rgba(0,0,0,.06);
+      overflow:hidden;
+      margin-bottom:18px;
+      display:grid;
+      grid-template-columns: 140px 1fr 240px;
+      gap:0;
+      align-items:stretch;
+    }
+    .agentLeft{
+      background:#f7fbff;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:14px;
+      border-right:1px solid #eef2f7;
+    }
+    .avatar{
+      width:90px;height:90px;border-radius:16px;
+      background:#dbeafe;
+      display:grid;place-items:center;
+      font-weight:900;
+      color:#1d4ed8;
+      font-size:22px;
+      overflow:hidden;
+    }
+    .agentMid{ padding:16px 16px 14px; }
+    .agentMid h5{ margin:0; font-weight:900; }
+    .agentMid .small{ color:var(--muted); font-weight:700; font-size:13px; margin-top:4px; }
+    .stats{
+      display:flex;
+      gap:22px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .statBox{
+      min-width:110px;
+      padding:10px 12px;
+      border-radius:12px;
+      background:#f8fafc;
+      border:1px solid #eef2f7;
+    }
+    .statBox b{ font-size:18px; }
+    .statBox div{ font-size:11px; font-weight:800; color:var(--muted); margin-top:2px; }
+
+    .agentRight{
+      padding:16px;
+      border-left:1px solid #eef2f7;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      gap:10px;
+      background:linear-gradient(180deg,#fff,#fbfcff);
+    }
+
+    /* PROPERTIES GRID */
+    .propGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:18px;
+      margin-top:8px;
+    }
+    .propCard{
+      background:#fff;
+      border:1px solid #eef2f7;
+      border-radius:18px;
+      box-shadow:0 10px 22px rgba(0,0,0,.06);
+      overflow:hidden;
+    }
+    .propImg{
+      height:160px;
+      background:#111;
+      background-size:cover;
+      background-position:center;
+    }
+    .propBody{ padding:14px; }
+    .propBody h6{ margin:0; font-weight:900; }
+    .propBody .pmeta{ color:var(--muted); font-weight:700; font-size:13px; margin-top:4px; }
+    .propBody .price{ margin-top:10px; font-weight:900; }
+    .propActions{ padding:14px; border-top:1px solid #eef2f7; display:flex; gap:10px; }
+
+    /* SHOW/HIDE TAB CONTENT */
+    .tabPane{ display:none; }
+    .tabPane.active{ display:block; }
+
+    @media (max-width: 1200px){
+      .projectCard{ grid-template-columns: 360px 1fr 280px; }
+    }
+    @media (max-width: 992px){
+      .tileRow{ grid-template-columns: 1fr; }
+      .hero{ min-height:520px; }
+      .heroTitleWrap{ padding:46px 0 240px; }
+      .projectCard{ grid-template-columns: 1fr; }
+      .projectCta{ border-left:none; border-top:1px solid #f0f2f6; }
+      .agentCard{ grid-template-columns: 1fr; }
+      .agentLeft{ border-right:none; border-bottom:1px solid #eef2f7; }
+      .agentRight{ border-left:none; border-top:1px solid #eef2f7; }
+      .propGrid{ grid-template-columns: 1fr; }
+      .heroH1{ font-size:38px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ✅ FULL WIDTH HERO -->
+<section class="full-bleed hero">
+  <div class="container-xl">
+    <div class="crumbs">Home &nbsp;&gt;&nbsp; New Projects in <span th:text="${city}">Noida</span></div>
+  </div>
+
+  <div class="container-xl heroTitleWrap">
+    <div class="heroBrand">magicHomes</div>
+    <h1 class="heroH1">Encyclopedia For All New Projects</h1>
+    <div class="heroCity">in <b th:text="${city}">Noida</b> &#9662;</div>
+  </div>
+
+  <!-- 3 floating tiles -->
+  <div class="heroTiles">
+    <div class="container-xl">
+      <div class="tileRow">
+        <div class="heroTile">
+          <div class="icon">💬</div>
+          <div>
+            <h6>Expert Reviews & Advice</h6>
+            <p>Guides, tips and project insights</p>
+          </div>
+          <a th:href="@{/researchinsights}">Know more →</a>
+        </div>
+
+        <div class="heroTile">
+          <div class="icon">📁</div>
+          <div>
+            <h6>Project Directory</h6>
+            <p>Browse all new projects</p>
+          </div>
+          <a th:href="@{/projects/handpicked(city=${city},tab='projects')}">Explore →</a>
+        </div>
+
+        <div class="heroTile">
+          <div class="icon">📌</div>
+          <div>
+            <h6>Updated Reports from RERA</h6>
+            <p>Verified compliance snapshots</p>
+          </div>
+          <a href="#">View →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✅ BIG ROUNDED WHITE SECTION -->
+<section class="roundSection">
+  <div class="full-bleed whitePanel">
+    <div class="container-xl">
+
+      <!-- Tabs -->
+      <div class="tabsBar">
+        <button class="tabBtn" data-tab="projects">New Projects (99)</button>
+        <button class="tabBtn" data-tab="agents">Top Agents</button>
+        <button class="tabBtn" data-tab="properties">Properties</button>
+      </div>
+
+      <!-- Search + filters -->
+      <div class="filterRow">
+        <div class="searchBox">
+          <span>🔎</span>
+          <input id="globalSearch" type="text" placeholder="Search Project / Agent / Property..." />
+        </div>
+        <button class="chipBtn">⚙ Filters</button>
+        <button class="chipBtn">Budget</button>
+        <button class="chipBtn">BHK</button>
+        <button class="chipBtn">Ready To Move</button>
+      </div>
+
+      <!-- ✅ TAB: PROJECTS -->
+      <div id="tab-projects" class="tabPane">
+        <div class="sectionTitle">
+          All New Projects in <span th:text="${city}">Noida</span>
+          <small>Styled like Magicbricks — cards, tags and CTA buttons</small>
+        </div>
+
+        <!-- Project Card 1 -->
+        <div class="projectCard">
+          <div class="projectMedia"
+               style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop');">
+            <div class="mediaText">
+              <h4>M3M Jacob and Co Residences</h4>
+              <div class="meta">Sector 97, <span th:text="${city}">Noida</span></div>
+              <div class="price">₹ 7.50 Cr - ₹ 23 Cr</div>
+              <div class="badgeMini">3,4,5 BHK | Possession in 2030</div>
+            </div>
+          </div>
+
+          <div class="projectBody">
+            <h5>M3M Jacob and Co Residences</h5>
+            <div class="loc">Sector 97, <span th:text="${city}">Noida</span></div>
+
+            <div class="tagRow">
+              <span class="pill red">RERA Reports</span>
+              <span class="pill green">Amenities</span>
+              <span class="pill gray">Expert Reviews & Advice</span>
+            </div>
+
+            <div class="desc">
+              All latest reports, videos and amenities details — exactly like Magicbricks layout.
+              (Later you can replace with DB.)
+            </div>
+          </div>
+
+          <div class="projectCta">
+            <button class="btnPrimary">Contact Builder</button>
+            <button class="btnGhost">📞 View Phone No.</button>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="projectCard">
+          <div class="projectMedia"
+               style="background-image:url('https://images.unsplash.com/photo-1527030280862-64139fba04ca?q=80&w=1200&auto=format&fit=crop');">
+            <div class="mediaText">
+              <h4>Sam Palm Olympia Phase II</h4>
+              <div class="meta">Noida Extension, <span th:text="${city}">Noida</span></div>
+              <div class="price">₹ 1.18 Cr - ₹ 2.88 Cr</div>
+              <div class="badgeMini">2,3,4 BHK | Possession in 2028</div>
+            </div>
+          </div>
+
+          <div class="projectBody">
+            <h5>Sam Palm Olympia Phase II</h5>
+            <div class="loc">Noida Extension, <span th:text="${city}">Noida</span></div>
+
+            <div class="tagRow">
+              <span class="pill red">RERA Reports</span>
+              <span class="pill green">Amenities</span>
+              <span class="pill gray">Offers</span>
+            </div>
+
+            <div class="desc">
+              Project highlights + key amenities. Add videos thumbnails later if you want.
+            </div>
+          </div>
+
+          <div class="projectCta">
+            <button class="btnPrimary">Contact Builder</button>
+            <button class="btnGhost">⬇ Download Brochure</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ TAB: TOP AGENTS -->
+      <div id="tab-agents" class="tabPane">
+        <div class="sectionTitle">
+          Agents in <span th:text="${city}">Noida</span> Who Can Help You
+          <small>Magicbricks style agent SRP cards</small>
+        </div>
+
+        <div class="agentCard">
+          <div class="agentLeft">
+            <div class="avatar">SS</div>
+            <div class="mt-2 fw-bold">Preferred</div>
+            <div class="text-muted small">Trusted by users</div>
+          </div>
+
+          <div class="agentMid">
+            <h5>Sunny Sharma</h5>
+            <div class="small">Realty Pandit • Sector 4 Vaishali, Ghaziabad</div>
+            <div class="small">RERA ID: UPREAACT19415 | Operating since: 2011</div>
+
+            <div class="stats">
+              <div class="statBox"><b>38</b><div>PROPERTIES FOR SALE</div></div>
+              <div class="statBox"><b>4</b><div>PROPERTIES FOR RENT</div></div>
+              <div class="statBox"><b>200</b><div>DEALS CLOSED</div></div>
+              <div class="statBox"><b>20</b><div>TEAM MEMBERS</div></div>
+            </div>
+          </div>
+
+          <div class="agentRight">
+            <button class="btnPrimary">Contact Agent</button>
+            <button class="btnGhost">View Details</button>
+          </div>
+        </div>
+
+        <div class="agentCard">
+          <div class="agentLeft">
+            <div class="avatar">PB</div>
+            <div class="mt-2 fw-bold">Preferred</div>
+            <div class="text-muted small">Trusted by users</div>
+          </div>
+
+          <div class="agentMid">
+            <h5>Prince Bajaj</h5>
+            <div class="small">Growmore Realtors • Sector 116, <span th:text="${city}">Noida</span></div>
+
+            <div class="stats">
+              <div class="statBox"><b>250</b><div>DEALS CLOSED</div></div>
+              <div class="statBox"><b>15</b><div>TEAM MEMBERS</div></div>
+            </div>
+          </div>
+
+          <div class="agentRight">
+            <button class="btnPrimary">Contact Agent</button>
+            <button class="btnGhost">View Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ TAB: PROPERTIES -->
+      <div id="tab-properties" class="tabPane">
+        <div class="sectionTitle">
+          Properties in <span th:text="${city}">Noida</span>
+          <small>Grid layout (like MB “Properties” tab)</small>
+        </div>
+
+        <div class="propGrid">
+          <div class="propCard">
+            <div class="propImg" style="background-image:url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="propBody">
+              <h6>2 BHK in Indira Nagar</h6>
+              <div class="pmeta">₹55L • Ready to move</div>
+              <div class="price">₹ 55,00,000</div>
+            </div>
+            <div class="propActions">
+              <button class="btnGhost w-50">Details</button>
+              <button class="btnPrimary w-50">Contact</button>
+            </div>
+          </div>
+
+          <div class="propCard">
+            <div class="propImg" style="background-image:url('https://images.unsplash.com/photo-1502005097973-6a7082348e28?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="propBody">
+              <h6>1 BHK Rent - College Road</h6>
+              <div class="pmeta">₹12k/mo • Furnished</div>
+              <div class="price">₹ 12,000 / month</div>
+            </div>
+            <div class="propActions">
+              <button class="btnGhost w-50">Details</button>
+              <button class="btnPrimary w-50">Contact</button>
+            </div>
+          </div>
+
+          <div class="propCard">
+            <div class="propImg" style="background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?q=80&w=1200&auto=format&fit=crop');"></div>
+            <div class="propBody">
+              <h6>Plot - Gangapur Road</h6>
+              <div class="pmeta">₹30L • East facing</div>
+              <div class="price">₹ 30,00,000</div>
+            </div>
+            <div class="propActions">
+              <button class="btnGhost w-50">Details</button>
+              <button class="btnPrimary w-50">Contact</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  // ✅ Read tab from URL: ?tab=projects|agents|properties
+  function getParam(name){
+    const url = new URL(window.location.href);
+    return url.searchParams.get(name);
+  }
+  function setParam(name, value){
+    const url = new URL(window.location.href);
+    url.searchParams.set(name, value);
+    window.history.replaceState({}, "", url.toString());
+  }
+
+  const tabButtons = document.querySelectorAll(".tabBtn");
+  const panes = {
+    projects: document.getElementById("tab-projects"),
+    agents: document.getElementById("tab-agents"),
+    properties: document.getElementById("tab-properties")
+  };
+
+  function activateTab(tab){
+    tabButtons.forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    Object.keys(panes).forEach(k => panes[k].classList.toggle("active", k === tab));
+
+    const input = document.getElementById("globalSearch");
+    if(tab === "projects") input.placeholder = "Search Project...";
+    if(tab === "agents") input.placeholder = "Search Agent...";
+    if(tab === "properties") input.placeholder = "Search Property...";
+
+    setParam("tab", tab);
+  }
+
+  tabButtons.forEach(btn => btn.addEventListener("click", () => activateTab(btn.dataset.tab)));
+
+  // default tab
+  const initial = (getParam("tab") || "projects").toLowerCase();
+  activateTab(["projects","agents","properties"].includes(initial) ? initial : "projects");
+</script>
+
+</body>
+</html>

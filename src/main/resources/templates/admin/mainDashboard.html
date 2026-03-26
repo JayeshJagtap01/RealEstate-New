@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+   <html lang="en" xmlns:th="http://www.thymeleaf.org">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+      
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+		
+      <!--=============== CSS ===============-->
+      <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+      <link rel="stylesheet" th:href="@{/assets/css/mainDash.css}">
+	
+      <title>Responsive sidebar menu - Bedimcode</title>
+   </head>
+   <body>
+      <!-- Sidebar bg -->
+      <!-- <img src="assets/img/sidebar-bg.jpg" alt="sidebar img" class="bg-image"> -->
+      
+       <!--=============== HEADER ===============-->
+      <header class="header" th:fragment="adminHeader">
+         <div class="header__container container">
+            <div class="header__toggle" id="header-toggle">
+               <i class="ri-menu-line"></i>
+            </div>
+
+            <div class="header__actions">
+
+              <div class="header__search">
+                <input type="text" placeholder="Search properties..." class="search-input">
+                <i class="ri-search-line search-icon"></i>
+              </div>
+
+            </div>
+
+
+            <!-- <a href="#" class="header__logo" id="notificationBell">
+               <i class="ri-notification-3-line"></i>
+                  <span class="notify-badge">3</span>
+            </a> -->
+
+            <div class="sidebar__account" id="profileToggle">
+               
+               <img th:if="${session.admin != null && session.admin.image != null}" th:src="'data:image/jpeg;base64,' + ${session.admin.image}" class="sidebar__perfil" onclick="toggleProfile()">
+               <!--  <img th:src="@{/assets/img/Jayesh.jpg}" alt="sidebar image" class="sidebar__perfil" onclick="toggleProfile()">-->
+ 
+ 				<img th:unless="${session.admin != null && session.admin.image != null}"
+     th:src="@{/images/admin.png}"
+     class="sidebar__perfil"
+     onclick="toggleProfile()">
+ 
+               <div class="profile-panel" id="profilePanel">
+               
+               <div class="profile-close" onclick="closeProfile()">
+			        <i class="ri-close-line"></i>
+			    </div>
+               
+				    <div class="profile-top">
+				        <img th:if="${session.admin != null && session.admin.image != null}" th:src="'data:image/jpeg;base64,' + ${session.admin.image}" class="sidebar__perfil" onclick="toggleProfile()">
+				        <img th:unless="${session.admin != null && session.admin.image != null}"
+     th:src="@{/images/admin.png}"
+     class="sidebar__perfil">
+				        <h3>Admin</h3>
+                        <p th:text="${session.admin.email}">admin@email.com</p>
+				        <span class="role-badge" th:text="${session.admin.name}">SUPER ADMIN</span>
+				    </div>
+				
+				    <div class="profile-menu">
+
+					    <a th:href="@{/admin/adminprofile}">
+					        <i class="ri-user-line"></i>&nbsp; My Profile
+					    </a>
+					
+					    <a href="@{/admin/manage-agents}">
+					        <i class="ri-team-line"></i>&nbsp; Manage Agents
+					    </a>
+					
+					    <a href="@{/admin/manage-builders}">
+					        <i class="ri-building-line"></i>&nbsp; Manage Builders
+					    </a>
+					
+					    <a href="@{/admin/manage-properties}">
+					        <i class="ri-home-4-line"></i>&nbsp; Manage Properties
+
+					    </a>
+					
+					    <!-- <a href="@{/admin/cms}">
+					        <i class="ri-layout-4-line"></i> CMS Settings
+					    </a> -->
+					
+					    <a href="@{/admin/subscription}">
+					        <i class="ri-vip-crown-line"></i>&nbsp; Subscription Plans
+					    </a>
+					
+					    <a th:href="@{/admin/logout}" class="logout">
+					        <i class="ri-logout-box-r-line"></i> Logout
+					    </a>
+					
+					</div>
+				
+				</div>
+
+            </div>
+         </div>
+      </header>
+      
+      <!--=============== SIDEBAR ===============-->
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+            <div class="sidebar__logo">
+            	-------
+               <!-- <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text"> -->
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link active-link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-3-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+                  
+                  <a th:href="@{/cms}" class="sidebar__link">
+                    <i class="ri-file-text-line"></i>
+                     <span class="sidebar__link-name">CMS</span>
+                    <span class="sidebar__link-floating">CMS</span>
+               </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+      
+
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+
+         <div class="card-wrapper">
+
+            <div class="dashboard-card">
+               <div class="card-count"  th:text="${totalProperties}">0</div>
+               <div class="card-title">Total Properties</div>
+               <!-- <div class="card-action" onclick="filterProperties('all')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+            <div class="dashboard-card">
+               <div class="card-count" th:text="${totalBuilders}">0</div>
+               <div class="card-title">Total Projects</div>
+               <!-- <div class="card-action" onclick="filterProperties('approved')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+            <div class="dashboard-card">
+               <div class="card-count" th:text="${totalUsers}">0</div>
+               <div class="card-title">Total Users</div>
+               <!-- <div class="card-action" onclick="filterProperties('pending')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+            <div class="dashboard-card">
+               <div class="card-count" th:text="${totalAdmins}"></div>
+               <div class="card-title">Total Admins</div>
+               <!-- <div class="card-action" onclick="filterProperties('rejected')">
+                  <i class="ri-eye-line"></i>
+               </div> -->
+            </div>
+
+         </div>
+
+         <div class="dashboard-data-grid">
+
+			<!-- Recent Properties -->
+			
+			<div class="data-box">
+			<div class="data-header">
+			<h3>Recent Properties</h3>
+			<a th:href="@{/admin/Alladmins}" class="view-link">View All</a>
+			</div>
+			
+			<table class="dashboard-table">
+			
+			<thead>
+			<tr>
+			<th>ID</th>
+			<th>Property</th>
+			<th>City</th>
+			<th>Status</th>
+			</tr>
+			</thead>
+			
+			<tbody>
+			
+			<tr th:each="p : ${recentProperties}" class="recent">
+			    
+			    <td th:text="${p.id}"></td>
+			    <td th:text="${p.prop_type}"></td>
+			    <td th:text="${p.loc_city}"></td>
+			    <td th:text="${p.approvalStatus}" th:class="'status ' + ${#strings.toLowerCase(p.approvalStatus)}"></td>
+			
+			</tr>
+			
+			</tbody>
+			
+			</table>
+			</div>
+			
+			
+			<!-- Recent Users -->
+			
+			<div class="data-box">
+			
+			<div class="data-header">
+			<h3>Recent Users</h3>
+			<a th:href="@{/admin/all_users}" class="view-link">View All</a>
+			</div>
+			
+			<table class="dashboard-table">
+			
+			<thead>
+			<tr>
+			<th>ID</th>
+			<th>Name</th>
+			<th>Email</th>
+			<th>Status</th>
+			</tr>
+			</thead>
+			
+			<tbody>
+			
+			<tr th:each="u: ${users}">
+				<td th:text="${u.id}"></td>
+			    <td th:text="${u.name}"></td>
+			    <td th:text="${u.email}"></td>
+			    <td th:text="${u.active ? 'ACTIVE' : 'DEACTIVE'}" th:class="'status-badge ' + (${u.active} ? 'active' : 'deactive')">ACTIVE</td>
+			
+			</tr>
+			
+			
+			</tbody>
+			
+			</table>
+			
+			</div>
+			
+			</div>
+			<div class="analytics-row">
+			    <!-- Chart Section -->
+			
+			    <div class="analytics-box">
+			
+			        <div class="analytics-header">
+			            <h3>Property Status Chart</h3>
+			        </div>
+			
+			        <div class="chart-wrapper">
+			    <canvas id="propertySalesChart"></canvas>
+			</div>
+			
+			    </div>
+			    
+			    <div class="project-box">
+			
+			        <div class="project-header">
+			            <h3>Project Status Chart</h3>
+			        </div>
+			
+			        <div class="project-chart-wrapper">
+			           <canvas id="projectSalesChart"></canvas>
+			        </div>
+			
+			    </div>
+			
+			</div>
+
+		<!-- Reject Property Modal -->
+		<div id="rejectModal" class="modal">
+		    <div class="modal-content">
+		        <div class="modal-header">
+		            <h3>Reject Property</h3>
+		            <span class="close-btn" onclick="closeRejectModal()">&times;</span>
+		        </div>
+		
+		        <div class="modal-body">
+		            <label for="rejectReason">Reason for Rejection</label>
+		            <textarea id="rejectReason" placeholder="Enter rejection reason..." required></textarea>
+		        </div>
+		
+		        <div class="modal-footer">
+		            <button class="btn-cancel" onclick="closeRejectModal()">Cancel</button>
+		            <button class="btn-submit" onclick="submitReject()">Submit</button>
+		        </div>
+		    </div>
+		</div>
+		
+      </main>
+      
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const propertySales = document.getElementById('propertySalesChart');
+
+new Chart(propertySales, {
+
+type: 'doughnut',
+
+data: {
+
+labels: ['Sold', 'Available', 'Booked'],
+
+datasets: [{
+label: 'Property Sales',
+
+data: [15, 10, 5],  // example data
+
+backgroundColor: [
+'#22c55e',
+'#3b82f6',
+'#f59e0b'
+]
+
+}]
+
+},
+
+options: {
+responsive: true,
+maintainAspectRatio: false
+}
+
+});
+
+const projectSales = document.getElementById('projectSalesChart');
+
+new Chart(projectSales, {
+
+type: 'pie',
+
+data: {
+
+labels: ['Sold Units','Available Units'],
+
+datasets: [{
+data: [40, 20],
+backgroundColor: [
+'#16a34a',
+'#2563eb'
+]
+}]
+
+},
+
+options:{
+responsive:true,
+maintainAspectRatio:false
+}
+
+});
+</script>
+      <!--=============== MAIN JS ===============-->
+      <script th:src="@{/assets/js/main.js}"></script>
+
+   </body>
+</html>

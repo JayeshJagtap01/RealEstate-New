@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Acre to Square Meter Converter</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" th:href="@{/css/footer.css}">
+
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+  margin: 0;
+  background:#fff;
+}
+
+.first-section{
+  background: #fdecec;
+  height: 550px;   /* tujha requirement pramane px set kar */
+  width: 100%;
+  margin-left: 60px;
+}
+
+
+
+.wrapper{
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px;
+}
+
+.breadcrumb{
+  font-size:13px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:34px;
+  font-weight:700;
+  margin-bottom:30px;
+}
+
+.main{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:40px;
+}
+
+.card{
+  width:420px;
+  background:#fff;
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.field{
+  margin-bottom:15px;
+}
+
+label{
+  font-size:13px;
+  color:#666;
+}
+
+input, select{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:6px;
+  border:1px solid #ddd;
+}
+
+.row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.swap{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid #ddd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:18px;
+  margin-top:22px;
+  background:#fff;
+}
+
+.result{
+  background:#fafafa;
+  padding:15px;
+  border-radius:8px;
+  margin-top:15px;
+}
+
+.result h2{
+  margin:5px 0 0;
+  font-size:24px;
+}
+
+.link{
+  display:block;
+  margin-top:15px;
+  color:#e53935;
+  font-size:14px;
+  text-decoration:none;
+}
+
+.image-box{
+  flex:1;
+  display:flex;
+  justify-content:center;
+}
+
+.image-box img{
+  max-width:600px;
+  height:480px;
+  
+}
+
+.popular{
+  margin-top:100px;
+}
+
+.popular h3{
+  margin-bottom:15px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+}
+
+th, td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+
+th{
+  background:#f7f7f7;
+}
+
+select {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+select option {
+  padding: 8px;
+}
+
+select:focus {
+  border-color: #e53935;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(229,57,53,0.15);
+}
+
+
+/* new*/
+/* FULL WHITE SECTION */
+.popular {
+  background: #ffffff;   /* section white */
+  padding: 40px 20px;
+  font-family: 'Poppins', sans-serif; /* image jashi font */
+}
+
+/* TABLE CARD LOOK (image jasa) */
+.table-wrap {
+  position: relative;
+  max-width: 900px;
+  margin-top: 20px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* TABLE STYLE */
+#popularTable {
+  width: 80%;                     /* 80% काढून proper fit */
+  border-collapse: separate;       /* neat border sathi */
+  border-spacing: 0;
+  border: 1px solid #e6e6e6;        /* clean outer border */
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  margin-left: 120px;
+}
+
+#popularTable thead {
+  background: #f4fbff;
+}
+
+#popularTable th,
+#popularTable td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 15px;
+  border-bottom: 1px solid #eeeeee; /* row border */
+}
+
+#popularTable th {
+  font-weight: 600;
+  color: #333;
+}
+
+#popularTable tbody tr:nth-child(even) {
+  background: #f9f9f9;
+}
+
+/* last row bottom border remove */
+#popularTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* LOAD MORE BUTTON — bottom right INSIDE TABLE */
+.load-more-btn {
+  position: absolute;
+  right: 60px;
+  bottom: 12px;
+  color: #ff5a5f;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.3s ease;
+}
+
+#popularTable tbody tr:last-child td {
+  padding-bottom: 50px;
+}
+
+
+/* FORCE FULL SCREEN PINK BACKGROUND */
+.first-section::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #fdecec;
+  z-index: -1;
+}
+
+/* REMOVE EXTRA PINK SPACE */
+.first-section {
+  min-height: auto;   /* 100vh override */
+  padding-bottom: 0;
+}
+
+/* REMOVE WRAPPER BOTTOM PUSH */
+.first-section .wrapper {
+  padding-bottom: 0;
+}
+
+/* REMOVE TOP GAP OF SECOND SECTION HEADING */
+.popular h2,
+.popular h3,
+.popular h1 {
+  margin-top: 0;
+}
+
+/* HARD ATTACH BOTH SECTIONS */
+.popular {
+  margin-top: 0;
+}
+
+
+.popular h2,
+.popular h3,
+.popular h5,
+.popular p {
+  margin-left: 130px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 18px;
+}
+
+
+
+/* ===============================
+   SIMPLE RIGHT SIDE CARDS
+   =============================== */
+
+/* main layout: table left + cards right */
+.popular-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-right: 100;
+  
+}
+
+/* LEFT TABLE */
+.table-wrap {
+  flex: 1;
+}
+
+/* RIGHT SIDE WRAPPER */
+.right-converters {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* INDIVIDUAL CARD */
+.converter-card {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+/* CARD TITLE */
+.converter-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+/* LINKS GRID */
+.converter-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+}
+
+.converter-links a {
+  font-size: 14px;
+  color: #555;
+  text-decoration: none;
+}
+
+.converter-links a:hover {
+  color: #ff5a5f;
+  text-decoration: underline;
+}
+
+/* ===============================
+   SECOND SECTION – EXACT IMAGE FIX
+   =============================== */
+
+.popular-content{
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  flex-wrap: nowrap;          /* ⬅️ IMPORTANT */
+}
+
+/* TABLE SIDE */
+.table-wrap{
+  flex: 1;
+  min-width: 0;               /* overflow stop */
+}
+
+/* TABLE – AS IS, FORCE FIT */
+#popularTable{
+  width: 80%;
+}
+
+/* RIGHT SIDE CARDS */
+.right-converters{
+  width: 340px;
+  flex-shrink: 0;
+  margin-top: 20px;
+  align-self: flex-start;
+  
+}
+
+
+/* ===============================
+   CARDS LOOK LIKE 1st IMAGE
+   (ONLY VISUAL OVERRIDES)
+   =============================== */
+
+/* CARD BORDER + SHADOW – SOFTER */
+.converter-card{
+  border: 1px solid #dcdcdc;
+  box-shadow: none;
+  padding: 22px 22px;
+}
+
+/* CARD TITLE – IMAGE STYLE */
+.converter-card h4{
+  font-size: 17px;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 18px;
+  margin-top: 2px;
+}
+
+/* LINKS GRID – MORE AIR */
+.converter-links{
+  row-gap: 14px;
+  column-gap: 28px;
+}
+
+/* LINKS – EXACT IMAGE LOOK */
+.converter-links a{
+  color: #2b2b2b;              /* dark text */
+  font-size: 14px;
+  text-decoration: underline;  /* ALWAYS underline */
+}
+
+/* HOVER – SUBTLE */
+.converter-links a:hover{
+  color: #000;
+}
+
+/* CARD GAP MATCH IMAGE */
+.right-converters{
+  gap: 32px;
+}
+
+/* ===== Conversion Section ===== */
+
+.conversion-section {
+  padding: 20px 0;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* 🔹 LEFT align + screen gap */
+.conversion-section .container {
+  width: 100%;
+  max-width: 900px;
+  margin-left: 150px;   /* LEFT side gap */
+  margin-right: auto;
+}
+
+.conversion-section h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #1a1a1a;
+}
+
+.conversion-section p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #444;
+  margin-bottom: 14px;
+}
+
+/* 🔹 table small & neat */
+.table-wrapper {
+  margin-top: 25px;
+  max-width: 570px;
+  border: 1px solid #cfd8dc;   /* outer border */
+  border-radius: 6px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.conversion-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* all cells */
+.conversion-table td {
+  padding: 18px 20px;
+  font-size: 14px;
+  color: #2f2f2f;
+  border-bottom: 1px solid #e0e0e0; /* row lines */
+}
+
+/* LEFT column */
+.conversion-table td:first-child {
+  width: 35%;
+  text-align: center;
+  font-weight: 600;
+  color: #111;
+  border-right: 1px solid #d6d6d6; /* 🔥 vertical line (image jashi) */
+}
+
+/* RIGHT column */
+.conversion-table td:last-child {
+  text-align: center;
+}
+
+/* alternate row background */
+.conversion-table tr:nth-child(even) {
+  background: #f3f3f3;
+}
+
+/* first highlighted row */
+.conversion-table tr.highlight {
+  background: #eef9fa;
+}
+
+.conversion-table tr.highlight td {
+  font-weight: 600;
+}
+
+/* remove last row bottom line */
+.conversion-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* sqft to sqm section */
+.sqft-sqm-section {
+  padding: 40px 0;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto 0 150px;
+  padding: 0 15px;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-desc {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.formula-box {
+  border: 2px solid #f5b041;
+  background: #fff7e6;
+  padding: 25px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  max-width: 600px;
+  margin-left: 0;
+}
+
+.formula-box sup {
+  font-size: 60%;
+}
+
+.example-title {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.table-wrapper {
+  margin-top: 25px;
+  max-width: 570px;
+  border: 1px solid #cfcfcf;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* ===== HEADER SKY BLUE FIX ===== */
+table thead,
+table thead th {
+  background-color: #f0fbff !important;
+}
+
+/* Header text styling */
+th {
+  padding: 20px 15px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: #222;
+  border-right: 1px solid #c8d2d6;
+}
+
+th:last-child {
+  border-right: none;
+}
+
+/* Body */
+td {
+  padding: 20px 15px;
+  text-align: center;
+  font-size: 15px;
+  color: #333;
+  border-bottom: 1px solid #e5e5e5;
+  border-right: 1px solid #e5e5e5;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+td:last-child {
+  border-right: none;
+}
+
+/* Alternate rows */
+tbody tr:nth-child(even) {
+  background: #f5f5f5;
+}
+
+/* Remove last row bottom border */
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* comparision section */
+.comparison-section{
+  padding: 20px 0;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.comparison-section .container {
+    width: 100%;
+    max-width: 900px;
+    margin-left: 150px;   /* LEFT side gap */
+    margin-right: auto;
+}
+
+.comp,
+.comparison-section p {
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 18px;
+  margin-top: 30px;
+  
+}
+
+.comp strong,
+.comparison-section p strong {
+  font-weight: 600;
+  color: #222;
+}
+
+/*same for all UI*/
+/*property section */
+.property-section{
+  padding: 20px 0;
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+.property-section .container{
+   width: 100%;
+   max-width: 900px;
+   margin-left: 150px;   /* LEFT side gap */
+   margin-right: auto;
+
+}
+.section-title{
+  font-size:28px;
+  font-weight:600;
+  margin-bottom:20px;
+  
+}
+
+.city-tabs{
+  display:flex;
+  gap:25px;
+  border-bottom:1px solid #ddd;
+  padding-bottom:10px;
+  margin-bottom:30px;
+  cursor:pointer;
+}
+
+.city-tabs span{
+  color:#777;
+  font-size:16px;
+  padding-bottom:8px;
+}
+
+.city-tabs span.active{
+  color:#000;
+  border-bottom:3px solid red;
+  font-weight:600;
+}
+
+.options-container{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:40px;
+}
+
+.option-box h4{
+  margin-bottom:15px;
+  font-size:16px;
+}
+
+.option-box ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.option-box ul li{
+  margin-bottom:8px;
+  color:#555;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.option-box ul li:hover{
+  color:#000;
+}
+
+/*propert section second*/
+.ahm-property-wrapper {
+    padding: 20px 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.ahm-container {
+   width: 100%;
+   max-width: 900px;
+   margin-left: 150px;   /* LEFT side gap */
+   margin-right: auto;
+}
+
+.ahm-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    position: relative;
+    color: #222;
+}
+
+.ahm-title::after {
+    content: "";
+    width: 50px;
+    height: 4px;
+    background-color: #f5b301;
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+}
+
+.ahm-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.ahm-card {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.ahm-card:hover {
+    transform: translateY(-8px);
+}
+
+.ahm-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.ahm-card-body {
+    padding: 20px;
+}
+
+.ahm-card-body h3 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.ahm-btn {
+    text-decoration: none;
+    color: red;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.ahm-btn:hover {
+    letter-spacing: 1px;
+}
+
+/* Responsive */
+
+@media(max-width: 1024px) {
+    .ahm-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .ahm-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*recommanded blog*/
+.blog-wrapper {
+    padding: 20px 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.blog-container {
+    width: 100%;
+    max-width: 900px;
+    margin-left: 150px;   /* LEFT side gap */
+    margin-right: auto;
+}
+
+.blog-title {
+    font-size: 28px;
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.blog-title::after {
+    content: "";
+    width: 50px;
+    height: 4px;
+    background: #f5b301;
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+}
+
+/* Tabs */
+.blog-tabs {
+    display: flex;
+    gap: 30px;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.blog-tab {
+    background: none;
+    border: none;
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 15px;
+    color: #555;
+    position: relative;
+}
+
+.blog-tab.active {
+    color: #000;
+    font-weight: 600;
+}
+
+.blog-tab.active::after {
+    content: "";
+    width: 100%;
+    height: 3px;
+    background: red;
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+}
+
+/* Blog Links */
+.blog-list {
+    display: none;
+}
+
+.blog-list.active {
+    display: block;
+}
+
+.blog-list a {
+    display: inline-block;
+    margin-right: 40px;
+    margin-bottom: 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+.blog-list a:hover {
+    color: red;
+}
+
+.more-content {
+    display: none;
+}
+
+.see-more {
+    display: inline-block;
+    margin-top: 10px;
+    color: red;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.arrow {
+    font-size: 8px;
+}
+
+/*home loan section*/
+.loan-section {
+    padding: 50px 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 1250px;
+    margin-left: 120px;
+    margin-right: auto;
+}
+
+/* Title */
+.section-title {
+    font-size: 28px;
+    margin-bottom: 35px;
+    position: relative;
+    font-weight: 500;
+    color: #333;
+}
+
+.section-title::after {
+    content: "";
+    width: 45px;
+    height: 4px;
+    background: #f4b400;
+    position: absolute;
+    left: 0;
+    bottom: -12px;
+}
+
+/* Tabs */
+.tabs-wrapper {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #cfcfcf;
+    padding-bottom: 12px;
+}
+
+.tabs {
+    display: flex;
+    gap: 40px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #555;
+    cursor: pointer;
+    padding-bottom: 12px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.tab-btn.active {
+    color: #000;
+    border-bottom: 3px solid #e53935;
+    font-weight: 600;
+}
+
+/* Arrow */
+.arrow-btn {
+    margin-left: auto;
+    border-left: 1px solid #cfcfcf;
+    padding-left: 20px;
+    background: none;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* ================= FIXED GRID ================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);  /* 4 proper columns */
+    gap: 25px 100px;   /* wide horizontal spacing */
+    margin-top: 35px;
+}
+
+.grid a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    white-space: nowrap;   /* TEXT BREAK होणार नाही */
+}
+
+.grid a:hover {
+    color: #e53935;
+}
+
+
+
+/*house and city wise services*/
+.interior-section {
+    padding: 60px 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Left aligned container */
+.container {
+    width: 100%;
+    max-width: 1300px;
+    margin-left: 140px;
+    margin-right: auto;
+}
+
+/* Each block spacing */
+.block {
+    margin-bottom: 80px;
+}
+
+/* Section Heading */
+.section-title {
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 45px;
+    position: relative;
+    color: #2c2c2c;
+}
+
+.section-title::after {
+    content: "";
+    width: 45px;
+    height: 4px;
+    background: #f4b400;
+    position: absolute;
+    left: 0;
+    bottom: -12px;
+}
+
+/* ================= GRID LAYOUT ================= */
+
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px 100px;
+}
+
+/* Links */
+.link-grid a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.link-grid a:hover {
+    color: #e53935;
+}
+
+/* ================= SEE MORE ================= */
+
+.see-more-btn {
+    display: inline-block;
+    margin-top: 25px;
+    color: #e53935;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.see-more-btn:hover {
+    color: #c62828;
+}
+
+/* ================= FIX FOR EXTRA CITIES ================= */
+
+/* Default hidden */
+.extra-city {
+    display: none;
+}
+
+/* Show inside grid properly */
+.extra-city.show {
+    display: block;
+}
+
+/* Optional smooth appearance */
+.extra-city a {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1200px) {
+    .container {
+        margin-left: 60px;
+    }
+}
+
+@media (max-width: 992px) {
+    .link-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        margin-left: 20px;
+    }
+
+    .link-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/*featured blog*/
+.featured-blog{
+  padding-top: 20px; 
+  background: #ffffff;
+  font-family: Arial, sans-serif;
+  margin-top: -55px; 
+}
+
+.container{
+  width: 100%;
+  max-width: 900px;
+  margin-left: 130px;   /* LEFT side gap */
+  margin-right: auto;
+  margin-top:2px;
+  
+}
+
+/* ===== TITLE ===== */
+.section-title{
+  font-size:26px;
+  margin-bottom:20px;
+  font-weight:600;
+  position:relative;
+}
+
+.section-title::after{
+  content:"";
+  width:35px;
+  height:3px;
+  background:#f4b400;
+  position:absolute;
+  bottom:-6px;
+  left:0;
+}
+
+/* ===== TABS ===== */
+.tabs{
+  display:flex;
+  gap:30px;
+  border-bottom:1px solid #ddd;
+  margin-bottom:30px;
+}
+
+.tab{
+  background:none;
+  border:none;
+  font-size:16px;
+  padding:10px 0;
+  cursor:pointer;
+  position:relative;
+  color:#555;
+}
+
+.tab.active{
+  color:#c60000;
+  font-weight:600;
+}
+
+.tab.active::after{
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:100%;
+  height:3px;
+  background:#c60000;
+}
+
+/* ===== GRID (MEDIUM SIZE) ===== */
+.tab-content{
+  display:none;
+  grid-template-columns:repeat(3, 1fr);   /* 4 ऐवजी 3 */
+  gap:25px;
+}
+
+.tab-content.active{
+  display:grid;
+}
+
+/* ===== CARD ===== */
+.blog-card{
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 6px 20px rgba(0,0,0,0.06);
+  transition:0.3s ease;
+}
+
+.blog-card:hover{
+  transform:translateY(-6px);
+}
+
+/* ===== IMAGE ===== */
+.blog-card img{
+  width:100%;
+  height:170px;
+  object-fit:cover;
+}
+
+/* ===== CONTENT ===== */
+.card-body{
+  padding:16px;
+}
+
+.card-body h3{
+  font-size:17px;
+  margin-bottom:8px;
+}
+
+.card-body p{
+  font-size:14px;
+  color:#666;
+  line-height:1.5;
+  margin-bottom:15px;
+}
+
+/* ===== FOOTER ===== */
+.card-footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:13px;
+  color:#777;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){
+  .tab-content{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:768px){
+  .tab-content{
+    grid-template-columns:1fr;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+<section class="first-section">
+
+  <div class="breadcrumb">
+    Home &gt; Area Converter &gt; Acre to Square Meter Converter
+  </div>
+
+  <h1 id="mainHeading">Acre to Square Meter Converter</h1>
+  
+  <div class="main">
+
+    <div class="card">
+
+      <div class="field">
+        <label>Select State</label>
+        <select>
+           <option value="">Please Select State</option>
+           <option>Maharashtra</option>
+           <option>Gujarat</option>
+           <option>Karnataka</option>
+           <option>Tamil Nadu</option>
+           <option>Telangana</option>
+           <option>Andhra Pradesh</option>
+           <option>Madhya Pradesh</option>
+           <option>Rajasthan</option>
+           <option>Uttar Pradesh</option>
+           <option>Punjab</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Enter No. of Units</label>
+        <input type="number" id="unitValue" value="1">
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:1">
+          <label>From</label>
+          <select id="fromUnit">
+             <option value="guntha">Guntha</option>
+             <option value="hectare">Hectare</option>
+             <option value="sqinch">Square Inch</option>
+             <option value="ground">Ground</option>
+             <option value="sqmile">Square Mile</option>
+             <option value="bigha">Bigha</option>
+             <option value="sqkaram">Square Karam</option>
+             <option value="sqkilometer">Square Kilometer</option>
+             <option value="murabba">Murabba</option>
+             <option value="decimal">Decimal</option>
+             <option value="cent">Cent</option>
+             <option value="lessa">Lessa</option>
+             <option value="biswa_kacha">Biswa Kacha</option>
+             <option value="marla">Marla</option>
+             <option value="chatak">Chatak</option>
+             <option value="dhur">Dhur</option>
+             <option value="biswa">Biswa</option>
+             <option value="acre" selected>Acre</option>
+             <option value="sqmt">Square Meter</option>
+             <option value="sqyard">Square Yard</option>
+             <option value="kanal">Kanal</option>
+             <option value="gaj">Gaj</option>
+             <option value="killa">Killa</option>
+             <option value="pura">Pura</option>
+             <option value="katha">Katha</option>
+             <option value="sqft">Square Feet</option>
+             <option value="sqctmt">Square Centimeter</option>
+          </select>
+        </div>
+
+        <div class="swap">⇄</div>
+
+        <div class="field" style="flex:1">
+          <label>To</label>
+          <select id="toUnit">
+             <option value="guntha">Guntha</option>
+             <option value="hectare">Hectare</option>
+             <option value="sqinch">Square Inch</option>
+             <option value="ground">Ground</option>
+             <option value="sqmile">Square Mile</option>
+             <option value="bigha">Bigha</option>
+             <option value="sqkaram">Square Karam</option>
+             <option value="sqkilometer">Square Kilometer</option>
+             <option value="murabba">Murabba</option>
+             <option value="decimal">Decimal</option>
+             <option value="cent">Cent</option>
+             <option value="lessa">Lessa</option>
+             <option value="biswa_kacha">Biswa Kacha</option>
+             <option value="marla">Marla</option>
+             <option value="chatak">Chatak</option>
+             <option value="dhur">Dhur</option>
+             <option value="biswa">Biswa</option>
+             <option value="acre">Acre</option>
+             <option value="sqmt" selected>Square Meter</option>
+             <option value="sqyard">Square Yard</option>
+             <option value="kanal">Kanal</option>
+             <option value="gaj">Gaj</option>
+             <option value="killa">Killa</option>
+             <option value="pura">Pura</option>
+             <option value="katha">Katha</option>
+             <option value="sqft">Square Feet</option>
+             <option value="sqctmt">Square Centimeter</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result">
+        <p id="textLine">9 Guntha =</p>
+        <h2 id="result">0.091054 Hectare</h2>
+      </div>
+
+      <a href="#" class="link">Acre to Square Meter Converter</a>
+
+    </div>
+
+    <div class="image-box">
+      <img th:src="@{/images/calc1.png}" alt="Calculator">
+    </div>
+  </div>
+  </section>
+  
+  </div>
+  <!-- ✅ ADDED SECTION START -->
+  <section class="popular">
+  <div class="popular">
+
+    <h3>Popular Acre to Square Meter conversions</h3>
+    <h5>General Conversions from Acre to Square Meter are as follows:</h5>
+
+    <!-- ⭐ REQUIRED FLEX WRAPPER -->
+    <div class="popular-content">
+
+      <!-- LEFT SIDE : TABLE (IMAGE प्रमाणे आधी) -->
+      <div class="table-wrap">
+
+        <table id="popularTable">
+          <thead>
+            <tr>
+              <th>Acre</th>
+              <th>Square Meter (Sqm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 Acre to Square Meter</td><td>4046.86</td></tr>
+            <tr><td>2 Acre to Square Meter</td><td>8093.72</td></tr>
+            <tr><td>3 Acre to Square Meter</td><td>12140.58</td></tr>
+            <tr><td>4 Acre to Square Meter</td><td>16187.44</td></tr>
+            <tr><td>5 Acre to Square Meter</td><td>20234.301</td></tr>
+            <tr><td>6 Acre to Square Meter</td><td>24281.161</td></tr>
+            <tr><td>7 Acre to Square Meter</td><td>28328.021</td></tr>
+            <tr><td>8 Acre to Square Meter</td><td>32374.881</td></tr>
+            <tr><td>9 Acre to Square Meter</td><td>36421.741</td></tr>
+            <tr><td>10 Acre to Square Meter</td><td>40468.601</td></tr>
+            <tr><td>11 Acre to Square Meter</td><td>44515.461</td></tr>
+            <tr><td>12 Acre to Square Meter</td><td>48562.321</td></tr>
+            <tr><td>13 Acre to Square Meter</td><td>52609.181</td></tr>
+            <tr><td>14 Acre to Square Meter</td><td>56656.042</td></tr>
+            <tr><td>15 Acre to Square Meter</td><td>60702.902</td></tr>
+            <tr><td>16 Acre to Square Meter</td><td>64749.762</td></tr>
+            <tr><td>17 Acre to Square Meter</td><td>68796.622</td></tr>
+            <tr><td>18 Acre to Square Meter</td><td>72843.482</td></tr>
+            <tr><td>19 Acre to Square Meter</td><td>76890.342</td></tr>
+            <tr><td>20 Acre to Square Meter</td><td>80937.202</td></tr>
+          </tbody>
+        </table>
+
+        <span class="load-more-btn" id="loadMoreBtn">Load 10 More</span>
+      </div>
+
+      <!-- RIGHT SIDE : CARDS (IMAGE प्रमाणे table नंतर) -->
+      <div class="right-converters">
+
+        <div class="converter-card">
+          <h4>Popular Unit Converter</h4>
+          <div class="converter-links">
+            <a href="#">CM to Inches</a>
+            <a href="#">Inches to CM</a>
+            <a href="#">Meter to Feet</a>
+            <a href="#">CM to Feet</a>
+            <a href="#">Inches to Feet</a>
+            <a href="#">Feet to Meter</a>
+            <a href="#">Feet to CM</a>
+            <a href="#">MM to Feet</a>
+            <a href="#">MM to CM</a>
+            <a href="#">Feet to Inches</a>
+            <a href="#">CM to MM</a>
+            <a href="#">Meter to CM</a>
+          </div>
+        </div>
+         
+        <div class="converter-card">
+          <h4>Land Unit Converter</h4>
+          <div class="converter-links">
+            <a href="#">Acre to Chatak </a>
+            <a href="#">Square Meter to Chatak</a>
+            <a href="#">Acre to Square Kilometer </a>
+            <a href="#">Square Meter to Square Kilometer</a>
+            <a href="#">Acre to Lessa</a>
+            <a href="#">Square Meter to Lessa</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="conversion-section">
+  <div class="container">
+
+    <h2>How to convert Acre to Square Meter?</h2>
+
+    <p>
+      Converting an acre to a square meter is simple and easy. 
+      There is a prescribed formula to transform acre to square meter.
+      You have to multiply the desired number with 4046.86. For example, 
+      if you want to convert 4 acres to square meters, you must first multiply 4 with 4046.86.
+    </p>
+
+    <p>
+      <strong>1 acres to square meter</strong> is equal to 4046.86 sq meter.
+    </p>
+
+    <p>
+      Here are some popular conversions related to 1 acre.
+    </p>
+
+    <div class="table-wrapper">
+      <table class="conversion-table">
+        <tr class="highlight">
+          <td>1 acre</td>
+          <td>4046.86 sq meter</td>
+        </tr>
+        <tr>
+          <td>1 acre</td>
+          <td>6272640  inches</td>
+        </tr>
+        <tr>
+          <td>1 acre</td>
+          <td>0.00405 sq kilometre</td>
+        </tr>
+        <tr>
+          <td>1 acre</td>
+          <td>4886.92 sq yard</td>
+        </tr>
+        <tr>
+          <td>1 acre</td>
+          <td>40468564.2 sq centimeter</td>
+        </tr>
+        <tr>
+          <td>1 acre</td>
+          <td>1.62 bigha</td>
+        </tr>
+        <tr>
+          <td>1 acre</td>
+          <td>4046856422.4 sq m</td>
+        </tr>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- sqft to sqm section -->
+<section class="sqft-sqm-section">
+  <div class="container">
+
+    <h2 class="section-title">
+      Acre to Square Meter Formula and Example
+    </h2>
+
+    <p class="section-desc">
+      The <strong>Acre to Square Meter conversion formula</strong>is simple and can be done through the following formula:
+    </p>
+
+    <!-- Formula Box -->
+    <div class="formula-box">
+      <span>m<sup>2</sup> = Acre × 4046.860107422</span>
+    </div>
+
+    <p class="example-title">
+      Here are a few Acre to Square Meter conversion examples
+    </p>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Acre</th>
+            <th>Square Meter</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>10 Acre is equal to 10* 4046.860</td>
+            <td>40468.601 Square Meter</td>
+          </tr>
+          <tr>
+            <td>20 Acre is equal to 20* 4046.860</td>
+            <td>80937.202 Square Meter</td>
+          </tr>
+          <tr>
+            <td>50 Acre is equal to 50* 4046.860</td>
+            <td>202343.005 Square Meter</td>
+          </tr>
+          <tr>
+            <td>75 Acre is equal to 75* 4046.860</td>
+            <td>303514.508 Square Meter</td>
+          </tr>
+          <tr>
+            <td>100 Acre is equal to 100* 4046.860</td>
+            <td>404686.011 Square Meter</td>
+          </tr>
+          <tr>
+            <td>1000 Acre is equal to 1000* 4046.860</td>
+            <td>4046860.107 Square Meter</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- comparision section  -->
+<section class="comparison-section">
+    <div class="container">
+        <h2>Difference between Acre and Square Meter</h2>
+        <p class="subtitle">
+            Here are some of the differences between Square Feet and Square Meter.
+        </p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Acre</th>
+                        <th>Square Meter</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Acre is the unit of land measurement in the British Imperial and United States Customary systems.</td>
+                        <td>Used to measure the area of a plot, land, houses, and parking lots</td>
+                    </tr>
+                    <tr>
+                        <td>Many current and former British Commonwealth countries use Acre.</td>
+                        <td>Commonly used in the USA, UK, Canada, India, Pakistan, Bangladesh, and Hong Kong.</td>
+                    </tr>
+                    <tr>
+                        <td>It is a non-SI unit of land measurement.</td>
+                        <td>This is an International System of Units measurement (SI system).</td>
+                    </tr>
+                    <tr>
+                        <td>Acre is 4046 times larger than sq m.</td>
+                        <td>1 sq m is about 0.00025 of an acre.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="comp"> bbbbbbb
+          We need to adopt general square meters for conversion purposes.
+          So, it would be best to remember that 1 square meter will total 0.000247105 acres for the acre to  square meter conversion. 
+          Acre is now used in various countries, including the United Kingdom (U.K.), the United States (U.S.), India, Ghana, Canada, and many more countries. 
+       </p>
+       <p>
+          Meter is stated as a single square with the edges measuring 1 meter. A square meter is used to measure the location of rooms, plots, and homes. 
+          1 acre equals 4046.856 m², and 1 square meter is similar to 0.000247105.
+      </p>
+      
+      <h2>Dimensions of Square Meter</h2>
+      <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>1 square meter</th>
+                        <th>1.20 sq yd</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 square meter</td>
+                        <td>10.76 sq ft</td>
+                    </tr>
+                    <tr>
+                        <td>1 square meter</td>
+                        <td>0.00024710882 acre</td>
+                    </tr>
+                    <tr>
+                        <td>1 square meter</td>
+                        <td>0.0001 Hectare</td>
+                    </tr>
+                    <tr>
+                        <td>1 square meter</td>
+                        <td> 0.00041668402 Ground</td>
+                    </tr>
+                    <tr>
+                        <td>1 square meter</td>
+                        <td>0.0004 Bigha</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- property section -->
+<section class="property-section">
+<div class="container">
+  <div class="section-title">Property Options in Top Cities for Buy</div>
+
+  <div class="city-tabs">
+    <span class="active" onclick="showCity('nashik', this)">Nashik</span>
+    <span onclick="showCity('mumbai', this)">Mumbai</span>
+    <span onclick="showCity('pune', this)">Pune</span>
+    <span onclick="showCity('thane', this)">Thane</span>
+    <span onclick="showCity('navimumbai', this)">NaviMumbai</span>
+    <span onclick="showCity('kolkata', this)">Kolkata</span>
+    <span onclick="showCity('hyderabad', this)">Hyderabad</span>
+    <span onclick="showCity('bangalore', this)">Bangalore</span>
+    <span onclick="showCity('newdelhi', this)">Newdelhi</span>
+    <span onclick="showCity('chennai', this)">Chennai</span>
+  </div>
+
+  <div class="options-container" id="optionsContainer">
+    
+  </div>
+</div>
+</section>
+
+<section class="ahm-property-wrapper">
+    <div class="ahm-container">
+        
+        <h2 class="ahm-title">Properties for Sale in Nashik</h2>
+
+        <div class="ahm-grid">
+
+            <div class="ahm-card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="House">
+                <div class="ahm-card-body">
+                    <h3>Houses for Sale in Nashik</h3>
+                    <a href="#" class="ahm-btn">Explore →</a>
+                </div>
+            </div>
+
+            <div class="ahm-card">
+                <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" alt="Flats">
+                <div class="ahm-card-body">
+                    <h3>Flats for Sale in Nashik</h3>
+                    <a href="#" class="ahm-btn">Explore →</a>
+                </div>
+            </div>
+
+            <div class="ahm-card">
+                <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" alt="Plots">
+                <div class="ahm-card-body">
+                    <h3>Plots for Sale in Nashik</h3>
+                    <a href="#" class="ahm-btn">Explore →</a>
+                </div>
+            </div>
+
+            <div class="ahm-card">
+                <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4" alt="Shops">
+                <div class="ahm-card-body">
+                    <h3>Shops for Sale in Nashik</h3>
+                    <a href="#" class="ahm-btn">Explore →</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- recommanded blogs -->
+<section class="blog-wrapper">
+    <div class="blog-container">
+
+        <h2 class="blog-title">Recommended Blogs</h2>
+
+        <!-- Tabs -->
+        <div class="blog-tabs">
+            <button class="blog-tab active" data-tab="visual">Visual Stories</button>
+            <button class="blog-tab" data-tab="interior">Interior Visual</button>
+            <button class="blog-tab" data-tab="land">Land Records</button>
+            <button class="blog-tab" data-tab="vastu">Bhu Naksha</button>
+            <button class="blog-tab" data-tab="stamp">Stamp Duty</button>
+            <button class="blog-tab" data-tab="glossary">Glossary</button>
+        </div>
+
+        <!-- Blog Content -->
+        <div class="blog-content">
+
+            <div class="blog-list active" id="visual">
+                <a href="#">Dinning Room Vastu Ideas</a>
+                <a href="#">Feng Shui Secret to Attract Money</a>
+                <a href="#">Vastu Approved Pets</a>
+                <a href="#">Name Plate as per Vastu</a>
+
+                <div class="more-content">
+                    <a href="#">Lucky Plants for Home</a>
+                    <a href="#">Kitchen Vastu Tips</a>
+                </div>
+
+                <span class="see-more">See More<span class="arrow">▼</span></span>
+            </div>
+
+            <div class="blog-list" id="interior">
+                <a href="#">Modern Interior Design</a>
+                <a href="#">Living Room Styling Tips</a>
+                <a href="#">Small Bedroom Ideas</a>
+
+                <div class="more-content">
+                    <a href="#">Luxury Furniture Trends</a>
+                </div>
+
+                <span class="see-more">See More<span class="arrow">▼</span></span>
+            </div>
+
+            <div class="blog-list" id="land">
+                <a href="#">7/12 Utara Guide</a>
+                <a href="#">How to Check Land Records</a>
+
+                <div class="more-content">
+                    <a href="#">Property Registration Process</a>
+                </div>
+
+                <span class="see-more">See More<span class="arrow">▼</span></span>
+            </div>
+            
+            <div class="blog-list" id="vastu">
+                <a href="#">How to Check Bhu Naksha Online</a>
+                <a href="#">Village Map Download Process</a>
+                <a href="#">State-wise Bhu Naksha Portal</a>
+
+            <div class="more-content">
+                <a href="#">Land Map Verification Guide</a>
+                <a href="#">Survey Number Search Method</a>
+            </div>
+
+          <span class="see-more">See More<span class="arrow">▼</span></span>
+          </div>
+          
+          <div class="blog-list" id="stamp">
+             <a href="#">Stamp Duty Calculation Guide</a>
+             <a href="#">Registration Charges in India</a>
+             <a href="#">Home Loan Stamp Rules</a>
+
+         <div class="more-content">
+             <a href="#">Stamp Duty for Women Buyers</a>
+             <a href="#">Online Stamp Duty Payment</a>
+         </div>
+
+          <span class="see-more">See More<span class="arrow"> ▼</span></span>
+         </div>
+         
+         
+         <div class="blog-list" id="glossary">
+            <a href="#">Real Estate Terms Explained</a>
+            <a href="#">Carpet Area vs Built-up Area</a>
+            <a href="#">What is Freehold Property?</a>
+
+         <div class="more-content">
+            <a href="#">Agreement to Sale Meaning</a>
+            <a href="#">Encumbrance Certificate Guide</a>
+         </div>
+
+          <span class="see-more">See More<span class="arrow"> ▼</span></span>
+          </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- home loan section -->
+<section class="loan-section">
+    <div class="container">
+        <h2 class="section-title">Explore Home Loans Section</h2>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="bankwise">Home Loans Bankwise</button>
+            <button class="tab-btn" data-tab="pmay">PMAY</button>
+            <button class="tab-btn" data-tab="quicklinks">Quick Links</button>
+            <button class="tab-btn" data-tab="requirement">Home Loans as per Requirements</button>
+            <button class="tab-btn" data-tab="emi">Home Loan EMI Calculator Bankwise</button>
+        </div>
+
+        <!-- Tab Contents -->
+
+        <div class="tab-content active" id="bankwise">
+            <div class="grid">
+                <a href="#">SBI Home Loan</a>
+                <a href="#">Indian Bank Home Loan</a>
+                <a href="#">LIC Home Loan</a>
+                <a href="#">IDBI Home Loan</a>
+                <a href="#">Axis Bank Home Loan</a>
+                <a href="#">Bank of Baroda Home Loan</a>
+                <a href="#">PNB Home Loan</a>
+                <a href="#">TATA Capital Home Loan</a>
+                <a href="#">HDFC Home Loan</a>
+                <a href="#">Kotak Mahindra Home Loan</a>
+            </div>
+        </div>
+
+        <div class="tab-content" id="pmay">
+            <div class="grid">
+                <a href="#">PMAY Eligibility</a>
+                <a href="#">PMAY Subsidy Calculator</a>
+                <a href="#">PMAY Online Apply</a>
+                <a href="#">PMAY Documents Required</a>
+                <a href="#">PMAY Calculator</a>
+                <a href="#">PMAY List</a>
+                <a href="#">Pradhan Mantri Awas Yojana</a>
+                <a href="#">PMAY Gramin</a>
+                
+            </div>
+        </div>
+
+        <div class="tab-content" id="quicklinks">
+            <div class="grid">
+                <a href="#">Home Loan Interest Rates</a>
+                <a href="#">Home Loan Eligibility</a>
+                <a href="#">Home Loan Documents</a>
+                <a href="#">Home Loan Processing Fees</a>
+            </div>
+        </div>
+
+        <div class="tab-content" id="requirement">
+            <div class="grid">
+                <a href="#">Home Loan for Salaried</a>
+                <a href="#">Home Loan for Self Employed</a>
+                <a href="#">Home Loan Balance Transfer</a>
+                <a href="#">Top Up Home Loan</a>
+            </div>
+        </div>
+
+        <div class="tab-content" id="emi">
+            <div class="grid">
+                <a href="#">SBI EMI Calculator</a>
+                <a href="#">HDFC EMI Calculator</a>
+                <a href="#">Axis EMI Calculator</a>
+                <a href="#">PNB EMI Calculator</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- house wise and city wise home loans section -->
+<section class="interior-section">
+    <div class="container">
+
+        <!-- House Wise -->
+        <div class="block">
+            <h2 class="section-title">Our Home Interior Services House-Wise</h2>
+
+            <div class="link-grid">
+                <a href="#">Home Interiors</a>
+                <a href="#">1 BHK Interior Design</a>
+                <a href="#">2 BHK Interior Design</a>
+                <a href="#">3 BHK Interior Design</a>
+                <a href="#">4 BHK Interior Design</a>
+            </div>
+        </div>
+
+
+        <!-- City Wise -->
+        <div class="block">
+        <h2 class="section-title">Home Interior Services City-Wise</h2>
+
+        <div class="link-grid">
+          <a href="#">Interior Designers in Ahmedabad</a>
+          <a href="#">Interior Designers in Bangalore</a>
+          <a href="#">Interior Designers in Bhubaneswar</a>
+          <a href="#">Interior Designers in Chandigarh</a>
+          <a href="#">Interior Designers in Chennai</a>
+          <a href="#">Interior Designers in Coimbatore</a>
+          <a href="#">Interior Designers in Faridabad</a>
+          <a href="#">Interior Designers in Ghaziabad</a>
+
+        <!-- Hidden Initially -->
+          <a href="#" class="extra-city">Interior Designers in Greater Noida</a>
+          <a href="#" class="extra-city">Interior Designers in Gurgaon</a>
+          <a href="#" class="extra-city">Interior Designers in Hyderabad</a>
+          <a href="#" class="extra-city">Interior Designers in Indore</a>
+    </div>
+
+    <a href="javascript:void(0);" class="see-more-btn">See More ↓</a>
+</div>
+    </div>
+</section>
+
+<!-- featured blog -->
+<section class="featured-blog">
+  <div class="container">
+
+    <h2 class="section-title">Featured Blog</h2>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="recent">Recent Post</button>
+      <button class="tab" data-tab="popular">Popular Post</button>
+      <button class="tab" data-tab="locality">Popular Locality</button>
+    </div>
+
+    <!-- RECENT -->
+    <div class="tab-content active" id="recent">
+
+      <div class="blog-card">
+        <img src="images/recent1.png">
+        <div class="card-body">
+          <h3>Patra Chawl Redevelopment 2026...</h3>
+          <p>Patra Chawl redevelopment project is a plan to rebuild the existing chawl into modern structure...</p>
+          <div class="card-footer">
+            <span>03 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="images/recent2.jpeg">
+        <div class="card-body">
+          <h3>20+ Wall Paint Colour Ideas...</h3>
+          <p>The wall colours of your rooms influence the whole mood of your space...</p>
+          <div class="card-footer">
+            <span>11 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="images/recent3.jpg">
+        <div class="card-body">
+          <h3>Interest Rate vs EMI...</h3>
+          <p>A lower EMI feels comfortable, but it may cost you more in long run...</p>
+          <div class="card-footer">
+            <span>11 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      
+
+    </div>
+
+    <!-- POPULAR -->
+    <div class="tab-content" id="popular">
+      <!-- Same 4 card structure -->
+      
+      <div class="blog-card">
+        <img src="images/pop1.jpeg">
+        <div class="card-body">
+          <h3>Patra Chawl Redevelopment 2026...</h3>
+          <p>Patra Chawl redevelopment project is a plan to rebuild the existing chawl into modern structure...</p>
+          <div class="card-footer">
+            <span>03 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="images/pop2.jpeg">
+        <div class="card-body">
+          <h3>20+ Wall Paint Colour Ideas...</h3>
+          <p>The wall colours of your rooms influence the whole mood of your space...</p>
+          <div class="card-footer">
+            <span>11 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="images/pop3.jpeg">
+        <div class="card-body">
+          <h3>Interest Rate vs EMI...</h3>
+          <p>A lower EMI feels comfortable, but it may cost you more in long run...</p>
+          <div class="card-footer">
+            <span>11 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- LOCALITY -->
+    <div class="tab-content" id="locality">
+      <!-- Same 4 card structure -->
+      
+      <div class="blog-card">
+        <img src="images/popular1.jpeg">
+        <div class="card-body">
+          <h3>Patra Chawl Redevelopment 2026...</h3>
+          <p>Patra Chawl redevelopment project is a plan to rebuild the existing chawl into modern structure...</p>
+          <div class="card-footer">
+            <span>03 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="images/popular2.jpg">
+        <div class="card-body">
+          <h3>20+ Wall Paint Colour Ideas...</h3>
+          <p>The wall colours of your rooms influence the whole mood of your space...</p>
+          <div class="card-footer">
+            <span>11 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <img src="images/popular3.jpg">
+        <div class="card-body">
+          <h3>Interest Rate vs EMI...</h3>
+          <p>A lower EMI feels comfortable, but it may cost you more in long run...</p>
+          <div class="card-footer">
+            <span>11 February 2026</span>
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+  </div>
+</section>
+<div th:replace="footer :: mainFooter"></div>
+
+<script>
+const unitInput = document.getElementById("unitValue");
+const fromUnit  = document.getElementById("fromUnit");
+const toUnit    = document.getElementById("toUnit");
+const result    = document.getElementById("result");
+const textLine  = document.getElementById("textLine");
+const mainHeading = document.getElementById("mainHeading"); //added
+
+/* Base unit = Square Meter (Magicbricks style) */
+const unitToSqm = {
+  guntha: 101.1714,
+  hectare: 10000,
+  sqinch: 0.00064516,
+  ground: 222.967,
+  sqmile: 2589988.11,
+  bigha: 2500,
+  sqkaram: 0.836127,
+  sqkilometer: 1000000,
+  murabba: 101171.41,
+  decimal: 40.4686,
+  cent: 40.4686,
+  lessa: 8.3613,
+  biswa_kacha: 125,
+  marla: 25.2929,
+  chatak: 4.1806,
+  dhur: 16.929,
+  biswa: 125,
+  acre: 4046.86,
+  sqmt: 1,
+  sqyard: 0.836127,
+  kanal: 505.857,
+  gaj: 0.836127,
+  killa: 4046.86,
+  pura: 10117.14,
+  katha: 126.441,
+  sqft: 0.092903,
+  sqctmt: 0.0001,
+
+  feet: 0.092903,
+  meter: 1,
+  inch: 0.00064516,
+  cm: 0.0001,
+  mm: 0.000001
+
+  
+};
+
+function calculate(){
+	  let value = parseFloat(unitInput.value) || 0;
+	  
+	  let fromSelect = fromUnit;
+	  let toSelect   = toUnit;
+	  
+	  let fromValue = fromSelect.value;
+	  let toValue   = toSelect.value;
+
+	  // Human-readable names
+	  let fromText = fromSelect.options[fromSelect.selectedIndex].text;
+	  let toText   = toSelect.options[toSelect.selectedIndex].text;
+
+	  if(unitToSqm[fromValue] && unitToSqm[toValue]){
+	    let sqmValue = value * unitToSqm[fromValue];
+	    let finalValue = sqmValue / unitToSqm[toValue];
+
+	    // Update heading with proper text
+	    mainHeading.innerText = fromText + " to " + toText + " Converter";
+
+	    textLine.innerText = value + " " + fromText + " =";
+	    result.innerText = finalValue.toFixed(6) + " " + toText;
+	  }
+	}
+
+	// Event listeners
+	unitInput.addEventListener("input", calculate);
+	fromUnit.addEventListener("change", calculate);
+	toUnit.addEventListener("change", calculate);
+
+	// === NEW: update heading immediately on page load ===
+	window.addEventListener("DOMContentLoaded", () => {
+	  // Just call calculate() without any input
+	  calculate();
+	});
+
+//popular js
+(function(){
+  const rows = document.querySelectorAll("#popularTable tbody tr");
+  const btn  = document.getElementById("loadMoreBtn");
+
+  rows.forEach((row, index) => {
+    if(index >= 10){
+      row.style.display = "none";
+    }
+  });
+
+  btn.addEventListener("click", function(){
+    rows.forEach(row => row.style.display = "table-row");
+    btn.style.display = "none";
+  });
+})();
+
+//property section
+const cityData = {
+
+  nashik: [
+    {
+      title: "Flats in Nashik",
+      items: ["Flats in Gangapur Road","Flats in Indira Nagar","Flats in College Road","Flats in Panchavati"]
+    },
+    {
+      title: "House for Sale in Nashik",
+      items: ["House in Gangapur Road","House in Indira Nagar","House in Pathardi Phata","House in Makhmalabad"]
+    },
+    {
+      title: "Property in Nashik",
+      items: ["Property in Canada Corner","Property in Satpur","Property in Deolali","Property in Panchavati"]
+    },
+    {
+      title: "Plots in Nashik",
+      items: ["Plots in Gangapur Road","Plots in Pathardi","Plots in Trimbak Road","Plots in Makhmalabad"]
+    }
+  ],
+
+  mumbai: [
+    {
+      title: "Flats in Mumbai",
+      items: ["Flats in Andheri","Flats in Bandra","Flats in Navi Mumbai","Flats in Thane"]
+    },
+    {
+      title: "House for Sale in Mumbai",
+      items: ["House in Andheri","House in Bandra","House in Thane","House in Dadar"]
+    },
+    {
+      title: "Property in Mumbai",
+      items: ["Property in Andheri","Property in Bandra","Property in Navi Mumbai","Property in Borivali"]
+    },
+    {
+      title: "Plots in Mumbai",
+      items: ["Plots in Panvel","Plots in Karjat","Plots in Navi Mumbai","Plots in Thane"]
+    }
+  ],
+
+  pune: [
+    {
+      title: "Flats in Pune",
+      items: ["Flats in Hinjewadi","Flats in Wakad","Flats in Kharadi","Flats in Hadapsar"]
+    },
+    {
+      title: "House for Sale in Pune",
+      items: ["House in Hinjewadi","House in Baner","House in Wakad","House in Kothrud"]
+    },
+    {
+      title: "Property in Pune",
+      items: ["Property in Hinjewadi","Property in Baner","Property in Wagholi","Property in Hadapsar"]
+    },
+    {
+      title: "Plots in Pune",
+      items: ["Plots in Wagholi","Plots in Kharadi","Plots in Baner","Plots in Hinjewadi"]
+    }
+  ],
+
+  thane: [
+    {
+      title: "Flats in Thane",
+      items: ["Flats in Ghodbunder Road","Flats in Kolshet Road","Flats in Majiwada","Flats in Vartak Nagar"]
+    },
+    {
+      title: "House for Sale in Thane",
+      items: ["House in Ghodbunder Road","House in Kolshet Road","House in Kasarvadavali","House in Majiwada"]
+    },
+    {
+      title: "Property in Thane",
+      items: ["Property in Wagle Estate","Property in Vasant Vihar","Property in Hiranandani Estate","Property in Panchpakhadi"]
+    },
+    {
+      title: "Plots in Thane",
+      items: ["Plots in Ghodbunder Road","Plots in Shahapur","Plots in Badlapur","Plots in Murbad Road"]
+    }
+  ],
+
+  navimumbai: [
+    {
+      title: "Flats in Navi Mumbai",
+      items: ["Flats in Vashi","Flats in Nerul","Flats in Kharghar","Flats in Panvel"]
+    },
+    {
+      title: "House for Sale in Navi Mumbai",
+      items: ["House in Vashi","House in Nerul","House in Kharghar","House in Panvel"]
+    },
+    {
+      title: "Property in Navi Mumbai",
+      items: ["Property in Airoli","Property in Belapur","Property in Kamothe","Property in Ulwe"]
+    },
+    {
+      title: "Plots in Navi Mumbai",
+      items: ["Plots in Panvel","Plots in Ulwe","Plots in Kharghar","Plots in Dronagiri"]
+    }
+  ],
+
+  kolkata: [
+    {
+      title: "Flats in Kolkata",
+      items: ["Flats in Salt Lake","Flats in New Town","Flats in Behala","Flats in Rajarhat"]
+    },
+    {
+      title: "House for Sale in Kolkata",
+      items: ["House in Salt Lake","House in New Town","House in Garia","House in Dumdum"]
+    },
+    {
+      title: "Property in Kolkata",
+      items: ["Property in Park Street","Property in Tollygunge","Property in Howrah","Property in Jadavpur"]
+    },
+    {
+      title: "Plots in Kolkata",
+      items: ["Plots in Rajarhat","Plots in New Town","Plots in Behala","Plots in Garia"]
+    }
+  ],
+
+  hyderabad: [
+    {
+      title: "Flats in Hyderabad",
+      items: ["Flats in Gachibowli","Flats in Hitech City","Flats in Kondapur","Flats in Miyapur"]
+    },
+    {
+      title: "House for Sale in Hyderabad",
+      items: ["House in Gachibowli","House in Jubilee Hills","House in Banjara Hills","House in Kukatpally"]
+    },
+    {
+      title: "Property in Hyderabad",
+      items: ["Property in Madhapur","Property in LB Nagar","Property in Secunderabad","Property in Uppal"]
+    },
+    {
+      title: "Plots in Hyderabad",
+      items: ["Plots in Shamshabad","Plots in Adibatla","Plots in Kompally","Plots in Patancheru"]
+    }
+  ],
+
+  bangalore: [
+    {
+      title: "Flats in Bangalore",
+      items: ["Flats in Whitefield","Flats in HSR Layout","Flats in Electronic City","Flats in Hebbal"]
+    },
+    {
+      title: "House for Sale in Bangalore",
+      items: ["House in Whitefield","House in JP Nagar","House in Koramangala","House in Yelahanka"]
+    },
+    {
+      title: "Property in Bangalore",
+      items: ["Property in Sarjapur Road","Property in Marathahalli","Property in Bellandur","Property in Indiranagar"]
+    },
+    {
+      title: "Plots in Bangalore",
+      items: ["Plots in HSR Layout","Plots in Kanakapura Road","Plots in Yelahanka","Plots in Sarjapur"]
+    }
+  ],
+
+  newdelhi: [
+    {
+      title: "Flats in New Delhi",
+      items: ["Flats in Dwarka","Flats in Rohini","Flats in Saket","Flats in Janakpuri"]
+    },
+    {
+      title: "House for Sale in New Delhi",
+      items: ["House in Dwarka","House in Rohini","House in Greater Kailash","House in Vasant Kunj"]
+    },
+    {
+      title: "Property in New Delhi",
+      items: ["Property in Karol Bagh","Property in Pitampura","Property in Lajpat Nagar","Property in Defence Colony"]
+    },
+    {
+      title: "Plots in New Delhi",
+      items: ["Plots in Najafgarh","Plots in Chattarpur","Plots in Dwarka","Plots in Rohini"]
+    }
+  ],
+
+  chennai: [
+    {
+      title: "Flats in Chennai",
+      items: ["Flats in OMR","Flats in Anna Nagar","Flats in Velachery","Flats in Porur"]
+    },
+    {
+      title: "House for Sale in Chennai",
+      items: ["House in OMR","House in Tambaram","House in T Nagar","House in Adyar"]
+    },
+    {
+      title: "Property in Chennai",
+      items: ["Property in Perumbakkam","Property in Sholinganallur","Property in Ambattur","Property in Pallavaram"]
+    },
+    {
+      title: "Plots in Chennai",
+      items: ["Plots in OMR","Plots in ECR","Plots in Tambaram","Plots in Avadi"]
+    }
+  ]
+
+};
+
+
+function showCity(city, element){
+
+  document.querySelectorAll('.city-tabs span')
+    .forEach(tab => tab.classList.remove('active'));
+
+  if(element){
+    element.classList.add('active');
+  }
+
+  const container = document.getElementById("optionsContainer");
+  container.innerHTML = "";
+
+  if(!cityData[city]) return;
+
+  cityData[city].forEach(section => {
+
+    const box = document.createElement("div");
+    box.classList.add("option-box");
+
+    const title = document.createElement("h4");
+    title.textContent = section.title;
+    box.appendChild(title);
+
+    const ul = document.createElement("ul");
+
+    section.items.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+
+    box.appendChild(ul);
+    container.appendChild(box);
+  });
+}
+
+
+// Default load
+document.addEventListener("DOMContentLoaded", function(){
+  showCity("bangalore", document.querySelector(".city-tabs span"));
+});
+
+//recommanded section
+// Tab Switching
+const tabs = document.querySelectorAll(".blog-tab");
+const lists = document.querySelectorAll(".blog-list");
+
+tabs.forEach(tab => {
+    tab.addEventListener("click", function() {
+
+        tabs.forEach(t => t.classList.remove("active"));
+        lists.forEach(l => l.classList.remove("active"));
+
+        this.classList.add("active");
+        document.getElementById(this.dataset.tab).classList.add("active");
+    });
+});
+
+// See More Toggle
+document.querySelectorAll(".see-more").forEach(btn => {
+    btn.addEventListener("click", function() {
+
+        const moreContent = this.previousElementSibling;
+
+        if (moreContent.style.display === "block") {
+            moreContent.style.display = "none";
+            this.innerHTML = 'See More <span class="arrow">▼</span>';
+        } else {
+            moreContent.style.display = "block";
+            this.innerHTML = 'See Less <span class="arrow">▲</span>';
+        }
+
+    });
+});
+
+//home loan section
+document.addEventListener("DOMContentLoaded", function () {
+
+    const loanTabButtons = document.querySelectorAll(".tab-btn");
+    const loanTabContents = document.querySelectorAll(".tab-content");
+
+    loanTabButtons.forEach(function (tab) {
+
+        tab.addEventListener("click", function () {
+
+            // Remove active class from all buttons
+            loanTabButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            // Add active class to clicked button
+            tab.classList.add("active");
+
+            // Hide all tab content
+            loanTabContents.forEach(function (content) {
+                content.classList.remove("active");
+            });
+
+            // Show selected tab content
+            const targetTab = document.getElementById(tab.dataset.tab);
+            if (targetTab) {
+                targetTab.classList.add("active");
+            }
+
+        });
+
+    });
+
+});
+
+//home and city wise
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".see-more-btn");
+  const extra = document.querySelectorAll(".extra-city");
+
+  btn.onclick = () => {
+    extra.forEach(city => city.classList.toggle("show"));
+    btn.textContent = btn.textContent.includes("More") ? "See Less ↑" : "See More ↓";
+  };
+});
+
+//featured blog
+(function(){
+  const blogTabs = document.querySelectorAll(".featured-blog .tab");
+  const blogContents = document.querySelectorAll(".featured-blog .tab-content");
+
+  blogTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+
+      blogTabs.forEach(t => t.classList.remove("active"));
+      blogContents.forEach(c => c.classList.remove("active"));
+
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.tab).classList.add("active");
+
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

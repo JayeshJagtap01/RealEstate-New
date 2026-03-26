@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   <link rel="stylesheet" th:href="@{/css/profile.css}">
+    <title>Document</title>
+    
+</head>
+<body>
+
+    <div class="card text mx-auto" style="width: 1000px;">
+        <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs">
+            <li class="nav-item">
+                <a class="nav-link active" aria-current="true" href="#" >Account Summary</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Contacts/Responses</a>
+            </li>
+            <li class="nav-item">
+                <a  th:href="@{'/reject_reason'}" class="nav-link " aria-disabled="true">Property</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " aria-disabled="true">Property Alerts</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " aria-disabled="true">Profile</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " aria-disabled="true">Subscriptions</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link " aria-disabled="true">PG Dashboard</a>
+            </li>
+            </ul>
+        </div>
+        <div class="sidebar">
+        <div class="list-group">
+
+          <a href="#" class="list-group-item active" id="profileLink">Profile Details</a>
+          <a href="#" class="list-group-item">Edit Company Details</a>
+          <a href="#" class="list-group-item" id="reraLink">Manage RERA Details</a>
+          <a href="#" class="list-group-item" id="editLoginLink">Edit Login Details</a>
+          <a th:href="@{'/forgot-password'}" class="list-group-item">Change Password</a>
+          <a href="#" class="list-group-item">Manage Profile Photos</a>
+
+          <a href="#" class="list-group-item">Saved Messages</a>
+          <a href="#" class="list-group-item">Earn Home Loan Commissions</a>
+        </div>
+        <div class="profile-content" id="profileDetails">
+        <h5>Profile Details</h5>
+        <div class="profile-box" th:each="agent : ${listagents}">
+          <div class="profile-row">
+          <span class="profile-label">Name:</span> 
+          <span class="profile-value" th:text="${agent.user?.name ?: 'N/A'}">name</span>
+          </div>
+          <div class="profile-row">
+          <span class="profile-label">Company Name:</span> 
+          <span class="profile-value" th:text=" ${agent.rera_ComName}">N/A</span>
+          </div>
+          <div class="profile-row"><span class="profile-label">Registered As:</span> <span class="profile-value" th:text="${agent.user?.role ?: 'N/A'}">bulider</span></div>
+          <div class="profile-row"><span class="profile-label">City:</span> <span class="profile-value" th:text=" ${agent.rera_City}">New Delhi</span></div>
+          <div class="profile-row"><span class="profile-label">Email:</span> <span class="profile-value" th:text="${agent.user?.email ?: 'N/A'}">jayesh@gmail.com</span></div>
+          <div class="profile-row"><span class="profile-label">Alternate Email:</span> <a href="#" class="link">Add</a></div>
+          <div class="profile-row">
+          <span class="profile-label">Mobile:</span> 
+          <span class="profile-value" th:text="${agent.user?.mnum ?: 'N/A'}">72456758759</span>
+  
+          <span class="verified"> Verified</span> &nbsp; <a href="#" class="link">Change Mobile</a>
+          </div>
+          <div class="profile-row"><span class="profile-label">Whatsapp No:</span> <a href="#" class="link">Add</a> &nbsp; <input type="checkbox" checked> Same as mobile number</div>
+
+          <div class="profile-row"><span class="profile-label">Password:</span> Not shown due to security reasons &nbsp; <a th:href="@{'/forgot-password'}" class="link">Change Password</a></div>
+
+          
+          <div class="profile-row">
+    <form th:action="@{/profile/deactivate}" method="post"
+          onsubmit="return confirm('Are you sure you want to deactivate your account?');">
+
+        <button type="submit" class="link"
+                style="border:none; background:none; padding:0; cursor:pointer;">
+            Deactivate account
+        </button>
+      
+    </form>
+</div>
+      
+        </div>
+        
+        <!-- buider from -->
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+      <div class="profile-content d-none" id="reraDetails">
+      <h5 style="color:#c0392b;">RERA Details</h5>
+
+    <!-- EMPTY STATE -->
+    <div id="reraEmpty" class="border rounded p-5 text-center mt-3">
+        <p class="text-muted mb-4">
+            You have not added RERA details.
+        </p>
+        <button id="openReraForm"
+                style="background-color:#c0392b; color:white; padding:8px 16px; border-radius:4px; border:none;">
+            Add RERA Details
+        </button>
+    </div>
+    <div id="reraForm" class="border rounded p-4 mt-4 d-none" style="max-width:900px;">
+
+    <h6 class="mb-4">ADD RERA Details</h6>
+
+    <form method="post" enctype="multipart/form-data">
+
+        <!-- State -->
+        <div class="row mb-3 align-items-center">
+            <label class="col-md-3 col-form-label text-muted">State *</label>
+            <div class="col-md-6">
+                <input class="form-select" list="stateList" placeholder="Select State" required>
+                <datalist id="stateList">
+                    <option value="Maharashtra">
+                    <option value="Delhi">
+                    <option value="Karnataka">
+                    <option value="Tamil Nadu">
+                    <option value="Gujarat">
+                    <option value="Rajasthan">
+                    <option value="Uttar Pradesh">
+                </datalist>
+            </div>
+        </div>
+
+        <!-- RERA ID -->
+        <div class="row mb-3 align-items-center">
+            <label class="col-md-3 col-form-label text-muted">RERA ID *</label>
+            <div class="col-md-6">
+                <input type="text"
+                       class="form-control"
+                       placeholder="Enter your RERA ID"
+                       required>
+            </div>
+        </div>
+
+        <!-- Validity -->
+        <div class="row mb-3 align-items-center">
+            <label class="col-md-3 col-form-label text-muted">Validity *</label>
+            <div class="col-md-6 d-flex gap-2">
+
+                <input class="form-select" list="monthList" placeholder="Month" required>
+                <datalist id="monthList">
+                    <option value="January">
+                    <option value="February">
+                    <option value="March">
+                    <option value="April">
+                    <option value="May">
+                    <option value="June">
+                    <option value="July">
+                    <option value="August">
+                    
+                </datalist>
+
+                <input class="form-select" list="yearList" placeholder="Year" required>
+                <datalist id="yearList">
+                    <option value="2024">
+                    <option value="2025">
+                    <option value="2026">
+                    <option value="2027">
+                    <option value="2028">
+                    <option value="2029">
+                    <option value="2030">
+                </datalist>
+
+            </div>
+        </div>
+
+        <!-- Verification Link -->
+        <div class="row mb-3">
+            <label class="col-md-3 col-form-label text-muted">Verification link</label>
+            <div class="col-md-6">
+                <input type="url"
+                       class="form-control"
+                       placeholder="Enter verification link">
+
+                <small class="text-muted d-block mt-1">
+                    Please share official RERA website link of your RERA Registration<br>
+                    Eg - https://maharerait.mahaonline.gov.in/PrintPreview/PrintPreview/...
+                </small>
+            </div>
+        </div>
+
+        <!-- Supporting Document -->
+        <div class="row mb-4">
+            <label class="col-md-3 col-form-label text-muted">Supporting document *</label>
+            <div class="col-md-6">
+                <input type="file" class="form-control" required>
+                <small class="text-muted d-block mt-1">jpeg, pdf, or doc</small>
+                <small class="text-muted d-block">
+                    Please upload your RERA registration supporting document
+                </small>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="row">
+           <div class="col-md-9 offset-md-3">
+               <input type="submit" value="Save" class="btn px-4 rounded-0" style="background-color:#c0392b; color:white;">
+
+               <input type="button"value="Cancel" id="cancelReraForm" class="btn px-4 ms-2 rounded-0" style="background-color:#c0392b; color:white;">
+
+                   </div>
+               </div>
+            </form>
+         </div>
+      </div>
+      <div class="profile-content d-none" id="editLoginDetails">
+
+    <h5 style="color:#c0392b;font-weight:bold;">
+        Edit Login Details <small>(* denotes mandatory fields)</small>
+    </h5>
+
+    <div style="border:1px solid #ddd;padding:20px;margin-top:10px;background:#fff;">
+
+        <form th:action="@{/profile/update-login}" method="post">
+
+            <!-- Email -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Email Id :
+                </label>
+                <div class="col-md-6" style="font-size:13px;">
+                </div>
+            </div>
+
+            <!-- User Type -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px; font-weight:600;">
+                    User Type :
+                </label>
+                <div class="col-md-6" style="font-size:13px;">
+                    Broker / Agent
+                </div>
+            </div>
+
+            <!-- Name -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Name <span style="color:red">*</span>
+                </label>
+                <div class="col-md-6">
+                    <input type="text" name="name" value="Neha" required style="width:220px;height:24px; border:1px solid #9ecbd3; background:#eefbff; font-size:13px;">
+                </div>
+            </div>
+
+            <!-- Alternate Email -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Alternate Email ID :
+                </label>
+                <div class="col-md-6">
+                    <input type="email" name="altEmail" style="width:220px;height:24px; border:1px solid #9ecbd3; background:#eefbff; font-size:13px;">
+                    <input type="checkbox">
+                    <span style="font-size:12px;color:#666;">
+                        Select this check box to receive emails on alternate email id
+                    </span>
+                </div>
+            </div>
+
+            <!-- Mobile -->
+            <div class="row mb-2">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Mobile <span style="color:red">*</span>
+                </label>
+                <div class="col-md-6">
+                    <select style="height:24px;font-size:13px;">
+                        <option>IND +91</option>
+                    </select>
+                    <input type="text" name="mobile" value="9284268482" required style="width:140px;height:24px; border:1px solid #9ecbd3; background:#eefbff; font-size:13px;">
+                    <span style="font-size:12px;color:#666;">
+                        Select the mobile on which you want to receive SMS
+                    </span>
+                    <div style="font-size:12px;color:green;">Verified</div>
+                </div>
+            </div>
+
+            <!-- Display Number -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Display Number :
+                </label>
+                <div class="col-md-6">
+                    <select style="height:24px;font-size:13px;">
+                        <option>IND +91</option>
+                    </select>
+                    <input type="text" style="width:140px;height:24px; border:1px solid #9ecbd3; background:#eefbff; font-size:13px;">
+                </div>
+            </div>
+
+            <!-- Virtual -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Primary Mobile number is Virtual :
+                </label>
+                <div class="col-md-6" style="font-size:13px;">
+                    <input type="radio" checked> No
+                    <input type="radio"> Yes
+                </div>
+            </div>
+
+            <!-- Hide Contact -->
+            <div class="row mb-3">
+                <label class="col-md-3" style="font-size:13px;font-weight:600;">
+                    Hide Contact Details :
+                </label>
+                <div class="col-md-6" style="font-size:13px;">
+                    <input type="radio" checked> No, show it to all users
+                    <input type="radio"> Yes
+                    <div style="font-size:12px;color:#666;">
+                        [Please tick only if you do not want other users to see your contact details when they view your profile.]
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terms -->
+            <div class="row mb-3">
+                <div class="col-md-9 offset-md-3" style="font-size:12px;">
+                    <input type="checkbox">
+                    I agree to MagicBricks <a href="#">Terms & Conditions</a>.
+                    I would like to receive property related communication through Email, Call or SMS
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="row">
+                <div class="col-md-9 offset-md-3">
+                    <input type="submit" value="SAVE & EXIT" style="background:#f36f21; color:#fff; border:none; padding:6px 14px; font-size:13px; font-weight:600;">
+                    <input type="button" value="SAVE & CONTINUE" style="background:#f36f21; color:#fff; border:none; padding:6px 14px; font-size:13px; font-weight:600;">
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+    </div>
+    
+    <div id="Modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 class="modal-title">Password</h2>
+            <br>
+            <form id="Form" method="post" th:action="@{/updatePassword}">
+            <label>Password:</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            <br>
+            <button type="submit" class="btn">Update</button>
+            </form>
+        </div>
+    </div>
+         <script th:src="@{/js/profile.js}"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    const profileDetails   = document.getElementById("profileDetails");
+    const reraDetails      = document.getElementById("reraDetails");
+    const editLoginDetails = document.getElementById("editLoginDetails");
+
+    // SIDEBAR LINKS 
+    const reraLink       = document.getElementById("reraLink");
+    const editLoginLink  = document.getElementById("editLoginLink");
+
+    // RERA ELEMENTS 
+    const openReraForm   = document.getElementById("openReraForm");
+    const cancelReraForm = document.getElementById("cancelReraForm");
+    const reraEmpty      = document.getElementById("reraEmpty");
+    const reraForm      = document.getElementById("reraForm");
+    const profileLink   = document.getElementById("profileLink");
+
+    // COMMON FUNCTION 
+
+    function hideAllSections() {
+        profileDetails.classList.add("d-none");
+        reraDetails.classList.add("d-none");
+        editLoginDetails.classList.add("d-none");
+    }
+
+
+ if (profileLink) {
+
+        profileLink.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            hideAllSections();
+            profileDetails.classList.remove("d-none");
+        });
+    }
+    
+    if (reraLink) {
+        reraLink.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            hideAllSections();
+            reraDetails.classList.remove("d-none");
+
+            // Reset RERA state
+
+            reraEmpty.classList.remove("d-none");
+            reraForm.classList.add("d-none");
+        });
+    }
+
+    
+    // Edit Login Details (Sidebar)
+
+    
+    
+    if (editLoginLink) {
+        editLoginLink.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            hideAllSections();
+            editLoginDetails.classList.remove("d-none");
+        });
+    }
+
+// Add RERA Details Button
+   
+    if (openReraForm) {
+        openReraForm.addEventListener("click", function () {
+            reraEmpty.classList.add("d-none");
+            reraForm.classList.remove("d-none");
+        });
+    }
+
+    // Cancel RERA Form
+   
+    if (cancelReraForm) {
+        cancelReraForm.addEventListener("click", function () {
+            reraForm.classList.add("d-none");
+            reraEmpty.classList.remove("d-none");
+        });
+    }
+
+});
+</script>
+</body>
+</html>

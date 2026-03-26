@@ -1,0 +1,240 @@
+@charset "UTF-8";
+
+        .nav-item .nav-link {
+            color: #000000;
+            font-weight: 500;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            }
+         .sidebar {
+            background-color: #f1f5f9;
+            border-right: 1px solid #d0d7de;
+            flex: 0 0 260px;
+            
+            padding: 20px;
+            }
+            .sidebar{
+                display: flex;
+            }
+
+            .sidebar .list-group-item {
+            border: 1px solid #d0d7de;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 500;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            }
+
+            .sidebar .list-group-item.active {
+            background-color: #5c91c5;
+            color: #fff;
+            border-color: #5c91c5;
+            }
+            .sidebar .list-group-item:hover {
+            background-color: #e6eef8;
+            }
+
+            .listing-card {
+            background: #e0f5ec;
+            border: 1px solid #b8d8c3;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: center;
+            }
+            .listing-card h6 {
+            color: #1b5e20;
+            font-weight: 600;
+            margin-bottom: 10px;
+            }
+            .listing-card p {
+            font-size: 0.9rem;
+            color: #333;
+            margin-bottom: 10px;
+            }
+            .listing-card .btn {
+            background-color: #d32f2f;
+            color: #fff;
+            font-weight: 600;
+            padding: 5px 15px;
+            border-radius: 4px;
+            }
+            .listing-card .btn:hover {
+            background-color: #b71c1c;
+            }
+
+            .profile-content {
+            flex: 1;
+            padding: 25px;
+            background-color: #fff;
+            border-left: none;
+            }
+
+            .profile-content h5 {
+            color: #b71c1c;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            }
+
+            .profile-box {
+            border: 1px solid #d0d7de;
+            padding: 20px;
+            border-radius: 5px;
+            background-color: #fff;
+            }
+
+            .profile-row {
+            margin-bottom: 10px;
+            }
+
+            .profile-label {
+            width: 180px;
+            display: inline-block;
+            font-weight: 500;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            color: #555;
+            }
+
+            .profile-value {
+            color: #222;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            }
+
+            .verified {
+            color: green;
+            font-weight: 600;
+            }
+
+            .link {
+            color: #d32f2f;
+            text-decoration: none;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            font-weight: 500;
+        }
+
+            .link:hover {
+            text-decoration: underline;
+        }
+
+            @media (max-width: 768px) {
+            .profile-section {
+                flex-direction: column;
+            }
+            .sidebar {
+                flex: 1 0 100%;
+                border-right: none;
+                border-bottom: 1px solid #ccc;
+            }
+            .profile-content {
+                padding: 20px;
+            }
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            backdrop-filter: blur(20px);
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            animation: fadeIn 0.3s ease forwards;
+            transition: .5s ease;
+            }
+
+            .modal-content {
+            background: transparent;
+            padding: 25px;
+            width: 390px;
+            height: 390px;
+            overflow: hidden;
+            max-width: 90%;
+            border: none;
+            box-shadow: 0 0 10px white;
+            transform: scale(0.8);
+            opacity: 0;
+            transition: .5s ease;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+            animation: zoomIn 0.4s ease forwards;
+            }
+            .modal-content .modal-title{
+                text-align: center;
+                color: white;
+                margin-top: 10px
+            }
+
+            .close {
+            position: absolute;
+            top: 12px;
+            right: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            }
+
+            .close:hover {
+            transform: rotate(90deg);
+            color: red;
+            }
+
+            #Form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+            transition: 0.2s ease;
+            }
+
+            #Form label{
+                color: white;
+                font-size: 15px;
+                font-weight: bold;
+            }
+
+            #Form input {
+            padding: 10px;
+            border-radius: 8px;
+            background: white;
+            border: 2px solid #a3a3a3;
+            outline: none;
+            font-family: Georgia;
+            font-weight: bold;
+            font-size: 15px;
+            color: #000000;
+            letter-spacing: 0.5px;
+            box-shadow:inset 0 0 1px var(--main-color);
+            transition: 0.2s ease;
+            }
+
+            .btn {
+            padding: 10px;
+            background: #5c91c5;
+            color: white;
+            border: none;
+            font-family: Georgia;
+            font-weight: bold;
+            border-radius: 4rem;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.5s ease;
+            }
+            .btn:hover {
+            background: #4178be;
+            }
+
+            @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+            }
+
+            @keyframes zoomIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+            }

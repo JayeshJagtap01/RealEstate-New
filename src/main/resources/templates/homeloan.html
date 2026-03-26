@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Home Loan | Paarsh</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+  
+  
+  <style>
+    :root{
+      --mb-red:#d8232a;
+      --mb-red-dark:#b71c22;
+      --text:#111827;
+      --muted:#6b7280;
+      --line:#e5e7eb;
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --shadow: 0 10px 28px rgba(0,0,0,.10);
+      --shadow2: 0 8px 20px rgba(0,0,0,.06);
+      --r: 18px;
+    }
+    body{background:var(--bg); color:var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;}
+    a{text-decoration:none}
+
+    /* ✅ Normal professional width (MB like) */
+    .container-custom{
+      width:100%;
+      max-width:1320px;
+      margin:0 auto;
+      padding-left:20px;
+      padding-right:20px;
+    }
+    @media (min-width:1400px){
+      .container-custom{ max-width:1360px; }
+    }
+
+    /* Breadcrumb */
+    .crumbs{ font-size:13px; color:var(--muted); margin:14px 0 6px;}
+    .crumbs b{ color:#374151; }
+
+    /* HERO */
+    .hero{
+      background:#eaf6fb;
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow2);
+      border:1px solid rgba(229,231,235,.8);
+    }
+    .magicLoans{
+      font-weight:950;
+      color:var(--mb-red);
+      font-size:44px;
+      letter-spacing:-.3px;
+      margin-bottom:6px;
+    }
+    .heroTitle{
+      font-weight:900;
+      font-size:40px;
+      line-height:1.08;
+      margin:0;
+    }
+    .heroTitle span{ font-weight:500; color:#374151; }
+    .heroList{
+      margin-top:14px;
+      color:#374151;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px 24px;
+      font-size:14px;
+    }
+    .heroList i{ color: #16a34a; margin-right:8px; }
+    .creditLink{
+      color:var(--mb-red);
+      font-weight:800;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:14px;
+    }
+
+    .heroImgWrap{
+      display:flex;
+      justify-content:center;
+      align-items:flex-end;
+      height: 260px;
+    }
+    .heroImg{
+      max-height: 260px;
+      width:auto;
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,.14));
+      border-radius: 18px;
+    }
+
+    /* Form card (right) */
+    .formCard{
+      background:#fff;
+      border-radius: 18px;
+      border:1px solid rgba(229,231,235,.9);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .formCard h5{ font-weight:900; margin:0 0 12px; }
+    .formLabel{ font-size:12px; color:var(--muted); font-weight:750; margin-bottom:6px; }
+    .mbInput{
+      border:0;
+      border-bottom:1px solid var(--line);
+      border-radius:0;
+      padding:10px 2px;
+      box-shadow:none !important;
+    }
+    .countryRow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .countryCode{
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:8px 10px;
+      font-weight:800;
+      background:#fff;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      white-space:nowrap;
+    }
+    .radioRow{
+      display:flex; gap:18px; align-items:center;
+      padding-top:6px;
+    }
+    .mbBtnRed{
+      background:var(--mb-red);
+      border:0;
+      color:#fff;
+      font-weight:900;
+      border-radius:999px;
+      padding:12px 14px;
+      transition: all .18s ease;
+    }
+    .mbBtnRed:hover{
+      background:var(--mb-red-dark);
+      box-shadow:0 12px 24px rgba(216,35,42,.25);
+      transform: translateY(-1px);
+      color:#fff;
+    }
+    .tinyTc{ font-size:12px; color:var(--muted); margin-top:10px; text-align:center; }
+    .tinyTc b{ color:#111827; }
+
+    /* Sticky form */
+    @media (min-width: 992px){
+      .stickyForm{
+        position: sticky;
+        top: 20px;
+      }
+    }
+
+    /* Section headings */
+    .sectionTitle{
+      text-align:center;
+      font-weight:950;
+      font-size:34px;
+      margin: 34px 0 10px;
+    }
+    .subTitle{
+      text-align:center;
+      color:#374151;
+      font-size:18px;
+      margin-bottom:14px;
+    }
+    .chipRow{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin-bottom: 16px;
+    }
+    .chip{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:8px 12px;
+      font-weight:700;
+      color:#374151;
+      font-size:13px;
+      box-shadow: 0 4px 10px rgba(0,0,0,.03);
+    }
+
+    /* Offer cards */
+    .offerCard{
+      background:#fff;
+      border:1px solid rgba(229,231,235,.9);
+      border-radius:18px;
+      box-shadow: var(--shadow2);
+      padding:16px;
+      height:100%;
+    }
+    .bankTop{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .bankLogo{
+      width:34px; height:34px;
+      border-radius:10px;
+      background:#f3f4f6;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      color:#111827;
+      border:1px solid rgba(229,231,235,.8);
+      overflow:hidden;
+    }
+    .bankName{ font-weight:900; }
+    .reco{
+      font-size:11px;
+      font-weight:900;
+      border-radius:999px;
+      padding:3px 8px;
+      background:#fff3cd;
+      border:1px solid #ffeeba;
+      color:#8a6d3b;
+      margin-left:8px;
+    }
+    .rateRow{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+    .rateVal{ font-weight:950; font-size:22px; color:#0f766e; }
+    .rateLbl{ font-size:11.5px; color:var(--muted); font-weight:750; }
+    .rewardRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:#fff7ed;
+      border:1px solid #fed7aa;
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .rewardRow small{ color:#7c2d12; font-weight:800; }
+    .claimBtn{
+      background:var(--mb-red);
+      border:0;
+      color:#fff;
+      font-weight:900;
+      border-radius:999px;
+      padding:8px 14px;
+    }
+    .claimBtn:hover{ background:var(--mb-red-dark); color:#fff; }
+
+    .exploreBtn{
+      border:1px solid var(--mb-red);
+      color:var(--mb-red);
+      background:#fff;
+      font-weight:900;
+      border-radius:999px;
+      padding:10px 18px;
+    }
+    .exploreBtn:hover{ background:#fff1f2; color:var(--mb-red); }
+
+    /* Carousel arrows */
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon{ filter: invert(1); }
+    .carousel-control-prev, .carousel-control-next{ width: 44px; }
+    .carousel-control-prev span, .carousel-control-next span{
+      background-color: rgba(17,24,39,.75);
+      border-radius: 999px;
+      padding: 16px;
+    }
+
+    /* How it works */
+    .howGrid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top:18px;
+    }
+    .howCard{
+      background:#fff;
+      border:1px solid rgba(229,231,235,.9);
+      border-radius:16px;
+      box-shadow: var(--shadow2);
+      padding:18px;
+      min-height:160px;
+    }
+    .howIcon{
+      width:44px;height:44px;
+      border-radius:14px;
+      background:#fff1f2;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--mb-red);
+      font-size:18px;
+      margin-bottom:10px;
+      border:1px solid rgba(216,35,42,.18);
+    }
+    .howNum{ font-weight:950; font-size:18px; margin-bottom:8px; }
+    .howTxt{ color:#374151; font-size:14px; line-height:1.4; }
+
+    /* Partners list */
+    .partnerRow{
+      background:#fff;
+      border:1px solid rgba(229,231,235,.9);
+      border-radius:14px;
+      box-shadow: var(--shadow2);
+      padding:14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .partnerLeft{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 280px;
+    }
+    .partnerName{ font-weight:900; }
+    .partnerMeta{ color:var(--muted); font-size:14px; }
+    .knowBtn{
+      background:#fde2e4;
+      color:var(--mb-red);
+      font-weight:900;
+      border:0;
+      border-radius:999px;
+      padding:10px 18px;
+      white-space:nowrap;
+    }
+    .knowBtn:hover{ background:#ffd0d4; color:var(--mb-red); }
+
+    /* Responsive */
+    @media (max-width: 992px){
+      .hero{ padding:18px; }
+      .heroTitle{ font-size:32px; }
+      .magicLoans{ font-size:36px; }
+      .heroList{ grid-template-columns: 1fr; }
+      .howGrid{ grid-template-columns: 1fr 1fr; }
+      .rateRow{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 576px){
+      .howGrid{ grid-template-columns: 1fr; }
+      .heroImgWrap{ height: 180px; }
+      .heroImg{ max-height:180px; }
+      .sectionTitle{ font-size:26px; }
+      .subTitle{ font-size:15px; }
+      .partnerRow{ flex-direction:column; align-items:flex-start; }
+      .partnerLeft{ min-width:auto; }
+    }
+    
+    .full-bleed{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+  </style>
+</head>
+
+<body>
+
+<div class="container-custom">
+
+  <div class="crumbs">Home &gt; <b>Home Loan</b></div>
+
+  <!-- HERO -->
+  <div class="row g-4 align-items-stretch">
+    <div class="col-lg-8">
+      <div class="hero">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            <div class="heroImgWrap">
+              <img class="heroImg"
+                   src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=80"
+                   alt="couple">
+            </div>
+          </div>
+
+          <div class="col-md-7">
+            <div class="magicLoans">Paarsh Loans</div>
+
+            <h2 class="heroTitle">
+              Apply Home Loan Online <br>
+            </h2>
+
+            <div class="heroList">
+              <div><i class="fa-solid fa-check"></i> Loan Offers from 34+ Banks</div>
+              <div><i class="fa-solid fa-check"></i> Highest Loan Value & Lowest ROI</div>
+              <div><i class="fa-solid fa-check"></i> Dedicated RM for Property Search</div>
+              <div><i class="fa-solid fa-check"></i> Fastest Loan Disbursal</div>
+            </div>
+
+            <a class="creditLink" th:href="@{/check-credit-score}">
+              Check Your Credit Score <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right sticky form -->
+    <div class="col-lg-4">
+      <div class="stickyForm">
+        <div class="formCard">
+          <h5>Get your Best Home Loan offer!</h5>
+
+<!-- ✅ SUCCESS / ERROR MSG -->
+<div th:if="${success}" class="alert alert-success py-2 mb-3" th:text="${success}"></div>
+<div th:if="${error}" class="alert alert-danger py-2 mb-3" th:text="${error}"></div>
+
+<form th:action="@{/homeloan/apply}"
+      th:object="${loanApplication}"
+      method="post">
+
+  <div class="mb-3">
+    <div class="formLabel">Enter Loan Amount</div>
+
+    <div class="d-flex align-items-center gap-2">
+      <div class="fw-bold">₹</div>
+
+      <input class="form-control mbInput"
+             th:field="*{loanAmount}"
+             placeholder="7000000"
+             required>
+    </div>
+
+    <small class="text-danger"
+           th:if="${#fields.hasErrors('loanAmount')}"
+           th:errors="*{loanAmount}"></small>
+
+    <div class="small text-muted mt-1">Seventy Lakhs Only</div>
+  </div>
+
+
+  <div class="mb-3">
+    <div class="formLabel">Mobile Number</div>
+
+    <div class="countryRow">
+      <div class="countryCode">
+        🇮🇳 +91
+        <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i>
+      </div>
+
+      <input class="form-control mbInput"
+             th:field="*{mobileNumber}"
+             placeholder="Enter mobile number"
+             maxlength="10"
+             required>
+    </div>
+
+    <small class="text-danger"
+           th:if="${#fields.hasErrors('mobileNumber')}"
+           th:errors="*{mobileNumber}"></small>
+  </div>
+
+
+  <div class="mb-3">
+    <div class="formLabel">Which city are you buying in?</div>
+
+    <input class="form-control mbInput"
+           th:field="*{city}"
+           placeholder="e.g., Nashik, Pune"
+           required>
+
+    <small class="text-danger"
+           th:if="${#fields.hasErrors('city')}"
+           th:errors="*{city}"></small>
+  </div>
+
+
+  <div class="mb-2">
+    <div class="formLabel">Have you finalized your property?</div>
+
+    <div class="radioRow">
+
+      <label class="d-flex align-items-center gap-2">
+        <input type="radio"
+               th:field="*{propertyFinalized}"
+               value="true"> Yes
+      </label>
+
+      <label class="d-flex align-items-center gap-2">
+        <input type="radio"
+               th:field="*{propertyFinalized}"
+               value="false"> No
+      </label>
+
+    </div>
+
+    <small class="text-danger"
+           th:if="${#fields.hasErrors('propertyFinalized')}"
+           th:errors="*{propertyFinalized}"></small>
+  </div>
+
+
+  <div class="mt-3 d-grid">
+    <button class="mbBtnRed" type="submit">
+      Check Offers
+    </button>
+  </div>
+
+  <div class="tinyTc">
+    By continuing I agree to <b>PaArsh T&amp;C</b>
+  </div>
+
+</form>
+ 
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div class="row g-3 mt-3">
+    <div class="col-md-4">
+      <div class="offerCard text-center">
+        <div class="fw-bold"><i class="fa-solid fa-shield-halved me-2"></i>100% Secure</div>
+        <div class="text-muted small">Your details are safe with us</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="offerCard text-center">
+        <div class="fw-bold"><i class="fa-solid fa-building-columns me-2"></i>34+ Banks</div>
+        <div class="text-muted small">Compare best offers instantly</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="offerCard text-center">
+        <div class="fw-bold"><i class="fa-solid fa-bolt me-2"></i>Fast Approval</div>
+        <div class="text-muted small">Hassle-free processing</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME LOAN OFFERS -->
+  <div class="sectionTitle">Home Loan Offers <span class="badgeNew ms-2">New Schemes</span></div>
+  <div class="subTitle">Get personalised home loan offers from top banks in <b>just 2 mins...</b></div>
+
+  <div class="chipRow">
+    <span class="chip">Loan req. - ₹50,00,000</span>
+    <span class="chip">Credit Score - 820</span>
+    <span class="chip">Ongoing EMI. - ₹10,000</span>
+    <span class="chip">Monthly Income - ₹1,00,000</span>
+  </div>
+
+  <!-- Offers carousel -->
+  <div id="offerCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <div class="carousel-item active">
+        <div class="row g-3">
+          <div class="col-lg-3 col-md-6">
+            <div class="offerCard">
+              <div class="bankTop">
+                <div class="bankLogo">SBI</div>
+                <div>
+                  <div class="bankName">State Bank of India <span class="reco">Recommended</span></div>
+                </div>
+              </div>
+
+              <div class="rateRow">
+                <div>
+                  <div class="rateVal">8.5%</div>
+                  <div class="rateLbl">Interest</div>
+                </div>
+                <div>
+                  <div class="fw-bold">₹50L</div>
+                  <div class="rateLbl">Loan Amount</div>
+                </div>
+                <div>
+                  <div class="fw-bold">30 Yr</div>
+                  <div class="rateLbl">Tenure</div>
+                </div>
+                <div>
+                  <div class="fw-bold">₹38.4K</div>
+                  <div class="rateLbl">Monthly EMI</div>
+                </div>
+              </div>
+
+              <div class="text-muted small mb-2">Get Loan disbursed under 18 Days</div>
+
+              <div class="rewardRow">
+                <small>🏷️ ₹10,000 Cash Reward</small>
+                <button class="claimBtn" type="button">Claim Now</button>
+              </div>
+
+              <div class="d-grid mt-3">
+                <a class="mbBtnRed text-center" th:href="@{/apply}">Apply Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="offerCard">
+              <div class="bankTop">
+                <div class="bankLogo">BOM</div>
+                <div><div class="bankName">Bank of Maharashtra</div></div>
+              </div>
+
+              <div class="rateRow">
+                <div><div class="rateVal">8.3%</div><div class="rateLbl">Interest</div></div>
+                <div><div class="fw-bold">₹1 Cr</div><div class="rateLbl">Loan Amount</div></div>
+                <div><div class="fw-bold">30 Yr</div><div class="rateLbl">Tenure</div></div>
+                <div><div class="fw-bold">₹75.5K</div><div class="rateLbl">Monthly EMI</div></div>
+              </div>
+
+              <div class="text-muted small mb-2">Get Loan disbursed under 18 Days</div>
+
+              <div class="rewardRow">
+                <small>🏷️ ₹20,000 Cash Reward</small>
+                <button class="claimBtn" type="button">Claim Now</button>
+              </div>
+
+              <div class="d-grid mt-3">
+                <a class="mbBtnRed text-center" href="#">Apply Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="offerCard">
+              <div class="bankTop">
+                <div class="bankLogo">BOB</div>
+                <div><div class="bankName">Bank of Baroda</div></div>
+              </div>
+
+              <div class="rateRow">
+                <div><div class="rateVal">8.4%</div><div class="rateLbl">Interest</div></div>
+                <div><div class="fw-bold">₹70L</div><div class="rateLbl">Loan Amount</div></div>
+                <div><div class="fw-bold">30 Yr</div><div class="rateLbl">Tenure</div></div>
+                <div><div class="fw-bold">₹53.3K</div><div class="rateLbl">Monthly EMI</div></div>
+              </div>
+
+              <div class="text-muted small mb-2">Get Loan disbursed under 18 Days</div>
+
+              <div class="rewardRow">
+                <small>🏷️ ₹14,000 Cash Reward</small>
+                <button class="claimBtn" type="button">Claim Now</button>
+              </div>
+
+              <div class="d-grid mt-3">
+                <a class="mbBtnRed text-center" href="#">Apply Now</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3 col-md-6">
+            <div class="offerCard">
+              <div class="bankTop">
+                <div class="bankLogo">HDFC</div>
+                <div><div class="bankName">HDFC</div></div>
+              </div>
+
+              <div class="rateRow">
+                <div><div class="rateVal">8.7%</div><div class="rateLbl">Interest</div></div>
+                <div><div class="fw-bold">₹60L</div><div class="rateLbl">Loan Amount</div></div>
+                <div><div class="fw-bold">30 Yr</div><div class="rateLbl">Tenure</div></div>
+                <div><div class="fw-bold">₹46.9K</div><div class="rateLbl">Monthly EMI</div></div>
+              </div>
+
+              <div class="text-muted small mb-2">Get Loan disbursed under 18 Days</div>
+
+              <div class="rewardRow">
+                <small>🎁 Luxury Stay @ Taj Hotel</small>
+                <button class="claimBtn" type="button">Claim Now</button>
+              </div>
+
+              <div class="d-grid mt-3">
+                <a class="mbBtnRed text-center" href="#">Apply Now</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="row g-3">
+          <div class="col-lg-3 col-md-6"><div class="offerCard">More offers… (slide 2)</div></div>
+          <div class="col-lg-3 col-md-6"><div class="offerCard">More offers…</div></div>
+          <div class="col-lg-3 col-md-6"><div class="offerCard">More offers…</div></div>
+          <div class="col-lg-3 col-md-6"><div class="offerCard">More offers…</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#offerCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#offerCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+  <div class="text-center my-4">
+    <a class="exploreBtn" th:href="@{/offers}">Explore More Offers</a>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="sectionTitle" style="margin-top:40px;">How it works?</div>
+
+  <div class="howGrid">
+    <div class="howCard">
+      <div class="howIcon"><i class="fa-regular fa-clipboard"></i></div>
+      <div class="howNum">1.</div>
+      <div class="howTxt">Fill an online form to view the best offers from our partner banks.</div>
+    </div>
+    <div class="howCard">
+      <div class="howIcon"><i class="fa-solid fa-headset"></i></div>
+      <div class="howNum">2.</div>
+      <div class="howTxt">Our executive helps you choose the best offer for your requirement.</div>
+    </div>
+    <div class="howCard">
+      <div class="howIcon"><i class="fa-solid fa-house-circle-check"></i></div>
+      <div class="howNum">3.</div>
+      <div class="howTxt">We pick up documents at your doorstep and submit to the bank.</div>
+    </div>
+    <div class="howCard">
+      <div class="howIcon"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+      <div class="howNum">4.</div>
+      <div class="howTxt">Bank reviews your application and confirms approval.</div>
+    </div>
+  </div>
+
+  <!-- PARTNERS -->
+  <div class="sectionTitle" style="margin-top:42px;">Top Home Loan Bank Partners</div>
+
+  <div class="mt-3 mb-5">
+    <div class="partnerRow">
+      <div class="partnerLeft">
+        <div class="bankLogo">BOM</div>
+        <div><div class="partnerName">Bank of Maharashtra</div></div>
+      </div>
+      <div class="partnerMeta">From <b>7.1%</b> p.a.</div>
+      <div class="partnerMeta">Max Tenure <b>30 years</b></div>
+      <button class="knowBtn" type="button">Know More</button>
+    </div>
+
+    <div class="partnerRow">
+      <div class="partnerLeft">
+        <div class="bankLogo">CBI</div>
+        <div><div class="partnerName">Central Bank of India</div></div>
+      </div>
+      <div class="partnerMeta">From <b>7.1%</b> p.a.</div>
+      <div class="partnerMeta">Max Tenure <b>30 years</b></div>
+      <button class="knowBtn" type="button">Know More</button>
+    </div>
+
+    <div class="partnerRow">
+      <div class="partnerLeft">
+        <div class="bankLogo">BHF</div>
+        <div><div class="partnerName">Bajaj Housing Finance</div></div>
+      </div>
+      <div class="partnerMeta">From <b>7.15%</b> p.a.</div>
+      <div class="partnerMeta">Max Tenure <b>30 years</b></div>
+      <button class="knowBtn" type="button">Know More</button>
+    </div>
+
+    <div class="partnerRow">
+      <div class="partnerLeft">
+        <div class="bankLogo">CNB</div>
+        <div><div class="partnerName">Canara Bank</div></div>
+      </div>
+      <div class="partnerMeta">From <b>7.15%</b> p.a.</div>
+      <div class="partnerMeta">Max Tenure <b>30 years</b></div>
+      <button class="knowBtn" type="button">Know More</button>
+    </div>
+  </div>
+
+<!-- FOOTER (full width) -->
+<div class="full-bleed">
+  <div th:replace="~{footer :: mainFooter}"></div>
+</div>
+
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

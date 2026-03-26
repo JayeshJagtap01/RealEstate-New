@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paarsh Signup</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/signup.css}">
+    <!-- Include SweetAlert2 -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+   
+ </head>
+<body>
+ <header class="signup_head">
+         <img th:src="@{/images/paarsh.logo.png}" alt="logo" width="160" height="80">
+         
+    </header>
+<div class="container-fluid h-100">
+  <div class="row h-100">
+    <!-- Left Section -->
+    <div class="col-md-5 left-section">
+      <h4>Things you Can Do with<br> Paarsh Account</h4>
+      <ul>
+        <li>Post one Single Property for FREE</li>
+        <li>Set property alerts for your requirement</li>
+        <li>Get accessed by over 1 Lakh buyers</li>
+        <li>Showcase your property as Rental, PG or for Sale</li>
+        <li>Get instant queries over Phone, Email and SMS</li>
+        <li>Performance in search & Track responses & views online</li>
+        <li>Add detailed property information & multiple photos per listing</li>
+      </ul>
+    </div>
+
+    <!-- Right Section -->
+    <div class="col-md-7 right-section">
+      <div class="signup-card">
+        <h5 class="mb-3">Sign Up</h5>
+
+   <form action="#" th:action="@{/save}" th:object="${user}" method="post" id="login-form">
+        <!-- Radio Buttons -->
+        <div class="mb-3">
+          <label class="form-label d-block">I am</label>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" th:field="*{role}" type="radio" value="BUYER" id="buyer" required>
+            <label class="label form-check-label" for="buyer">Buyer/Owner/Tenant</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" th:field="*{role}" type="radio" value="AGENT" id="agent" required>
+            <label class="label form-check-label" for="agent">Agent</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" th:field="*{role}" type="radio"  value="BUILDER" id="builder" required>
+            <label class="label form-check-label" for="builder">Builder</label>
+          </div>
+        </div>
+
+        <!-- Name -->
+        <div class="mb-3">
+         <input type="hidden" th:field="*{id}" />
+          <input type="text"  th:field="*{name}" class="form-control" placeholder="Name" required>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <input type="email"  th:field="*{email}" class="form-control" placeholder="Email" required>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3 input-group">
+          <input type="password"  th:field="*{password}" class="form-control" placeholder="Password" id="Password" required >
+          <button class="btn btn-outline-secondary" 
+              type="button" 
+              onmouseover="showPassword()" 
+              onmouseout="hidePassword()">
+        Show
+      </button>
+        </div>
+
+        <!-- Mobile -->
+        <div class="mb-3 input-group">
+          <select class="form-select" style="max-width: 120px;">
+            <option value="+91" selected>IND +91</option>
+            <option value="+1">USA +1</option>
+            <option value="+44">UK +44</option>
+            <option value="+61">AUS +61</option>
+          </select>
+           <input class="form-control" th:field="*{mnum}" id="mob_no" placeholder="Mobile Number" required type="text" name="mnum" pattern="[0-9]{10}"
+			title="Please enter a 10-digit contact number" onblur="validateMobileNo()" oninput="removeError()" maxlength="10"/>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" id="terms" required>
+          <label class="form-check-label small" for="terms">
+            I agree to Paarsh <a href="#">T&C</a>, <a href="#">Privacy Policy</a>, & <a href="#">Cookie Policy</a>
+          </label>
+        </div>
+
+       
+          <div class="captcha-group">
+		    <div class="captcha-image-wrapper">
+		      <span id="captcha-text" class="captcha-image"></span>
+		    </div>
+		    <span class="captcha-refresh" id="refresh-captcha">&#x21BB;</span>
+		    <input type="text" id="captcha-input" class="captcha-input" placeholder="Enter CAPTCHA" required>
+  	    </div>
+
+       
+        <button class="btn btn-signup w-100">Sign Up</button>
+
+        
+        <p class="text-center mt-3 small">
+          Already registered? <a  th:href="@{'/login'}">Login Now</a>
+        </p>
+      </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-links">
+    <p id="copyright">© Paarsh</p>
+    <div class="footer-links1">
+        <a href="">Sitemap</a> | 
+        <a href="#">Terms & Conditions</a> | 
+        <a href="#">Privacy Policy</a> | 
+        <a href="">About Us</a>
+        
+    </div>
+            
+</div>
+
+ <script th:src="@{/js/signup.js}"></script>
+ 
+</body>
+</html>

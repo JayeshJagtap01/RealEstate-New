@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+      
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/line-awesome/1.3.0/line-awesome/css/line-awesome.min.css">
+	  <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+
+<style>
+.profile-card {
+    border-radius: 20px;
+    /* overflow: hidden; */
+    background: #ffffff;
+}
+
+/* LEFT SIDE */
+.profile-left {
+    background: linear-gradient(135deg, #1e3c72, #777);
+    color: white;
+    padding: 10px 20px;
+}
+
+.image-container {
+    display: flex;
+    justify-content: center;
+}
+
+.profile-image {
+    width: 180px;   /* increase size */
+    height: 180px;  /* same as width for perfect circle */
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;   /* thoda bold border */
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.35); /* thoda premium shadow */
+}
+
+.profile-left h4 {
+    margin-top: 15px;
+    font-weight: 600;
+}
+
+.designation {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* RIGHT SIDE */
+.profile-right {
+    padding: 20px;
+}
+
+.section-title {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* DETAILS GRID */
+.details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.detail-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.detail-box:hover {
+    background: #eef3ff;
+    transform: translateY(-3px);
+}
+
+.detail-box span {
+    font-size: 13px;
+    color: #555;
+    font-weight: bold;
+}
+
+.detail-box p {
+    margin: 5px 0 0;
+    font-weight: 500;
+}
+#editModal .modal-dialog, #passwordModal .modal-dialog {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+<!--=============== SIDEBAR ===============-->
+<div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+         <div class="sidebar__logo">
+            	-------
+               <!-- <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text"> -->
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-3-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link active-link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+      
+
+<main class="main container" id="main">
+
+<div class="profile-card shadow">
+
+    <div class="row g-0">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-4 profile-left text-center">
+
+            <div class="image-container">
+                <img th:src="${admin != null && admin.image != null} ? 'data:image/jpeg;base64,' + ${admin.image} : '/images/admin.png'"
+                     class="profile-image">
+            </div>
+
+            <h4 th:text="${admin != null ? admin.name : 'Admin'}">Admin Name</h4>
+            <p class="designation" th:text="${admin != null ? admin.designation : 'Manager'}">Designation</p>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-8 profile-right">
+
+            <h3 class="section-title">Profile Details</h3>
+
+            <div class="details-grid">
+
+                <div class="detail-box">
+                    <span>Email</span>
+                    <p th:text="${admin.email}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <span>Mobile</span>
+                    <p th:text="${admin.mnum}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <span>Designation</span>
+                    <p th:text="${admin.designation}"></p>
+                </div>
+
+                <div class="detail-box">
+                    <span>Role</span>
+                    <p>Admin</p>
+                </div>
+
+            </div>
+			<br>
+            <div class="#">
+                <button class="btn-save"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editModal">
+                    Edit Profile
+                </button>
+
+                <button class="btn-cancel"
+                        data-bs-toggle="modal"
+                        data-bs-target="#passwordModal">
+                    Change Password
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="modal fade" id="editModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Edit Profile</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<form action="/admin/updateprofile"
+method="post"
+enctype="multipart/form-data">
+
+<div class="modal-body">
+
+<!-- Name -->
+<input class="form-control mb-3"
+type="text"
+name="name"
+th:value="${admin.name}"
+placeholder="Enter Name"
+required>
+<br><br>
+<!-- Mobile -->
+<input class="form-control mb-3"
+type="text"
+name="mobile"
+th:value="${admin.mnum}"
+placeholder="Enter Mobile"
+required>
+<br><br>
+<!-- Image Upload -->
+<label class="form-label">Profile Image</label>
+
+<input class="form-control"
+type="file"
+name="image"
+id="imageUpload"
+accept="image/*"
+onchange="previewImage(event)">
+<br><br>
+<div class="text-center mt-3">
+
+<img id="profilePreview"
+th:src="${admin.image != null} ? 'data:image/jpeg;base64,' + ${admin.image} : '/images/admin.png'">
+
+</div>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-save" type="submit">
+Update
+</button>
+
+<button class="btn-cancel" data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CHANGE PASSWORD MODAL -->
+
+<!-- Change Password Modal -->
+
+<div class="modal fade" id="passwordModal">
+
+<div class="modal-dialog modal-dialog-centered">
+
+<div class="modal-content password-modal">
+
+<div class="modal-header">
+
+<h5>Change Password</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal"></button>
+
+</div>
+
+<form action="/admin/changepassword" method="post">
+
+<div class="modal-body">
+
+<label class="form-label">New Password</label>
+
+<input class="form-control"
+type="password"
+name="password"
+placeholder="Enter New Password"
+required>
+
+</div>
+
+<div class="modal-footer">
+
+<button class="btn-save"
+type="submit">
+Update Password
+</button>
+
+<button class="btn-cancel"
+data-bs-dismiss="modal">
+Cancel
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function previewImage(event){
+
+	const reader = new FileReader();
+
+	reader.onload = function(){
+
+	document.getElementById("profilePreview").src = reader.result;
+
+	}
+
+	reader.readAsDataURL(event.target.files[0]);
+
+	}
+
+</script>
+ <script th:src="@{/assets/js/main.js}"></script>
+</body>
+</html>

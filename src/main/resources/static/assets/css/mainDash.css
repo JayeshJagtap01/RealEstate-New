@@ -1,0 +1,319 @@
+@charset "UTF-8";
+
+/* =========================
+   COMMON BOX STYLE
+========================= */
+
+.data-box,
+.analytics-box,
+.project-box{
+border:1px solid #000080;
+background:#ffffff;
+border-radius:12px;
+padding:20px;
+box-shadow:0 4px 10px rgba(0,0,0,0.05);
+
+}
+
+/* =========================
+   DASHBOARD DATA GRID
+========================= */
+
+.dashboard-data-grid{
+
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+margin-top:30px;
+
+}
+
+.data-header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:15px;
+
+}
+
+.data-header h3{
+
+font-size:16px;
+font-weight:600;
+
+}
+
+.view-link{
+
+font-size:13px;
+color:#000080;
+text-decoration:none;
+
+}
+
+/* =========================
+   TABLE STYLE
+========================= */
+
+.dashboard-table,
+.analytics-table,
+.project-table{
+
+width:100%;
+border-collapse:collapse;
+
+}
+
+.dashboard-table th,
+.analytics-table th,
+.project-table th{
+
+text-align:left;
+font-size:13px;
+padding:10px;
+color:#fff;
+background:#000080;
+
+}
+
+.dashboard-table thead th{
+	border-top-right-radius: 5px;
+border-top-left-radius: 5px;
+}
+
+.dashboard-table td,
+.analytics-table td,
+.project-table td{
+
+padding:10px;
+font-size:14px;
+border-bottom:1px solid #eee;
+
+}
+
+/* =========================
+   STATUS TAG
+========================= */
+
+.status{
+
+padding:4px 10px;
+border-radius:6px;
+font-size:12px;
+font-weight:500;
+
+}
+
+.approved{
+
+background:#d1fae5;
+color:#047857;
+
+}
+
+.pending{
+
+background:#fef3c7;
+color:#92400e;
+
+}
+
+.rejected{
+
+background:#fee2e2;
+color:#b91c1c;
+
+}
+
+.recent .status{
+background:white;
+}
+
+/* =========================
+   PROPERTY ANALYTICS
+========================= */
+
+.analytics-row{
+
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+margin-top:30px;
+
+}
+
+.analytics-header{
+
+margin-bottom:15px;
+
+}
+
+.analytics-header h3{
+
+font-size:16px;
+font-weight:600;
+
+}
+
+.chart-wrapper{
+
+height:260px;
+
+}
+
+/* =========================
+   PROJECT ANALYTICS
+========================= */
+
+.project-analytics-row{
+
+display:grid;
+grid-template-columns:1fr 2fr;
+gap:25px;
+margin-top:30px;
+
+}
+
+.project-header{
+
+margin-bottom:15px;
+
+}
+
+.project-header h3{
+
+font-size:16px;
+font-weight:600;
+
+}
+
+.project-chart-wrapper{
+
+height:260px;
+
+}
+
+/* =========================
+   TABLET VIEW (1024px)
+========================= */
+
+@media (max-width:1024px){
+
+.dashboard-data-grid{
+
+grid-template-columns:1fr 1fr;
+gap:20px;
+
+}
+
+.analytics-row{
+
+grid-template-columns:1fr;
+
+}
+
+.project-analytics-row{
+
+grid-template-columns:1fr;
+
+}
+
+.chart-wrapper,
+.project-chart-wrapper{
+
+height:240px;
+
+}
+
+}
+
+/* =========================
+   MOBILE VIEW (768px)
+========================= */
+
+@media (max-width:768px){
+
+.dashboard-data-grid{
+
+grid-template-columns:1fr;
+gap:18px;
+
+}
+
+.analytics-row,
+.project-analytics-row{
+
+grid-template-columns:1fr;
+
+}
+
+.data-box,
+.analytics-box,
+.project-box{
+
+padding:16px;
+
+}
+
+.dashboard-table th,
+.dashboard-table td,
+.analytics-table th,
+.analytics-table td,
+.project-table th,
+.project-table td{
+
+font-size:13px;
+padding:8px;
+
+}
+
+.chart-wrapper,
+.project-chart-wrapper{
+
+height:220px;
+
+}
+
+}
+
+/* =========================
+   SMALL MOBILE (480px)
+========================= */
+
+@media (max-width:480px){
+
+.data-header h3,
+.analytics-header h3,
+.project-header h3{
+
+font-size:14px;
+
+}
+
+.view-link{
+
+font-size:12px;
+
+}
+
+.dashboard-table th,
+.dashboard-table td,
+.analytics-table th,
+.analytics-table td,
+.project-table th,
+.project-table td{
+
+font-size:12px;
+padding:6px;
+
+}
+
+.chart-wrapper,
+.project-chart-wrapper{
+
+height:200px;
+
+}
+
+}

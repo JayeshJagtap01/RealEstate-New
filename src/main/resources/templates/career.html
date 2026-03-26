@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+	  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Careers at Paarsh</title>
+    <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+	
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Layout */
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-content {
+            flex: 1;
+        }
+
+        /* Hero Section (MagicBricks-like) */
+        .career-hero {
+            background: linear-gradient(135deg, #d8232a, #ef0505);
+            color: #fff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .career-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .career-hero p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        /* Container */
+        .career-container {
+            max-width: 1200px;
+            margin: 40px auto 60px;
+            padding: 0 20px;
+        }
+
+        /* Filters */
+        .career-filters {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .career-filters select {
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            width: 100%;
+        }
+
+        /* Job Card */
+        .job-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .job-meta {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 12px;
+        }
+
+        .job-desc {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .apply-btn {
+            background: #ef0505;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .apply-btn:hover {
+            background: #b71c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+        <!-- HERO -->
+        <section class="career-hero">
+            <h1>Careers at Paarsh</h1>
+            <p>Build products that transform the way India buys & sells property</p>
+        </section>
+
+        <!-- CONTENT -->
+        <div class="career-container">
+
+            <!-- Filters (MagicBricks style) -->
+            <div class="career-filters row g-3">
+                <div class="col-md-4">
+                    <select>
+                        <option>All Departments</option>
+                        <option>Engineering</option>
+                        <option>Product</option>
+                        <option>Sales</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select>
+                        <option>All Locations</option>
+                        <option>Bangalore</option>
+                        <option>Mumbai</option>
+                        <option>Delhi</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select>
+                        <option>All Experience Levels</option>
+                        <option>0–2 Years</option>
+                        <option>3–5 Years</option>
+                        <option>5+ Years</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- JOB LIST -->
+            <div class="job-card">
+                <div class="job-title">Software Engineer</div>
+                <div class="job-meta">Engineering · Bangalore · Full Time</div>
+                <div class="job-desc">
+                    Build scalable, high-performance real estate platforms using modern
+                    backend and frontend technologies.
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+
+            <div class="job-card">
+                <div class="job-title">Product Manager</div>
+                <div class="job-meta">Product · Mumbai · Full Time</div>
+                <div class="job-desc">
+                    Own the product roadmap and deliver features that delight millions
+                    of property seekers.
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+
+            <div class="job-card">
+                <div class="job-title">Sales Executive</div>
+                <div class="job-meta">Sales · Delhi · Full Time</div>
+                <div class="job-desc">
+                    Work with developers and property owners to grow Paarsh’s presence
+                    across key markets.
+                </div>
+                <button class="apply-btn">Apply</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <div th:replace="~{footer :: mainFooter}"></div>
+
+</div>
+
+</body>
+</html>

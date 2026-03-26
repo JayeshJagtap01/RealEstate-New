@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTP Verification</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+<header class="signup_head">
+  <img th:src="@{/images/paarsh.logo.png}" alt="logo" width="160" height="80">
+</header>
+
+<div class="container-fluid h-100">
+  <div class="row h-100">
+
+    <!-- LEFT -->
+    <div class="col-md-5 left-section">
+      <h4>Things you Can Do with<br> Paarsh Account</h4>
+      <ul>
+        <li>Post one Single Property for FREE</li>
+        <li>Set property alerts for your requirement</li>
+        <li>Get accessed by over 1 Lakh buyers</li>
+        <li>Showcase your property as Rental, PG or for Sale</li>
+        <li>Get instant queries over Phone, Email and SMS</li>
+        <li>Performance in search & Track responses & views online</li>
+        <li>Add detailed property information & multiple photos per listing</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-md-7 right-section">
+      <div class="signup-card">
+
+        <h5 class="mb-3">Verify OTP</h5>
+
+        <p class="text-muted mb-3">
+          Enter the OTP sent to your registered email.
+        </p>
+
+        <form th:action="@{/verify-otp}" method="post">
+
+          <div class="mb-3">
+            <input type="text" name="otp" class="form-control"
+                   placeholder="Enter OTP" maxlength="6" required>
+          </div>
+
+          <!-- success -->
+          <p class="text-success" th:if="${message}" th:text="${message}"></p>
+
+          <!-- error -->
+          <p class="text-danger" th:if="${error}" th:text="${error}"></p>
+
+          <button class="btn btn-signup w-100">Verify OTP</button>
+
+          <p class="forget-password mt-3 text-center">
+            <a th:href="@{/resend-otp}">Resend OTP</a>
+          </p>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+<input type="hidden" id="swalMessage" th:value="${message}">
+<input type="hidden" id="swalError" th:value="${error}">
+
+<script>
+  const msg = document.getElementById("swalMessage").value;
+  const err = document.getElementById("swalError").value;
+
+  if (msg) {
+    Swal.fire({
+      icon: 'success',
+      title: 'OTP Sent Sucessfully',
+      text: msg,
+      confirmButtonText: 'OK'
+    });
+  }
+
+  if (err) {
+    Swal.fire({
+      icon: 'error',
+      title: 'Somthing went wrong',
+      text: err,
+      confirmButtonText: 'OK'
+    });
+  }
+</script>
+
+
+
+
+
+
+<div class="footer-links">
+  <p>© Paarsh</p>
+  <div class="footer-links1">
+    <a href="#">Sitemap</a> |
+    <a href="#">Terms & Conditions</a> |
+    <a href="#">Privacy Policy</a> |
+    <a href="#">About Us</a>
+  </div>
+</div>
+
+</body>
+</html>

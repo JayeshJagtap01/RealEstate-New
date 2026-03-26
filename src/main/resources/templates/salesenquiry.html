@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sales Enquiry | Paarsh</title>
+    
+    
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+    
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        .enquiry-wrapper {
+            max-width: 900px;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+
+        .enquiry-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .enquiry-subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-control, .form-select {
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .submit-btn {
+            background: rgb(239, 5, 5);
+            color: #fff;
+            padding: 14px;
+            margin-top: 10px;
+           
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            
+                		display:flex;
+   		 	align-items:center;
+    		justify-content:center;
+            
+        }
+
+        .submit-btn:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+<div class="enquiry-wrapper">
+
+    <div class="enquiry-title">Sales Enquiry</div>
+    <div class="enquiry-subtitle">
+        Looking to buy, sell or invest in property?  
+        Share your details and our Paarsh sales expert will contact you.
+    </div>
+
+    <form>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="Full Name" required>
+            </div>
+
+            <div class="col-md-6">
+                <input type="email" class="form-control" placeholder="Email Address" required>
+            </div>
+
+            <div class="col-md-6">
+                <input type="tel" class="form-control" placeholder="Mobile Number" required>
+            </div>
+
+            <div class="col-md-6">
+                <input type="text" class="form-control" placeholder="City" required>
+            </div>
+
+            <div class="col-md-6">
+                <select class="form-select">
+                    <option selected>Property Type</option>
+                    <option>Flat / Apartment</option>
+                    <option>Villa</option>
+                    <option>Plot</option>
+                    <option>Commercial</option>
+                </select>
+            </div>
+
+            <div class="col-md-6">
+                <select class="form-select">
+                    <option selected>Purpose</option>
+                    <option>Buy</option>
+                    <option>Sell</option>
+                    <option>Invest</option>
+                </select>
+            </div>
+
+            <div class="col-12">
+                <textarea class="form-control" rows="4" placeholder="Your message (optional)"></textarea>
+            </div>
+
+            <div class="col-12 mt-3">
+                <button type="submit" class="submit-btn">
+                    Submit Enquiry
+                </button>
+            </div>
+        </div>
+
+    </form>
+</div>
+
+<!--Footer-->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+</body>
+</html>

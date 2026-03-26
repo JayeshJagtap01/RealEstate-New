@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home Interiors | Paarsh</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/footer.css}">
+
+  <style>
+    :root{
+      --red:#e30000;
+      --bg:#f5f7fa;
+      --beige:#f4e9d6;
+      --ink:#111827;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --radius:18px;
+      --accent:#b6845f;
+    }
+    body{ margin:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--bg); }
+
+    /* Common */
+    .container-wide{ max-width:1200px; margin:0 auto; padding:0 16px; }
+    .section{ padding:56px 0; }
+    .title{ text-align:center; margin-bottom:18px; }
+    .title h2{ margin:0; font-weight:500; font-size:24px; color:var(--ink); }
+    .title p{ margin:10px 0 0; color:var(--muted); font-weight:650; }
+
+    /* Top banner */
+    .top-banner{
+      position:relative;
+      min-height:520px;
+      display:flex;
+      align-items:stretch;
+      background-position:center;
+      background-size:cover;
+      background-repeat:no-repeat;
+    }
+    .top-banner::before{ content:""; position:absolute; inset:0; background:rgba(0,0,0,0.36); }
+    .top-banner-inner{
+      position:relative;
+      width:100%;
+      display:grid;
+      grid-template-columns:1.15fr 0.85fr;
+      gap:24px;
+      padding:42px 0;
+      align-items:center;
+    }
+    .top-banner-left{ color:#fff; }
+    .top-banner-left .kicker{ font-size:18px; font-weight:750; opacity:.95; margin:0 0 12px; }
+    .top-banner-left h1{ margin:0 0 10px; font-size:56px; line-height:1.02; font-weight:950; }
+    .top-banner-left .accent{ color:#ffd27a; font-weight:950; }
+
+    .points{ margin-top:16px; display:flex; gap:18px; flex-wrap:wrap; font-weight:800; }
+    .points span{ display:flex; align-items:center; gap:8px; }
+    .check{
+      width:20px; height:20px; border-radius:50%;
+      display:grid; place-items:center;
+      background:rgba(255,255,255,0.18);
+      border:1px solid rgba(255,255,255,0.28);
+    }
+
+    .lead-card{
+      background:#fff; border-radius:18px; padding:18px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.18);
+    }
+    .lead-card h4{ margin:2px 0 14px; font-weight:900; color:var(--ink); }
+    .lead-card .form-control, .lead-card .form-select{ height:44px; border-radius:12px; }
+    .lead-card .btn{ height:44px; border-radius:12px; font-weight:900; }
+
+    @media(max-width:992px){
+      .top-banner-inner{ grid-template-columns:1fr; padding:28px 0; }
+      .top-banner-left h1{ font-size:42px; }
+    }
+
+    .ticker{
+  background:var(--beige);
+  border-top:1px solid rgba(0,0,0,0.06);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+}
+
+.ticker-slider{
+  overflow:hidden;
+  position:relative;
+}
+
+.ticker-track{
+  display:flex;
+  gap:34px;
+  white-space:nowrap;
+  padding:12px 0;
+  font-weight:900;
+  color:#3b3b3b;
+
+  width:max-content;
+  animation: tickerLoop 18s linear infinite;
+}
+
+.ticker-slider:hover .ticker-track{
+  animation-play-state: paused;
+}
+
+.dot{ opacity:.55; }
+
+@keyframes tickerLoop{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+
+    /* Benefits */
+    .benefits{ background:#fff; }
+    .benefit-grid{
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:18px;
+      text-align:center;
+      margin-top:18px;
+      font-size:32px;
+    }
+    .benefit{ padding:12px 10px; }
+    .benefit-icon{
+      width:72px; height:72px; border-radius:16px;
+      border:1px solid rgba(183,120,85,0.75);
+      display:grid; place-items:center;
+      margin:0 auto 10px; color:#b77855;
+    }
+    .benefit .label{
+      font-weight:500; color:#2d3748;
+      font-size:20px; line-height:1.2;
+    }
+    @media(max-width:902px){ .benefit-grid{ grid-template-columns:repeat(2,1fr); } }
+
+    /* Services */
+    .services{
+      background-color:--beige;
+      padding:70px 0;
+    }
+    .main-heading h2{
+      font-size:30px;
+      font-weight:600;
+      color:#1f2937;
+      max-width:850px;
+      margin:auto;
+      line-height:1.3;
+    }
+    .main-heading p{
+      font-size:15px;
+      color:#6b7280;
+      margin-top:8px;
+    }
+    .main-heading h2::after{
+      content:"";
+      display:block;
+      width:90px;
+      height:4px;
+      background:var(--accent);
+      margin:14px auto 0;
+      border-radius:10px;
+    }
+
+    .service-grid{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+      margin-top:25px;
+      justify-items:center;
+    }
+    .service-card{
+     width:100%;
+	  max-width:260px;
+	  background:#fff;
+	  border:1px solid rgba(0,0,0,0.10);
+	  border-radius:999px;
+	  padding:12px 14px;
+	  font-size:14px;
+	  font-weight:600;
+	  color:#111827;
+	  text-decoration:none;
+	  box-shadow:0 8px 18px rgba(0,0,0,0.06);
+	  transition:.2s;
+	
+	  /* ✅ center everything */
+	  display:flex;
+	  align-items:center;
+	  justify-content:center;
+	  text-align:center;
+ }
+    .service-card:hover{ transform:translateY(-3px); box-shadow:0 14px 26px rgba(0,0,0,0.10); }
+    .service-card .arrow{ font-weight:900; color:#6b7280; margin-left:12px; }
+
+    /* ✅ Active highlight (selected service) */
+    .active-service{
+      background:var(--accent) !important;
+      color:#fff !important;
+      border-color:transparent !important;
+      box-shadow:0 14px 28px rgba(0,0,0,0.18);
+      transform:scale(1.03);
+    }
+    .active-service .arrow{ color:#fff !important; }
+
+    @media(max-width:992px){
+      .service-grid{ grid-template-columns:repeat(2, 1fr); }
+      .service-card{ max-width:320px; }
+    }
+    @media(max-width:576px){
+      .service-grid{ grid-template-columns:1fr; }
+      .service-card{ max-width:360px; }
+    }
+
+    /* Service preview */
+    .service-preview{
+      background:#fff;
+      padding:52px 0 22px; /* bottom reduced */
+      border-top:1px solid rgba(0,0,0,0.06);
+      border-bottom:1px solid rgba(0,0,0,0.06);
+    }
+
+    /* ✅ Center title (middle feel) */
+    .service-title{
+      text-align:center;
+      margin:0 0 26px;
+    }
+    .service-title h2{
+      font-size:36px;
+      font-weight:850;
+      color:#1f2937;
+      display:inline-block;
+      position:relative;
+      margin:0;
+    }
+    .service-title h2::after{
+      content:"";
+      display:block;
+      width:74px;
+      height:4px;
+      background:var(--accent);
+      margin:12px auto 0;
+      border-radius:10px;
+    }
+
+    .preview-card{
+      border-radius:24px;
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,0.08);
+      box-shadow:0 18px 40px rgba(0,0,0,0.10);
+      background:#fff;
+    }
+    .preview-img{
+      width:100%;
+      height:420px;
+      object-fit:cover;
+      display:block;
+    }
+    .preview-meta{
+      padding:16px 18px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .preview-meta h3{
+      margin:0;
+      font-size:18px;
+      font-weight:900;
+      color:var(--ink);
+    }
+    .preview-meta p{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-weight:650;
+      font-size:13px;
+    }
+    @media(max-width:992px){
+      .preview-img{ height:280px; }
+      .preview-meta{ flex-direction:column; align-items:flex-start; }
+      .service-title h2{ font-size:28px; }
+    }
+
+    /* ✅ Smaller gap between preview and MagicAI */
+    .between-preview-ai{ padding:0px 0; background:var(--bg); }
+
+    /* MagicAI */
+    .ai-section{ background:var(--beige); padding:90px 0; } /* a bit less top, still big */
+    .ai-box{
+      background:rgba(255,255,255,0.82);
+      border-radius:30px;
+      padding:40px;
+      border:1px solid rgba(0,0,0,0.06);
+      box-shadow:0 18px 44px rgba(0,0,0,0.08);
+      min-height:420px;
+      max-width:1020px;  /* reduced width as per your earlier request */
+      margin:0 auto;
+    }
+    .ai-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+      align-items:center;
+    }
+    .ai-grid h3{ margin:0 0 10px; font-weight:950; font-size:28px; }
+    .ai-grid p{ margin:0; color:var(--muted); font-weight:650; font-size:15px; }
+
+    .ai-steps{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:18px;
+    }
+    .ai-step{
+      background:#fff;
+      border-radius:20px;
+      padding:20px;
+      border:1px solid rgba(0,0,0,0.08);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-weight:800;
+      min-height:84px;
+    }
+    .ai-step img{ width:150px; height:150px; object-fit:contain; }
+    @media(max-width:992px){
+      .ai-grid{ grid-template-columns:1fr; }
+      .ai-box{ max-width:100%; }
+    }
+
+   .slider{
+  overflow:hidden;       /* scroll bar remove */
+  position:relative;
+}
+
+.slider-track{
+  display:flex;
+  gap:14px;
+  width:max-content;
+  animation: transformLoop 45s linear infinite;
+}
+
+.slider:hover .slider-track{
+  animation-play-state: paused; /* premium */
+}
+
+/* slides same as your design */
+.slide{
+  min-width:340px;
+  height:420px;
+  border-radius:22px;
+  overflow:hidden;
+  border:1px solid rgba(0,0,0,0.08);
+  position:relative;
+}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+@keyframes transformLoop{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+@media(max-width:576px){
+  .slide{ min-width:280px; height:360px; }
+  .slider-track{ animation-duration: 35s; }
+}
+
+
+
+    /* Steps */
+    .process{ background:var(--beige); }
+    .step-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+    .step-card{
+      background:#fff;
+   
+      border-radius:22px;
+      border:1px solid rgba(0,0,0,0.08);
+      padding:18px;
+      box-shadow:0 10px 22px rgba(0,0,0,0.06);
+    }
+    .step-card img{ width:100%; height:160px; object-fit:contain; display:block;  background: transparent;}
+    .step-card h5{ margin:12px 0 6px; font-weight:950; }
+    .step-card p{ margin:0; color:var(--muted); font-weight:650; }
+    @media(max-width:992px){ .step-grid{ grid-template-columns:1fr; } }
+
+   /* Brands */
+.brands{ background:#fff; }
+
+.brand-slider{
+  overflow:hidden;
+  position:relative;
+  padding:14px 0;
+}
+
+.brand-track{
+  display:flex;
+  gap:24px;
+  align-items:center;
+  width:max-content;
+  animation: brandLoop 22s linear infinite;
+}
+
+.brand-slider:hover .brand-track{
+  animation-play-state: paused;
+}
+
+.brand{
+  width:220px;
+  height:100px;
+  border-radius:18px;
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  box-shadow:0 10px 22px rgba(0,0,0,0.05);
+}
+
+.brand img{
+  max-width:170px;
+  max-height:150px;
+  object-fit:contain;
+}
+
+@keyframes brandLoop{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+.brand img{ mix-blend-mode:multiply; }
+
+
+    /* Experience */
+    .experience{ background:var(--beige); }
+    .experience-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr); 
+      gap:14px;
+      margin-top:18px;
+    }
+    .experience-card{
+      background:#fff;
+      border-radius:22px;
+      border:1px solid rgba(0,0,0,0.08);
+      padding:18px;
+      box-shadow:0 10px 22px rgba(0,0,0,0.06);
+    }
+    .experience-card img{ width:100%; height:160px; object-fit:contain; display:block; }
+    .experience-card h5{ margin:12px 0 6px; font-weight:950; }
+    .experience-card p{ margin:0; color:var(--muted); font-weight:650; }
+    @media(max-width:992px){ .experience-grid{ grid-template-columns:1fr; } }
+
+    .faq{
+  background:#fff;
+  padding:70px 0;
+}
+
+.faq .title h2{
+  font-size:28px;
+  font-weight:800;
+}
+
+.faq-wrap{
+  max-width:900px;
+  margin:22px auto 0;
+}
+
+.faq .accordion-item{
+  border:0;
+  background:transparent;
+  margin-bottom:12px;
+}
+
+.faq .accordion-button{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.10);
+  border-radius:16px !important;
+  padding:16px 18px;
+  font-weight:800;
+  color:#111827;
+  box-shadow:0 8px 18px rgba(0,0,0,0.05);
+}
+
+.faq .accordion-button:focus{
+  box-shadow:0 0 0 4px rgba(182,132,95,0.18);
+  border-color: rgba(182,132,95,0.55);
+}
+
+.faq .accordion-button:not(.collapsed){
+  background:#fff7ee;
+  border-color: rgba(182,132,95,0.55);
+  color:#111827;
+}
+
+.faq .accordion-body{
+  background:#fff;
+  border:1px solid rgba(0,0,0,0.08);
+  border-top:0;
+  border-radius:0 0 16px 16px;
+  padding:16px 18px;
+  color:#4b5563;
+  font-weight:650;
+  line-height:1.6;
+}
+
+.faq .accordion-collapse{
+  margin-top:-10px; /* makes it look attached */
+}
+.faq-cta{
+  text-align:center;
+  margin-top:34px;
+  padding:34px 18px;
+  border-radius:22px;
+  background:#fff7ee;
+  border:1px solid rgba(182,132,95,0.35);
+}
+
+.faq-cta h3{
+  font-size:22px;
+  font-weight:900;
+  margin:0 0 6px;
+  color:#111827;
+}
+
+.faq-cta p{
+  color:#6b7280;
+  margin:0 0 16px;
+  font-weight:600;
+}
+
+.cta-btn{
+  display:inline-block;
+  background:#dc3545;
+  color:white;
+  padding:12px 22px;
+  border-radius:12px;
+  font-weight:900;
+  text-decoration:none;
+  transition:.25s;
+}
+
+.cta-btn:hover{
+  background:#bb2d3b;
+  
+  transform:translateY(-2px);
+}
+
+
+  </style>
+</head>
+
+<body>
+
+<!-- ============ TOP BANNER ============ -->
+<section class="top-banner"
+         th:style="|background-image:url('@{/images/Hero section.jpeg}');|">
+  <div class="container-wide top-banner-inner">
+
+    <div class="top-banner-left">
+      <p class="kicker">Transform Your Home Hassle-Free</p>
+      <h1>Home Interiors<br><span class="accent">with Paarsh</span></h1>
+
+      <div class="points">
+        <span><span class="check">✓</span> Trusted Quality</span>
+        <span><span class="check">✓</span> Transparent Price</span>
+        <span><span class="check">✓</span> Timely Delivery</span>
+      </div>
+    </div>
+
+    <div class="lead-card">
+      <h4>Begin your dream space</h4>
+
+      <div class="mb-3">
+        <input class="form-control" placeholder="Full Name *">
+      </div>
+
+      <div class="mb-3">
+        <input class="form-control" placeholder="Mobile Number *">
+      </div>
+
+      <div class="mb-3">
+        <select class="form-select">
+          <option selected>City *</option>
+          <option>Pune</option><option>Mumbai</option><option>Bangalore</option><option>Delhi</option>
+        </select>
+      </div>
+
+      <button class="btn btn-danger w-100">Get Free Consultation</button>
+      <div class="mt-2" style="font-size:12px;color:#6b7280;font-weight:650;">
+        By submitting, you agree to be contacted by our team.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<section class="ticker">
+  <div class="container-wide">
+    <div class="ticker-slider">
+      <div class="ticker-track">
+
+        <!-- SET 1 -->
+        <span>Material Quality</span><span class="dot">•</span>
+        <span>Transparent Pricing</span><span class="dot">•</span>
+        <span>3D Visualization Available</span><span class="dot">•</span>
+        <span>Bespoke Interior Designs</span><span class="dot">•</span>
+
+        <!-- SET 2 (duplicate of set 1) -->
+        <span>Material Quality</span><span class="dot">•</span>
+        <span>Transparent Pricing</span><span class="dot">•</span>
+        <span>3D Visualization Available</span><span class="dot">•</span>
+        <span>Bespoke Interior Designs</span><span class="dot">•</span>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ BENEFITS ============ -->
+<section class="section benefits">
+  <div class="container-wide">
+    <div class="benefit-grid">
+      <div class="benefit">
+        <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="label">10 Years Warranty</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <div class="label">Transparent Pricing</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><i class="fa-solid fa-award"></i></div>
+        <div class="label">Quality & Finish</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><i class="fa-solid fa-headset"></i></div>
+        <div class="label">Dedicated RM</div>
+      </div>
+      <div class="benefit">
+        <div class="benefit-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+        <div class="label">Quality Checks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="services" id="services">
+  <div class="container-wide">
+
+    <div class="title main-heading">
+      <h2>We Don’t Just Design Homes. We Shape the Way You Live.</h2>
+      <p>Browse real home makeovers that blend comfort, practicality, and positive vibes — designed with heart and purpose.</p>
+    </div>
+
+    <div class="title" style="margin-top:18px;">
+      <h2>Explore Our Interior Services</h2>
+    </div>
+
+    <div class="service-grid">
+      <!-- 4 services show preview block + highlight active -->
+      <a class="service-card"
+         th:href="@{/home-interiors(service='modular-kitchen')} + '#service-preview'"
+         th:classappend="${param.service != null and param.service[0] == 'modular-kitchen'} ? ' active-service' : ''">
+        Modular Kitchen 
+      </a>
+
+      <a class="service-card"
+         th:href="@{/home-interiors(service='wardrobe-design')} + '#service-preview'"
+         th:classappend="${param.service != null and param.service[0] == 'wardrobe-design'} ? ' active-service' : ''">
+        Wardrobe Design 
+      </a>
+
+      <a class="service-card"
+         th:href="@{/home-interiors(service='full-home-design')} + '#service-preview'"
+         th:classappend="${param.service != null and param.service[0] == 'full-home-design'} ? ' active-service' : ''">
+        Full Home Design 
+      </a>
+
+      <a class="service-card"
+         th:href="@{/home-interiors(service='renovation')} + '#service-preview'"
+         th:classappend="${param.service != null and param.service[0] == 'renovation'} ? ' active-service' : ''">
+        Renovation 
+      </a>
+
+      <!-- others keep as separate pages -->
+     <a class="service-card"
+   th:href="@{/home-interiors(service='design-gallery')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'design-gallery'} ? ' active-service' : ''">
+  Design Gallery
+</a>
+
+     <a class="service-card"
+   th:href="@{/home-interiors(service='room-ideas')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'room-ideas'} ? ' active-service' : ''">
+  Room Ideas
+</a>
+
+      <a class="service-card"
+   th:href="@{/home-interiors(service='style-guide')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'style-guide'} ? ' active-service' : ''">
+ Style Guide
+</a>
+      
+      <a class="service-card"
+   th:href="@{/home-interiors(service='cost-calculator')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'cost-guide'} ? ' active-service' : ''">
+ Cost Calculator
+</a>
+
+
+     <a class="service-card"
+   th:href="@{/home-interiors(service='free-consultation')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'free-consultation'} ? ' active-service' : ''">
+  Free Consultation
+</a>
+     
+<a class="service-card"
+   th:href="@{/home-interiors(service='get-quote')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'get-quote'} ? ' active-service' : ''">
+  Get Quote
+</a>
+
+      <a class="service-card"
+   th:href="@{/home-interiors(service='design-package')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'design-package'} ? ' active-service' : ''">
+  Design Package
+</a>
+      
+     <a class="service-card"
+   th:href="@{/home-interiors(service='partner-with-us')} + '#service-preview'"
+   th:classappend="${param.service != null and param.service[0] == 'partner-with-us'} ? ' active-service' : ''">
+  Partner with Us
+</a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ SERVICE PREVIEW (only for 4 services) ============ -->
+<section class="service-preview" id="service-preview" th:if="${param.service}">
+
+  <div class="container-wide" th:switch="${param.service[0]}">
+
+    <!-- Modular Kitchen -->
+    <div th:case="'modular-kitchen'">
+      <div class="service-title"><h2>Modular Kitchen</h2></div>
+      <div class="preview-card">
+        <img class="preview-img" th:src="@{/images/Modular Kitchen.jpeg}" alt="Modular Kitchen">
+        <div class="preview-meta">
+          <div>
+            <h3>Modular Kitchen</h3>
+            <p>Photo preview (for now).</p>
+          </div>
+          <a class="btn btn-danger" style="border-radius:12px;font-weight:900;"
+             th:href="@{/home-interiors/free-consultation}">Get Free Consultation</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wardrobe Design -->
+    <div th:case="'wardrobe-design'">
+      <div class="service-title"><h2>Wardrobe Design</h2></div>
+      <div class="preview-card">
+        <img class="preview-img" th:src="@{/images/Wadrobe design.jpeg}" alt="Wardrobe Design">
+        <div class="preview-meta">
+          <div>
+            <h3>Wardrobe Design</h3>
+            <p>Photo preview (for now).</p>
+          </div>
+          <a class="btn btn-danger" style="border-radius:12px;font-weight:900;"
+             th:href="@{/home-interiors/free-consultation}">Get Free Consultation</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full Home Design -->
+    <div th:case="'full-home-design'">
+      <div class="service-title"><h2>Full Home Design</h2></div>
+      <div class="preview-card">
+        <img class="preview-img" th:src="@{/images/full home design.jpeg}" alt="Full Home Design">
+        <div class="preview-meta">
+          <div>
+            <h3>Full Home Design</h3>
+            <p>Photo preview (for now).</p>
+          </div>
+          <a class="btn btn-danger" style="border-radius:12px;font-weight:900;"
+             th:href="@{/home-interiors/free-consultation}">Get Free Consultation</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Renovation -->
+    <div th:case="'renovation'">
+      <div class="service-title"><h2>Renovation</h2></div>
+      <div class="preview-card">
+        <img class="preview-img" th:src="@{/images/indo.jpeg}" alt="Renovation">
+        <div class="preview-meta">
+          <div>
+            <h3>Renovation</h3>
+            <p>Photo preview (for now).</p>
+          </div>
+          <a class="btn btn-danger" style="border-radius:12px;font-weight:900;"
+             th:href="@{/home-interiors/free-consultation}">Get Free Consultation</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Design Gallery -->
+<div th:case="'design-gallery'">
+  <div class="service-title"><h2>Design Gallery</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);">
+        <img style="width:100%;height:220px;object-fit:cover;display:block;" th:src="@{/images/Transform1.jfif}" alt="">
+      </div>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);">
+        <img style="width:100%;height:220px;object-fit:cover;display:block;" th:src="@{/images/Transform2.jfif}" alt="">
+      </div>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,0.08);">
+        <img style="width:100%;height:220px;object-fit:cover;display:block;" th:src="@{/images/Transform6.jfif}" alt="">
+      </div>
+    </div>
+
+    <div style="margin-top:16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0;font-size:18px;font-weight:900;">Curated Designs</h3>
+        <p style="margin:6px 0 0;color:var(--muted);font-weight:650;font-size:13px;">Static preview for now — more gallery coming soon.</p>
+      </div>
+      <a class="btn btn-danger" style="border-radius:12px;font-weight:900;" th:href="@{/home-interiors(service='free-consultation')} + '#service-preview'">
+        Get Free Consultation
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Room Ideas -->
+<div th:case="'room-ideas'">
+  <div class="service-title"><h2>Room Ideas</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Living Room</div>
+        <div style="color:var(--muted);font-weight:650;margin-top:6px;font-size:13px;">TV unit + storage + warm lighting tips.</div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Bedroom</div>
+        <div style="color:var(--muted);font-weight:650;margin-top:6px;font-size:13px;">Cozy palette + wardrobe placement ideas.</div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Kitchen</div>
+        <div style="color:var(--muted);font-weight:650;margin-top:6px;font-size:13px;">Corner units + tall pantry + drawers.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px;text-align:center;">
+      <a class="btn btn-danger" style="border-radius:12px;font-weight:900;" th:href="@{/home-interiors(service='free-consultation')} + '#service-preview'">
+        Talk to a Designer
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Style Guide -->
+<div th:case="'style-guide'">
+  <div class="service-title"><h2>Style Guide</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Modern Minimal</div>
+        <div style="color:var(--muted);font-weight:650;margin-top:6px;font-size:13px;">Clean lines, neutral tones, clutter-free.</div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Warm Contemporary</div>
+        <div style="color:var(--muted);font-weight:650;margin-top:6px;font-size:13px;">Beige palette, textured finishes, premium lights.</div>
+      </div>
+      <div style="background:#fff;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Luxury Classic</div>
+        <div style="color:var(--muted);font-weight:650;margin-top:6px;font-size:13px;">Rich tones, statement decor, bold details.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cost Calculator -->
+<!-- Cost Calculator (Working JS - Static Backend) -->
+<div th:case="'cost-calculator'">
+  <div class="service-title"><h2>Cost Calculator</h2></div>
+
+  <div class="preview-card" style="padding:18px;">
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        <label style="font-weight:800;font-size:13px;">Home Type</label>
+        <select id="ccHomeType" class="form-select" style="border-radius:12px;height:44px;">
+          <option value="1BHK">1BHK</option>
+          <option value="2BHK" selected>2BHK</option>
+          <option value="3BHK">3BHK</option>
+          <option value="Villa">Villa</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label style="font-weight:800;font-size:13px;">Finish</label>
+        <select id="ccFinish" class="form-select" style="border-radius:12px;height:44px;">
+          <option value="Basic">Basic</option>
+          <option value="Standard" selected>Standard</option>
+          <option value="Premium">Premium</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label style="font-weight:800;font-size:13px;">Rooms</label>
+        <select id="ccRooms" class="form-select" style="border-radius:12px;height:44px;">
+          <option value="Kitchen" selected>Kitchen</option>
+          <option value="Kitchen+Wardrobe">Kitchen + Wardrobe</option>
+          <option value="Full Home">Full Home</option>
+          <option value="Renovation">Renovation</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label style="font-weight:800;font-size:13px;">City</label>
+        <select id="ccCity" class="form-select" style="border-radius:12px;height:44px;">
+          <option value="Pune" selected>Pune</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Bangalore">Bangalore</option>
+          <option value="Delhi">Delhi</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label style="font-weight:800;font-size:13px;">Area (sqft)</label>
+        <input id="ccArea" type="number" min="200" step="10" value="900"
+               class="form-control" style="border-radius:12px;height:44px;"
+               placeholder="e.g. 900">
+      </div>
+
+      <div class="col-md-4">
+        <label style="font-weight:800;font-size:13px;">Budget Preference</label>
+        <select id="ccBudget" class="form-select" style="border-radius:12px;height:44px;">
+          <option value="Value" selected>Value</option>
+          <option value="Balanced">Balanced</option>
+          <option value="Luxury">Luxury</option>
+        </select>
+      </div>
+
+      <div class="col-12 d-flex gap-2 flex-wrap" style="margin-top:6px;">
+        <button id="ccCalcBtn" class="btn btn-danger"
+                style="border-radius:12px;font-weight:900;height:44px;min-width:180px;">
+          Calculate
+        </button>
+
+        <button id="ccResetBtn" class="btn btn-outline-secondary"
+                style="border-radius:12px;font-weight:900;height:44px;min-width:140px;">
+          Reset
+        </button>
+
+        <a class="btn btn-dark"
+           style="border-radius:12px;font-weight:900;height:44px;display:inline-flex;align-items:center;"
+           th:href="@{/home-interiors(service='free-consultation')} + '#service-preview'">
+          Talk to Designer
+        </a>
+      </div>
+
+      <!-- Result Card -->
+      <div class="col-12" style="margin-top:10px;">
+        <div id="ccResult"
+             style="display:none;border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;background:#fff7ee;">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;">
+            <div>
+              <div style="font-weight:900;font-size:18px;color:#111827;">Estimated Cost Range</div>
+              <div id="ccRange" style="font-weight:950;font-size:28px;color:#111827;margin-top:6px;">₹ —</div>
+              <div id="ccNote" style="color:#6b7280;font-weight:650;font-size:13px;margin-top:6px;">
+                This is an approximate estimate. Final quote depends on materials and site conditions.
+              </div>
+            </div>
+
+            <div style="min-width:220px;">
+              <div style="font-weight:900;color:#111827;">Breakdown (Approx.)</div>
+              <div style="margin-top:10px;display:grid;gap:8px;">
+                <div style="display:flex;justify-content:space-between;color:#374151;font-weight:700;">
+                  <span>Design</span><span id="ccDesign">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;color:#374151;font-weight:700;">
+                  <span>Material</span><span id="ccMaterial">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;color:#374151;font-weight:700;">
+                  <span>Execution</span><span id="ccExec">—</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ccError"
+             style="display:none;margin-top:10px;color:#b91c1c;font-weight:800;">
+          Please enter a valid area (sqft).
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Free Consultation -->
+<div th:case="'free-consultation'">
+  <div class="service-title"><h2>Free Consultation</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div class="row g-3">
+      <div class="col-md-6"><input class="form-control" placeholder="Full Name *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Mobile Number *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="City *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Preferred Time" style="border-radius:12px;height:44px;"></div>
+      <div class="col-12"><textarea class="form-control" rows="3" placeholder="Tell us your requirements..." style="border-radius:12px;"></textarea></div>
+      <div class="col-12">
+        <button class="btn btn-danger" style="border-radius:12px;font-weight:900;height:44px;">Submit (Static)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Get Quote -->
+<div th:case="'get-quote'">
+  <div class="service-title"><h2>Get Quote</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div class="row g-3">
+      <div class="col-md-6"><input class="form-control" placeholder="Full Name *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Mobile Number *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><select class="form-select" style="border-radius:12px;height:44px;"><option>2BHK</option><option>3BHK</option><option>Villa</option></select></div>
+      <div class="col-md-6"><select class="form-select" style="border-radius:12px;height:44px;"><option>Basic</option><option>Standard</option><option>Premium</option></select></div>
+      <div class="col-12"><button class="btn btn-danger" style="border-radius:12px;font-weight:900;height:44px;">Get Quote (Static)</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Design Packages -->
+<div th:case="'design-packages'">
+  <div class="service-title"><h2>Design Packages</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+      <div style="border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Basic</div>
+        <div style="color:var(--muted);font-weight:650;font-size:13px;margin-top:6px;">Essentials for budget homes.</div>
+      </div>
+      <div style="border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;background:#fff7ee;">
+        <div style="font-weight:900;">Standard</div>
+        <div style="color:var(--muted);font-weight:650;font-size:13px;margin-top:6px;">Balanced design + value.</div>
+      </div>
+      <div style="border:1px solid rgba(0,0,0,0.08);border-radius:16px;padding:16px;">
+        <div style="font-weight:900;">Premium</div>
+        <div style="color:var(--muted);font-weight:650;font-size:13px;margin-top:6px;">Luxury finish + bespoke.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Partner With Us -->
+<div th:case="'partner-with-us'">
+  <div class="service-title"><h2>Partner With Us</h2></div>
+  <div class="preview-card" style="padding:18px;">
+    <div class="row g-3">
+      <div class="col-md-6"><input class="form-control" placeholder="Company / Name *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Email *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Phone *" style="border-radius:12px;height:44px;"></div>
+      <div class="col-md-6"><input class="form-control" placeholder="Category (Vendor/Designer/etc.)" style="border-radius:12px;height:44px;"></div>
+      <div class="col-12"><textarea class="form-control" rows="3" placeholder="Tell us about your services..." style="border-radius:12px;"></textarea></div>
+      <div class="col-12"><button class="btn btn-danger" style="border-radius:12px;font-weight:900;height:44px;">Submit (Static)</button></div>
+    </div>
+  </div>
+</div>
+    
+
+    <!-- Default -->
+    <div th:case="*"></div>
+
+  </div>
+</section>
+
+<!-- ✅ Small gap only AFTER preview and BEFORE MagicAI -->
+<section class="between-preview-ai" th:if="${param.service}"></section>
+
+<!-- ============ MAGIC AI ============ -->
+<section class="ai-section" id="magicai">
+  <div class="container-wide">
+    <div class="ai-box">
+
+      <div class="ai-grid">
+        <div>
+          <h3>Design your home interiors instantly with <span style="color:#7c3aed;">MagicAI</span> ✨</h3>
+          <p>Real-time design inspiration and quick estimates (static demo UI for now).</p>
+        </div>
+
+        <div class="ai-steps">
+          <div class="ai-step">
+            <img th:src="@{/images/upload a photo.png}" alt="Upload">
+            Upload a Photo
+          </div>
+
+          <div class="ai-step">
+            <img th:src="@{/images/referance.png}" alt="Reference">
+            Add Design Reference
+          </div>
+
+          <div class="ai-step">
+            <img th:src="@{/images/generate @ estimate.png}" alt="Generate">
+            Generate Design & Estimate
+          </div>
+
+          <div class="ai-step">
+            <img th:src="@{/images/share with designer.png}" alt="Share">
+            Share with Designer
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRANSFORM SLIDER ============ -->
+<section class="section transform" id="transform">
+  <div class="container-wide">
+    <div class="title">
+      <h2>How Paarsh Interiors Transformed Real Homes & Lives</h2>
+    </div>
+
+    <div class="slider">
+      <div class="slider-track">
+
+        <!-- 8 ORIGINAL -->
+        <div class="slide"><img th:src="@{/images/Transform1.jfif}" alt=""><div class="cap">2BHK Makeover • Pune</div></div>
+        <div class="slide"><img th:src="@{/images/Transform2.jfif}" alt=""><div class="cap">Kitchen Upgrade • Mumbai</div></div>
+        <div class="slide"><img th:src="@{/images/Transform3.jfif}" alt=""><div class="cap">Living Revamp • Bangalore</div></div>
+        <div class="slide"><img th:src="@{/images/Transform4.jfif}" alt=""><div class="cap">Wardrobe • Delhi</div></div>
+        <div class="slide"><img th:src="@{/images/Transform5.jfif}" alt=""><div class="cap">Full Home • Pune</div></div>
+        <div class="slide"><img th:src="@{/images/Transform6.jfif}" alt=""><div class="cap">Bedroom • Mumbai</div></div>
+        <div class="slide"><img th:src="@{/images/Transform7.jfif}" alt=""><div class="cap">3BHK • Bangalore</div></div>
+        <div class="slide"><img th:src="@{/images/Transform8.jfif}" alt=""><div class="cap">Renovation • Delhi</div></div>
+
+        <!-- SAME 8 DUPLICATE (for seamless loop) -->
+        <div class="slide"><img th:src="@{/images/Transform1.jfif}" alt=""><div class="cap">2BHK Makeover • Pune</div></div>
+        <div class="slide"><img th:src="@{/images/Transform2.jfif}" alt=""><div class="cap">Kitchen Upgrade • Mumbai</div></div>
+        <div class="slide"><img th:src="@{/images/Transform3.jfif}" alt=""><div class="cap">Living Revamp • Bangalore</div></div>
+        <div class="slide"><img th:src="@{/images/Transform4.jfif}" alt=""><div class="cap">Wardrobe • Delhi</div></div>
+        <div class="slide"><img th:src="@{/images/Transform5.jfif}" alt=""><div class="cap">Full Home • Pune</div></div>
+        <div class="slide"><img th:src="@{/images/Transform6.jfif}" alt=""><div class="cap">Bedroom • Mumbai</div></div>
+        <div class="slide"><img th:src="@{/images/Transform7.jfif}" alt=""><div class="cap">3BHK • Bangalore</div></div>
+        <div class="slide"><img th:src="@{/images/Transform8.jfif}" alt=""><div class="cap">Renovation • Delhi</div></div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ PROCESS STEPS ============ -->
+<section class="section process" id="steps">
+  <div class="container-wide">
+    <div class="title">
+      <h2>Turn Your Vision into Reality — In Just a Few Simple Steps</h2>
+      <p>Static 6-step UI (video skipped for now).</p>
+    </div>
+
+    <div class="step-grid">
+      <div class="step-card">
+        <img th:src="@{/images/consultation.png}" alt="">
+        <h5>Book Consultation</h5>
+        <p>Share your interior needs with us.</p>
+      </div>
+
+      <div class="step-card">
+        <img th:src="@{/images/meet designer.jpeg}" alt="">
+        <h5>Meet Designer</h5>
+        <p>Get expert guidance and ideas.</p>
+      </div>
+
+      <div class="step-card">
+        <img th:src="@{/images/share your requirements.jpeg}" alt="">
+        <h5>Share Requirements</h5>
+        <p>Tell us budget, style & rooms.</p>
+      </div>
+
+      <div class="step-card">
+        <img th:src="@{/images/Compare & finalize.jpeg}" alt="">
+        <h5>Compare and Finalize</h5>
+        <p>Check designs and pricing.</p>
+      </div>
+
+      <div class="step-card">
+        <img th:src="@{/images/get quality checked.jpeg}" alt="">
+        <h5>Get Quality Checked</h5>
+        <p>Multiple checks for smooth handover.</p>
+      </div>
+
+      <div class="step-card">
+        <img th:src="@{/images/move in made.jpeg}" alt="">
+        <h5>Move In Made Easy</h5>
+        <p>Final delivery with support.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ BRANDS ============ -->
+<section class="section brands" id="brands">
+  <div class="container-wide">
+    <div class="title">
+      <h2>Our Signature Brand Collective</h2>
+      <p>5 partner logos in a moving slider.</p>
+    </div>
+  </div>
+
+  <div class="brand-track">
+    <div class="brand"><img th:src="@{/images/asian paints.jpeg}" alt="Asian Paints"></div>
+    <div class="brand"><img th:src="@{/images/yoho.jpeg}" alt="Yoho"></div>
+    <div class="brand"><img th:src="@{/images/dream dots.jpeg}" alt="Dream Dots"></div>
+    <div class="brand"><img th:src="@{/images/wove.jpeg}" alt="Wove"></div>
+    <div class="brand"><img th:src="@{/images/bonito.jpeg}" alt="Bonito"></div>
+
+    <div class="brand"><img th:src="@{/images/asian paints.jpeg}" alt="Asian Paints"></div>
+    <div class="brand"><img th:src="@{/images/yoho.jpeg}" alt="Yoho"></div>
+    <div class="brand"><img th:src="@{/images/dream dots.jpeg}" alt="Dream Dots"></div>
+    <div class="brand"><img th:src="@{/images/wove.jpeg}" alt="Wove"></div>
+    <div class="brand"><img th:src="@{/images/bonito.jpeg}" alt="Bonito"></div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section experience" id="experience">
+  <div class="container-wide">
+    <div class="title">
+      <h2>The Paarsh Interiors Signature Experience</h2>
+      <p>Static 6 cards (illustrations already generated).</p>
+    </div>
+
+    <div class="experience-grid">
+      <div class="experience-card">
+        <img th:src="@{/images/paarsh connect.jpeg}" alt="">
+        <h5>Paarsh Connect</h5>
+        <p>Connect with RM to share all your needs.</p>
+      </div>
+
+      <div class="experience-card">
+        <img th:src="@{/images/paarsh choice.jpeg}" alt="">
+        <h5>Paarsh Choice</h5>
+        <p>Choose from curated interior brands.</p>
+      </div>
+
+      <div class="experience-card">
+        <img th:src="@{/images/paarsh estimator.jpeg}" alt="">
+        <h5>Paarsh Estimator</h5>
+        <p>Instant budget estimates with our tool.</p>
+      </div>
+
+      <div class="experience-card">
+        <img th:src="@{/images/paarsh compare.jpeg}" alt="">
+        <h5>Paarsh Compare</h5>
+        <p>Compare quotes and pick the best.</p>
+      </div>
+
+      <div class="experience-card">
+        <img th:src="@{/images/paarsh assurance.jpeg}" alt="">
+        <h5>Paarsh Assurance</h5>
+        <p>Smooth documentation & activation.</p>
+      </div>
+
+      <div class="experience-card">
+        <img th:src="@{/images/paarsh check.jpeg}" alt="">
+        <h5>Paarsh Check</h5>
+        <p>Multiple checks and smooth handover.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container-wide">
+
+    <div class="title">
+      <h2>Frequently Asked Questins</h2>
+     
+    </div>
+
+    <div class="faq-wrap">
+      <div class="accordion" id="faqAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1">
+              What is the starting cost for interiors?
+            </button>
+          </h2>
+          <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Pricing depends on scope and materials. Share your details to get an approximate quote.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2">
+              How long does the project take?
+            </button>
+          </h2>
+          <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Timelines vary by design and execution. Typical projects range from a few weeks to a few months.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3">
+              Do you provide 3D designs?
+            </button>
+          </h2>
+          <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Yes, we can provide 3D visualizations before execution.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ✅ CTA should be here (outside accordion, but inside faq-wrap) -->
+      <div class="faq-cta">
+        <h3>Still have questions?</h3>
+        <p>Our design experts are ready to help you plan your dream home.</p>
+        <a th:href="@{/home-interiors/free-consultation}" class="cta-btn">
+          Get Free Consultation
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- Footer -->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Cost Calculator (static, client-side)
+  (function () {
+    const byId = (id) => document.getElementById(id);
+
+    const homeType = byId("ccHomeType");
+    const finish = byId("ccFinish");
+    const rooms = byId("ccRooms");
+    const city = byId("ccCity");
+    const area = byId("ccArea");
+    const budget = byId("ccBudget");
+
+    const btn = byId("ccCalcBtn");
+    const resetBtn = byId("ccResetBtn");
+
+    const result = byId("ccResult");
+    const err = byId("ccError");
+
+    const rangeEl = byId("ccRange");
+    const designEl = byId("ccDesign");
+    const materialEl = byId("ccMaterial");
+    const execEl = byId("ccExec");
+
+    if (!btn) return; // only run when cost-calculator block exists
+
+    const baseRateByFinish = {
+      Basic: 1200,
+      Standard: 1700,
+      Premium: 2400
+    };
+
+    const multiplierByHome = {
+      "1BHK": 0.9,
+      "2BHK": 1.0,
+      "3BHK": 1.18,
+      "Villa": 1.35
+    };
+
+    const multiplierByRooms = {
+      "Kitchen": 0.55,
+      "Kitchen+Wardrobe": 0.8,
+      "Full Home": 1.0,
+      "Renovation": 1.1
+    };
+
+    const multiplierByCity = {
+      Pune: 1.0,
+      Mumbai: 1.12,
+      Bangalore: 1.05,
+      Delhi: 1.06
+    };
+
+    const multiplierByBudget = {
+      Value: 0.95,
+      Balanced: 1.0,
+      Luxury: 1.12
+    };
+
+    const formatINR = (n) => {
+      // n is number in rupees
+      return "₹" + Math.round(n).toLocaleString("en-IN");
+    };
+
+    const calc = () => {
+      const sqft = Number(area.value || 0);
+      if (!sqft || sqft < 200) {
+        err.style.display = "block";
+        result.style.display = "none";
+        return;
+      }
+      err.style.display = "none";
+
+      const rate =
+        baseRateByFinish[finish.value] *
+        multiplierByHome[homeType.value] *
+        multiplierByRooms[rooms.value] *
+        multiplierByCity[city.value] *
+        multiplierByBudget[budget.value];
+
+      // add a realistic range (+/- 10%)
+      const low = sqft * rate * 0.9;
+      const high = sqft * rate * 1.1;
+
+      rangeEl.textContent = `${formatINR(low)} - ${formatINR(high)}`;
+
+      // breakdown (approx %)
+      const mid = (low + high) / 2;
+      designEl.textContent = formatINR(mid * 0.12);
+      materialEl.textContent = formatINR(mid * 0.58);
+      execEl.textContent = formatINR(mid * 0.30);
+
+      result.style.display = "block";
+      // keep user in same section; no top jump
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+
+    const reset = () => {
+      homeType.value = "2BHK";
+      finish.value = "Standard";
+      rooms.value = "Kitchen";
+      city.value = "Pune";
+      area.value = "900";
+      budget.value = "Value";
+      result.style.display = "none";
+      err.style.display = "none";
+    };
+
+    btn.addEventListener("click", calc);
+    resetBtn.addEventListener("click", reset);
+  })();
+</script>
+
+</body>
+</html>

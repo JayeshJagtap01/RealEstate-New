@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Home Loan Balance Transfer</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+   
+  <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+  
+  
+  
+
+  <style>
+    body{background:#f6f7fb;}
+    .wrap{max-width:1200px;}
+    .crumb{font-size:.88rem;color:#6b7280;}
+    .title{font-weight:900;color:#111827;font-size:32px;}
+    .muted{color:#6b7280;line-height:1.8;}
+    .card-soft{background:#fff;border:1px solid #eef0f4;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.06);}
+    .widget{position:sticky;top:12px;background:#fff;border:1px solid #eef0f4;border-radius:14px;overflow:hidden;}
+    .widgetHead{background:#545454;color:#fff;padding:14px 16px;font-weight:900;font-size:18px;}
+    .bankLink{display:flex;justify-content:space-between;align-items:center;gap:10px;
+      padding:14px 16px;text-decoration:none;color:#111827;border-bottom:1px solid #eef0f4;}
+    .bankLink:hover{background:#f6f7fb;}
+    .bankLink small{color:#6b7280;}
+    .bankLink:last-child{border-bottom:0;}
+    .pillBtn{background:#d61f26;border:0;border-radius:999px;padding:12px 18px;font-weight:800;color:#fff;}
+    .pillBtn:hover{background:#c61b21;}
+    .bigSave{font-weight:900;color:#d61f26;font-size:28px;}
+    .stat{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #eef0f4;}
+    .stat:last-child{border-bottom:0;}
+    .stat .k{color:#6b7280;}
+    .stat .v{font-weight:800;color:#111827;}
+  </style>
+</head>
+
+<body>
+<div class="container wrap py-3">
+
+  <div class="crumb mb-2">Home &gt; Home Loan &gt; Balance Transfer</div>
+
+  <!-- ✅ Title changes -->
+  <h1 class="title mb-1" id="pageTitle">Home Loan Balance Transfer</h1>
+
+  <!-- ✅ Subtitle changes -->
+  <div class="muted mb-3" id="pageIntro">
+    Compare your current EMI with new offers and check how much you can save.
+  </div>
+
+  <div class="row g-4 align-items-start">
+
+    <!-- LEFT -->
+    <div class="col-lg-8">
+
+      <div class="card-soft p-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <div class="fw-bold fs-5">EMI comparison (Before vs After transfer)</div>
+            <div class="muted small">Same UI, bank changes by URL</div>
+          </div>
+          <button class="pillBtn" type="button" onclick="calc()">Calculate Savings</button>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="fw-bold mb-2">Current Loan</div>
+
+            <label class="form-label small text-muted">Outstanding amount</label>
+            <input id="currPrincipal" class="form-control" type="number" value="2500000">
+
+            <label class="form-label small text-muted mt-2">Current interest rate (% p.a.)</label>
+            <input id="currRate" class="form-control" type="number" step="0.01" value="10.50">
+
+            <label class="form-label small text-muted mt-2">Remaining tenure (years)</label>
+            <input id="currYears" class="form-control" type="number" value="15">
+          </div>
+
+          <div class="col-md-6">
+            <div class="fw-bold mb-2">
+              New Loan (<span id="bankNameTag">All Banks</span>)
+            </div>
+
+            <label class="form-label small text-muted">New interest rate (% p.a.)</label>
+            <input id="newRate" class="form-control" type="number" step="0.01" value="9.00">
+
+            <label class="form-label small text-muted mt-2">Transfer fee (% of outstanding)</label>
+            <input id="feePct" class="form-control" type="number" step="0.01" value="1.00">
+
+            <label class="form-label small text-muted mt-2">New tenure (years)</label>
+            <input id="newYears" class="form-control" type="number" value="15">
+          </div>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="fw-bold mb-1">Estimated Savings</div>
+            <div class="bigSave" id="saveAmt">₹0</div>
+            <div class="muted small">Total interest difference minus transfer charges</div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="stat"><div class="k">Current EMI</div><div class="v" id="currEmi">₹0</div></div>
+            <div class="stat"><div class="k">New EMI</div><div class="v" id="newEmi">₹0</div></div>
+            <div class="stat"><div class="k">Transfer Charges</div><div class="v" id="feeAmt">₹0</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-lg-4">
+      <div class="widget">
+        <div class="widgetHead">Bank Wise Balance Transfer Calculators</div>
+
+        <a class="bankLink" href="/balance-transfer/sbi">
+          <div><div class="fw-bold">SBI</div><small>Balance Transfer Calculator</small></div>
+          <span class="text-muted">›</span>
+        </a>
+        <a class="bankLink" href="/balance-transfer/hdfc">
+          <div><div class="fw-bold">HDFC Bank</div><small>Balance Transfer Calculator</small></div>
+          <span class="text-muted">›</span>
+        </a>
+        <a class="bankLink" href="/balance-transfer/icici">
+          <div><div class="fw-bold">ICICI Bank</div><small>Balance Transfer Calculator</small></div>
+          <span class="text-muted">›</span>
+        </a>
+        <a class="bankLink" href="/balance-transfer/axis">
+          <div><div class="fw-bold">Axis Bank</div><small>Balance Transfer Calculator</small></div>
+          <span class="text-muted">›</span>
+        </a>
+        <a class="bankLink" href="/balance-transfer/lic">
+          <div><div class="fw-bold">LIC Housing</div><small>Balance Transfer Calculator</small></div>
+          <span class="text-muted">›</span>
+        </a>
+        <a class="bankLink" href="/balance-transfer/bob">
+          <div><div class="fw-bold">Bank of Baroda</div><small>Balance Transfer Calculator</small></div>
+          <span class="text-muted">›</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script th:inline="javascript">
+/*<![CDATA[*/
+  // bankSlug provided by controller, null when /balance-transfer
+  const bankSlug = /*[[${bankSlug}]]*/ null;
+
+  // Bank config (name + default rate)
+  const BANKS = {
+    sbi:  {name:"SBI", rate:8.90},
+    hdfc: {name:"HDFC Bank", rate:8.75},
+    icici:{name:"ICICI Bank", rate:8.85},
+    axis: {name:"Axis Bank", rate:8.95},
+    lic:  {name:"LIC Housing", rate:9.00},
+    bob:  {name:"Bank of Baroda", rate:8.80}
+  };
+
+  function formatINR(n){
+    const x = Math.round(n);
+    return "₹" + x.toLocaleString("en-IN");
+  }
+
+  // EMI formula
+  function emi(P, annualRate, years){
+    const r = (annualRate/100)/12;
+    const n = years*12;
+    if(r === 0) return P/n;
+    const pow = Math.pow(1+r, n);
+    return (P * r * pow) / (pow-1);
+  }
+
+  // Update UI by bank slug
+  (function initBank(){
+    const bank = bankSlug && BANKS[String(bankSlug).toLowerCase()] ? BANKS[String(bankSlug).toLowerCase()] : null;
+
+    if(bank){
+      document.title = `${bank.name} Home Loan Balance Transfer`;
+      document.getElementById("pageTitle").textContent = `${bank.name} Home Loan Balance Transfer`;
+      document.getElementById("bankNameTag").textContent = bank.name;
+      document.getElementById("pageIntro").textContent =
+        `Check savings by transferring your existing home loan to ${bank.name}. Compare EMI before and after transfer.`;
+
+      document.getElementById("newRate").value = bank.rate;
+    }else{
+      document.title = "Home Loan Balance Transfer";
+      document.getElementById("bankNameTag").textContent = "All Banks";
+    }
+
+    calc(); // auto calculate on load
+  })();
+
+  function calc(){
+    const P = Number(document.getElementById("currPrincipal").value || 0);
+    const currR = Number(document.getElementById("currRate").value || 0);
+    const currY = Number(document.getElementById("currYears").value || 0);
+
+    const newR = Number(document.getElementById("newRate").value || 0);
+    const newY = Number(document.getElementById("newYears").value || 0);
+    const feePct = Number(document.getElementById("feePct").value || 0);
+
+    if(P <= 0 || currY <= 0 || newY <= 0){
+      return;
+    }
+
+    const currEmi = emi(P, currR, currY);
+    const newEmi = emi(P, newR, newY);
+
+    const currTotal = currEmi * currY*12;
+    const newTotal  = newEmi * newY*12;
+
+    const currInterest = currTotal - P;
+    const newInterest  = newTotal - P;
+
+    const feeAmt = (feePct/100) * P;
+    const saving = (currInterest - newInterest) - feeAmt;
+
+    document.getElementById("currEmi").textContent = formatINR(currEmi);
+    document.getElementById("newEmi").textContent  = formatINR(newEmi);
+    document.getElementById("feeAmt").textContent  = formatINR(feeAmt);
+    document.getElementById("saveAmt").textContent = formatINR(saving);
+  }
+/*]]>*/
+</script>
+
+
+
+<!-- FOOTER -->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+
+
+</body>
+</html>

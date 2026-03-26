@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Manage Agents</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootswatch/4.5.2/cosmo/bootstrap.min.css" />
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="text-center">👨‍💼 Manage Properties</h2>
+        <a th:href="@{/admin/admindash}" class="btn btn-secondary btn-sm">Back to Admin Dashboard</a>
+    </div>
+
+    <table class="table table-hover table-bordered text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Property Role</th>
+                <th>Residential Type</th>
+                <th>Commercial Type</th>
+                <th>Apartment Name</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="agent : ${agents}">
+                <td th:text="${agent.id}"></td>
+                <td th:text="${agent.prop_role}"></td>
+                <td th:text="${agent.resiType}"></td>
+                <td th:text="${agent.comm_type}"></td>
+                <td th:text="${agent.app_name}"></td>
+                <td th:text="${agent.approvalStatus}"></td>
+                <td>
+                  
+                    <form th:if="${#strings.equalsIgnoreCase(agent.approvalStatus, 'PENDING')}"
+      th:action="@{'/admin/agent/approve/' + ${agent.id}}" method="post" style="display:inline">
+    <button type="submit" class="btn btn-success btn-sm">Approve</button>
+</form>
+
+ <form th:if="${#strings.equalsIgnoreCase(agent.approvalStatus, 'PENDING')}"
+      th:action="@{'/admin/agent/reject/' + ${agent.id}}" method="post" style="display:inline">
+    <button type="submit" class="btn btn-warning btn-sm">Reject</button>
+ </form>
+
+
+                  
+                    <a th:href="@{'/propertyowner/' + ${agent.id}}" class="btn btn-primary btn-sm">View</a>
+
+                    
+                    <a th:href="@{/admin/agent/delete/{id}(id=${agent.id})}" 
+                       class="btn btn-danger btn-sm" 
+                       onclick="return confirm('Are you sure you want to delete this agent?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

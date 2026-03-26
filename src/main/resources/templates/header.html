@@ -1,0 +1,310 @@
+<header class="pos" th:fragment="mainheader">
+        <div class="dev1-main-header">
+          <div class="dev1-left-content">
+            <div class="dev1-logo  d-flex align-items-center">
+            
+           <!-- FESTIVAL IMAGE FROM CMS -->
+<img th:if="${session.cmsAdmin != null
+       and session.cmsAdmin['header_img'] != null
+       and T(java.time.LocalDate).now() >= session.cmsAdmin['headerStartDate']
+       and T(java.time.LocalDate).now() <= session.cmsAdmin['headerEndDate']}"
+     th:src="'data:image/png;base64,' + ${session.cmsAdmin['header_img']}"
+     alt="Paarsh"
+     width="100"
+     height="50">
+
+         
+            <img th:src="@{/images/paarsh.logo.png}" alt="" width="160px" height="70px">
+            </div>
+  
+            
+            <div class="dev1-city">
+                <a href="">Nashik
+                <i class="fa-solid fa-angle-down" style="color: #fafafa;"id="arrow"></i>
+                </a>
+               <ul class="dev1-city-jk">
+                <div class="dev1-l-content">
+                <div class="dev1-ind">
+                    <a href="" id="ind"><i class="fa-solid fa-location-dot" style="color: #f21f07;"></i>
+                    <span class="ind">INDIA</span></a>
+                </div>
+                <div class="dev1-nearby-city">
+                   <h4>Nearby Cities</h4>
+                   <div class="dev1-n-city">
+                      <p> <a href="" id="c1">Thane</a> </p>
+                      <p> <a href="" id="c1">Navi Mumbai</a> </p>
+                      <p> <a href="" id="c1">Pune </a></p>
+                      <p><a href="" id="c1">Mumbai</a></p>
+                   </div>	
+                </div>
+                  <div class="dev1-heding-2"><h4>Popular Cities</h4></div>
+                  <div class="dev1-popular-city">
+                    <div class="p-1">
+                      <p> <a href=""id="c1"> Ahemdabad</a></p>
+                      <p><a href="" id="c1">  Hyderabad</a></p>
+                      <p><a href="" id="c1"> Mumbai</a></p>
+                      <p><a href="" id="c1"> Thane</a></p>
+                    </div>
+                    <div class="dev1-p-2">
+                      <p> <a href=""id="c1">Banglore</a></p>
+                      <p><a href=""id="c1">Indore</a></p>
+                      <p><a href=""id="c1">Navi Mumbai</a></p>
+                    </div>
+                    <div class="dev1-p-3">
+                      <p> <a href=""id="c1">Beyond Thane</a></p>
+                      <p><a href=""id="c1">Jaipur</a></p>
+                      <p><a href=""id="c1">New Dehli</a></p>
+                    </div>
+                    <div class="dev1-p-4">
+                      <p><a href=""id="c1">Chennai</a></p>
+                      <p><a href=""id="c1">Kolkata</a></p>
+                      <p><a href=""id="c1">Noida</a></p>
+                    </div>
+                    <div class="dev1-p-5">
+                      <p> <a href=""id="c1">Gurugaon</a></p>
+                      <p><a href=""id="c1">Lucknow</a></p>
+                      <p><a href=""id="c1">Pune</a></p>
+                    </div>
+                </div>
+                 <div class="dev1-heding-3"><h4>Other Cities</h4></div>
+                 <div class="dev1-other-city">
+                  <div class="dev1-oc-1">
+                    <p><a href=""id="c1">Agra</a></p>
+                    <p><a href=""id="c1">Aurangabad</a></p>
+                    <p><a href=""id="c1">Bhiwandi</a></p>
+                    <p><a href=""id="c1">Chenagalpattu</a></p>
+                    <p><a href=""id="c1">Erode</a></p>
+                    <p><a href=""id="c1">Greater Noida</a></p>
+                    <p><a href=""id="c1">Hosur</a></p>
+                    <p><a href=""id="c1">Jamshedpur</a></p>
+                    <p><a href=""id="c1">Khopli</a></p>
+                    <p><a href=""id="c1">Lonavala</a></p>
+                    <p><a href=""id="c1">Mysore</a></p>
+                    <p><a href=""id="c1">Navsari</a></p>
+                    <p><a href=""id="c1">Palghar</a></p>
+                    <p><a href=""id="c1">Raipur</a></p>
+                    <p><a href=""id="c1">Shimla</a></p>
+                    <p><a href=""id="c1">Thanjavur</a></p>
+                    <p><a href=""id="c1">Trichy</a></p>
+                    <p><a href=""id="c1">Vadodara</a></p>
+                    <p><a href=""id="c1">Vrindavan</a></p>
+                  </div>
+                  <div class="dev1-oc-2">
+                    <p><a href=""id="c1">Ahmadnagar</a></p>
+                    <p><a href=""id="c1">Badlapur</a></p>
+                    <p><a href=""id="c1">Bhopal</a></p>
+                    <p><a href=""id="c1">Coimbatore</a></p>
+                    <p><a href=""id="c1">Faridabad</a></p>
+                    <p><a href=""id="c1">Guntur</a></p>
+                    <p><a href=""id="c1">Hubli</a></p>
+                    <p><a href=""id="c1">Jodhpur</a></p>
+                    <p><a href=""id="c1">Kochi</a></p>
+                    <p><a href=""id="c1">Ludhiana</a></p>
+                    <p><a href=""id="c1">Nagpur</a></p>
+                    <p><a href=""id="c1">Nellore</a></p>
+                    <p><a href=""id="c1">Panchkula</a></p>
+                    <p><a href=""id="c1">Rajahmundry</a></p>
+                    <p><a href=""id="c1">Siliguri</a></p>
+                    <p><a href=""id="c1">Thrissur</a></p>
+                    <p><a href=""id="c1">Trivandrum</a></p>
+                    <p><a href=""id="c1">Vapi</a></p>
+                    <p><a href=""id="c1">Zirakpur</a></p>
+                  </div>
+                  <div class="dev1-oc-3">
+                    <p><a href=""id="c1">Allahbad</a></p>
+                    <p><a href=""id="c1">Bareily</a></p>
+                    <p><a href=""id="c1">Bhubaneswar</a></p>
+                    <p><a href=""id="c1">Dehardun</a></p>
+                    <p><a href=""id="c1">Ghaziabad</a></p>
+                    <p><a href=""id="c1">Guwahati</a></p>
+                    <p><a href=""id="c1">Jabalpur</a></p>
+                    <p><a href=""id="c1">Kalyan</a></p>
+                    <p><a href=""id="c1">Kodaikanal</a></p>
+                    <p><a href=""id="c1">Madurai</a></p>
+                    <p><a href=""id="c1">Nainital</a></p>
+                    <p><a href=""id="c1">Newtown</a></p>
+                    <p><a href=""id="c1">Patiala</a></p>
+                    <p><a href=""id="c1">Ranchi</a></p>
+                    <p><a href=""id="c1">Solapur</a></p>
+                    <p><a href=""id="c1">Tirunelveli</a></p>
+                    <p><a href=""id="c1">Tumkur</a></p>
+                    <p><a href=""id="c1">Varanasi</a></p>
+                  </div>
+                  <div class="dev1-oc-4">
+                    <p><a href=""id="c1">Aluva</a></p>
+                    <p><a href=""id="c1">Belgaum</a></p>
+                    <p><a href=""id="c1">Bokaro</a></p>
+                    <p><a href=""id="c1">Durgapur</a></p>
+                    <p><a href=""id="c1">Goa</a></p>
+                    <p><a href=""id="c1">Gwalior</a></p>
+                    <p><a href=""id="c1">Jalandhar</a></p>
+                    <p><a href=""id="c1">Kannur</a></p>
+                    <p><a href=""id="c1">Kottayam</a></p>
+                    <p><a href=""id="c1">Mangalore</a></p>
+                    <p><a href=""id="c1">Nanded</a></p>
+                    <p><a href=""id="c1">Ooty</a></p>
+                    <p><a href=""id="c1">Patana</a></p>
+                    <p><a href=""id="c1">Salem</a></p>
+                    <p><a href=""id="c1">Sonipat</a></p>
+                    <p><a href=""id="c1">Tirupati</a></p>
+                    <p><a href=""id="c1">Udaipur</a></p>
+                    <p><a href=""id="c1">Vijaywada</a></p>
+                  </div>
+                  <div class="dev1-oc-5">
+                    <p><a href=""id="c1">Amritsar</a></p>
+                    <p><a href=""id="c1">Bhiwandi</a></p>
+                    <p><a href=""id="c1">Chandigarh</a></p>
+                    <p><a href=""id="c1">Ernakulam</a></p>
+                    <p><a href=""id="c1">Gorakhpur</a></p>
+                    <p><a href=""id="c1">Haridwar</a></p>
+                    <p><a href=""id="c1">Jammu</a></p>
+                    <p><a href=""id="c1">Kanpur</a></p>
+                    <p><a href=""id="c1">Kozhikode</a></p>
+                    <p><a href=""id="c1">Mohali</a></p>
+                    <p><a href=""id="c1">Nashik</a></p>
+                    <p><a href=""id="c1">Palakkad</a></p>
+                    <p><a href=""id="c1">Pondichery</a></p>
+                    <p><a href=""id="c1">satara</a></p>
+                    <p><a href=""id="c1">Surat</a></p>
+                    <p><a href=""id="c1">Tirupur</a></p>
+                    <p><a href=""id="c1">udupi</a></p>
+                    <p><a href=""id="c1">Vishakhapatnam</a></p>
+                  </div>
+                 </div>
+                </div>
+                <div class="dev1-r-content">
+                  <div class="dev1-heding-4">
+                   <i class="fa-solid fa-earth-americas" style="color: #c93713;"></i>
+                    International
+                  </div>
+                  <div class="dev1-contry">
+                  <i class="fa-solid fa-house"></i>&nbsp;&nbsp;<a href="" id="c1">NRI Home</a><br>
+                   <img src="images/US.png" alt=""height="20px" width="25px"><a href="" id="c1">US</a><br>
+                    <img src="images/uae.png" alt=""height="20px" width="25px"><a href=""id="c1">UAE</a><br>
+                    <img src="images/canada.png" alt=""height="20px" width="25px"><a href=""id="c1">Canada</a><br>
+                    <img src="images/australia.png" alt=""height="20px" width="25px"><a href=""id="c1">Australia</a><br>
+                    <img src="images/singapore.png" alt=""height="20px" width="25px"><a href=""id="c1">Singapore</a><br>
+                  </div>
+                </div>
+                </ul>
+              </div>
+            </div>
+          <div class="right-content">
+            <div class="mb-prime">
+              <a href="">MB Prime 
+              <i class="fa-solid fa-angle-down" style="color:white;" id="arrow"></i>
+              </a>
+              <ul class="prime-dropdown">
+                <div class="prime">
+                  <i class="fa-solid fa-crown" style="color: #FFD43B;"></i><br>
+                  <span id="heding" style="color: white;">Introducing</span>
+                  <span style="color:white">MB</span>
+                  <span style="color: #FFD43B;">Prime</span>
+                  <p>Pay Zero Commission | save time & Money</p>
+                </div>
+                <div class="c-1">
+                  <i class="fa-solid fa-check" style="color: #005000;"></i>
+                  Contact upto 30 Owners directly
+                </div>
+                <div class="c-1">
+                  <i class="fa-solid fa-check" style="color: #005000;"></i>
+                  Access to Prime Exclusive Properties
+                </div>
+                <button class="btn2">
+                   <a th:href="@{'/subscription'}">Join Now</a>
+                </button>
+              </ul>
+            </div>
+             
+          
+            <div class="dev1-login">
+     
+    <div th:if="${session.user == null}">
+        <a href="">
+            Login 
+            <i class="fa-solid fa-angle-down" style="color: #fafafa;"></i>
+        </a>
+        <ul class="dev1-drop-link">
+        <li><span class="divider">My Activity <hr></span></li>
+                <li id="list"><a href="">Requested Properties
+                  <span class="badge">NEW</span></a>
+                </li><br>
+                <li id="list"><a href="">Contacted Properties</a></li><br>
+                <li id="list"><a href="">Viewed Properties</a></li><br>
+                <li id="list"><a href="">Shortlisted Properties</a></li><br>
+                <li id="list"><a href="">Searches</a></li><hr><br>
+                <li class="recomdation" id="list"><a href="">Rcommendations</a></li>
+                <li class="profile" id="list"><a th:href="@{'/login'}">My Profile</a></li><hr>
+            <a th:href="@{'/login'}">
+              <button class="dev1-btn">
+               Login
+            </button>
+            </a>
+            <li>New to Paarsh?</li>
+            <p><a th:href="@{'/signup'}">Sign up</a></p>
+        </ul>
+    </div>
+
+     
+    <div th:if="${session.user != null}">
+        <a href="">
+            Welcome, <b th:text="${session.user.name}"></b>
+            <i class="fa-solid fa-angle-down" style="color: #fafafa;"></i>
+        </a>
+        <ul class="dev1-drop-link">
+        		<li><span class="divider">My Activity <hr></span></li>
+                <li id="list"><a href="">Requested Properties
+                  <span class="badge">NEW</span></a>
+                </li><br>
+                <li id="list"><a href="">Contacted Properties</a></li><br>
+                <li id="list"><a href="">Viewed Properties</a></li><br>
+                <li id="list"><a href="">Shortlisted Properties</a></li><br>
+                <li id="list"><a href="">Searches</a></li><hr><br>
+                <li class="recomdation" id="list"><a href="">Rcommendations</a></li>
+                <li class="profile" id="list"><a th:href="@{'/profile'}">My Profile</a></li><hr>
+            <li>
+                <a href="/logout">
+                    <button class="btn-log">Logout</button>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- <div id="userNotificationWrapper"
+     th:if="${session.user != null}"
+     th:attr="data-user-id=${session.user.id}">
+
+    <div class="bell-icon">
+        🔔
+        <span class="notifi-badge" id="userNotificationCount">0</span>
+    </div>
+     
+    <div id="userNotificationDropdown"
+         class="notification-card hidden">
+        <div class="empty">No notifications</div>
+        
+         <a href="${n.agent ? '/user/reject-reason-page/' + n.agent.id : '#'}"
+     title="View Reject Reason"
+      style="text-decoration:none; font-size:18px;">
+     👁️
+    </a>
+
+        
+    </div>
+</div> -->
+
+
+
+             <a th:href="@{'/agentpos'}">
+           <div class="dev1-postproperty" style="color:black;">
+                Post Property 
+                <span class="dev1-badge">FREE</span>
+           </div>
+           </a> 
+           
+
+          </div>
+        </div>
+    </header>

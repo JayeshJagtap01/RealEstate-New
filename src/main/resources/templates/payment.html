@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Payment</title>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+}
+
+.card-wrapper {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+/* LEFT IMAGE FULL COVER */
+.image-box {
+    width: 50%;
+    height: 100vh;
+    position: relative;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* RIGHT PAYMENT FULL HEIGHT */
+.payment-box {
+    width: 50%;
+    height: 100vh;
+    padding: 80px;
+    background: #f5f6fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+.image-box {
+    width: 50%;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.secure-text {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: white;
+    font-size: 22px;
+    font-weight: 600;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+}
+
+/* RIGHT PAYMENT SECTION */
+.payment-box {
+    width: 50%;
+    padding: 60px;
+    background: #f9f9fb;
+}
+
+.payment-box h2 {
+    margin-bottom: 30px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* PLAN BOX */
+.plan-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.plan-box p {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.badge {
+    background: linear-gradient(45deg,#667eea,#764ba2);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* PAYMENT METHOD */
+.payment-method {
+    margin-bottom: 30px;
+}
+
+.method-option {
+    background: white;
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.method-option:hover {
+    transform: scale(1.03);
+}
+
+.method-option input {
+    margin-right: 8px;
+}
+
+/* BUTTON */
+.pay-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#667eea,#764ba2);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.pay-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(118,75,162,0.4);
+}
+
+</style>
+</head>
+<body>
+
+<div class="card-wrapper">
+
+    <div class="image-box">
+    <img src="/images/nathana-reboucas-z300lDNWM_M-unsplash.jpg" alt="Secure Payment">
+
+    <div class="secure-text">
+        Fast • Secure • Encrypted Payment
+    </div>
+</div>
+
+    <!-- RIGHT PAYMENT SECTION -->
+    <div class="payment-box">
+        <h2>🔒 Secure Payment</h2>
+
+        <div class="plan-box">
+            <p>Plan: <span class="badge" id="planType" th:text="${plan}"></span></p>
+            <p>Amount: ₹ <strong id="planAmount" th:text="${amount}"></strong></p>
+        </div>
+
+        <div class="payment-method">
+            <p style="margin-bottom:10px;font-weight:500;">Select Payment Method</p>
+
+            <div class="method-option">
+                <input type="radio" name="paymentMethod" value="card" checked>
+                Card (Visa / Master / Rupay)
+            </div>
+
+            <div class="method-option">
+                <input type="radio" name="paymentMethod" value="upi">
+                UPI (GooglePay / PhonePe / Paytm)
+            </div>
+        </div>
+         <div id="qrSection" style="display:none; margin-bottom:20px; text-align:center;">
+    <div id="qrcode"></div>
+    <p style="margin-top:10px; font-size:14px;">Scan & Pay via UPI</p>
+</div>
+        <button class="pay-btn" onclick="proceedPayment()">Pay Now</button>
+    </div>
+
+</div>
+<script>
+
+/* const urlParams = new URLSearchParams(window.location.search);
+const paymentId = urlParams.get('paymentId');
+
+function proceedPayment() {
+    const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+    if (!paymentId) {
+        alert("Payment record not found.");
+        return;
+    }
+
+    fetch("/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            paymentId: paymentId,
+            paymentMethod: method
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.url) window.location.href = data.url;
+        else alert("Failed to create checkout session.");
+    })
+    .catch(err => alert("Error: " + err.message));
+} */
+
+const urlParams = new URLSearchParams(window.location.search);
+const paymentId = urlParams.get('paymentId');
+
+function proceedPayment() {
+
+    const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+    if (!paymentId) {
+        alert("Payment record not found.");
+        return;
+    }
+
+    // ✅ If UPI selected → Direct DB Update
+    if (method === "upi") {
+
+        fetch("/upi-payment-success", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                paymentId: paymentId
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === "success") {
+                alert("UPI Payment Successful!");
+                window.location.href = "/login";   // redirect after success
+            } else {
+                alert("UPI Payment Failed!");
+            }
+        })
+        .catch(err => alert("Error: " + err.message));
+
+        return;  // ⛔ STOP Stripe call
+    }
+
+    // ✅ If Card selected → Stripe flow
+    fetch("/create-checkout-session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            paymentId: paymentId,
+            paymentMethod: method
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.url) {
+            window.location.href = data.url;
+        } else {
+            alert("Failed to create checkout session.");
+        }
+    })
+    .catch(err => alert("Error: " + err.message));
+}
+
+
+
+const upiRadio = document.querySelector('input[value="upi"]');
+const cardRadio = document.querySelector('input[value="card"]');
+const qrSection = document.getElementById("qrSection");
+
+upiRadio.addEventListener("change", function() {
+    if (this.checked) {
+        qrSection.style.display = "block";
+        generateQR();
+    }
+});
+
+cardRadio.addEventListener("change", function() {
+    qrSection.style.display = "none";
+});
+
+function generateQR() {
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    const amount = document.getElementById("planAmount").innerText;
+
+    const upiId = "merchant123@okaxis";   // Demo UPI ID
+    const upiURL = `upi://pay?pa=${upiId}&pn=DemoCompany&am=${amount}&cu=INR`;
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: upiURL,
+        width: 180,
+        height: 180
+    });
+}
+
+</script>
+
+</body>
+</html>

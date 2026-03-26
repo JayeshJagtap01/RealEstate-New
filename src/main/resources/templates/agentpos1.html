@@ -1,0 +1,734 @@
+<!-- <!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post Property Agent</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{'/css/Agentpost.css'}">
+</head>
+<body>
+  <div class="container-shell">
+    <div class="row gx-4">
+     
+      <div class="col-12 col-lg-3">
+        <div class="card-stepper" style="position:fixed" >
+          <ul class="stepper">
+            <li class="active" id="step1Indicator" >
+              <div class="circle">1</div><div>
+              <div style="font-weight:600; cursor: pointer;">Basic Details</div>
+              <div class="meta">Step 1</div>
+            </div></li>
+            <li class="active" id="step2Indicator" >
+              <div class="circle">2</div>
+              <div>
+              <div style="font-weight:600; cursor: pointer;">Location Details</div>
+              <div class="meta">Step 2</div>
+            </div>
+          </li>
+            <li class="active" id="step3Indicator" >
+              <div class="circle">3</div>
+              <div>
+              <div style="font-weight:600; cursor: pointer;">Property Profile</div>
+              <div class="meta">Step 3</div>
+            </div>
+          </li>
+            
+            <li class="active" id="step4Indicator" >
+              <div class="circle">4</div>
+              <div>
+              <div style="font-weight:600; cursor: pointer;">Pricing & Others</div>
+              <div class="meta">Step 4</div>
+            </div>
+          </li>
+            <li class="active" id="step5Indicator" >
+              <div class="circle">5</div>
+              <div>
+              <div style="font-weight:600; cursor: pointer;">Amenities Section</div>
+              <div class="meta">Step 5</div>
+            </div>
+          </li>
+          <li class="active" id="step6Indicator" >
+              <div class="circle">6</div>
+              <div>
+              <div style="font-weight:600; cursor: pointer;">RERA & Company Details</div>
+              <div class="meta">Step 6</div>
+            </div>
+          </li>
+          </ul>
+
+          <div class="score-card">
+            <div class="score-ring" id="scoreRing">0%</div>
+            <div>
+              <div style="font-weight:700">Property Score</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <div class="col-12 col-lg-6">
+        Step 1
+   	<form th:action="@{/agentpos}" th:object="${agent}" method="post">
+        <div class="center-card" id="step1">
+          <h1>Welcome back Paarsh,</h1>
+          <p class="lead">Fill out basic details</p>
+ 
+          <label class="form-label" style="font-weight:600">I'm looking to</label>
+          <div class="toggle-pills mb-3 d-flex gap-2">
+          <input type="hidden" th:field="*{id}" />
+          
+          	 <input type="hidden" th:field="*{prop_role}" id="propRole">
+            <button type="button" class="btn btn-sm"  th:onclick="setRole('Sell', this)">Sell</button>   id="btnSell"
+            <button type="button" class="btn btn-sm"  th:onclick="setRole('Rent / Lease', this)">Rent / Lease</button> id="btnRent"
+            <button type="button" class="btn btn-sm" th:onclick="setRole(' PG', this)">PG</button>
+          </div>
+
+          <label class="form-label mt-3" style="font-weight:600">What kind of property do you have?</label>
+          <div class="radio-inline">
+            <div class="form-check">
+           
+              <input class="form-check-input" type="radio"  th:field="*{prop_type}" name="ptype" value="Residential" id="residential">
+              <label class="form-check-label" for="residential">Residential</label>
+            </div>
+            <div class="form-check">
+             
+               <input class="form-check-input" type="radio" th:field="*{prop_type}" name="ptype" value="Commercial" id="commercial">
+              <label class="form-check-label" for="commercial">Commercial</label>
+            </div>
+          </div>
+
+      
+        
+      
+		<div class="toggle-pills-resi" role="radiogroup" aria-label="Residential">
+		  
+		  <input type="radio" id="role-Flat/Apartment"   name="resi_role" th:field="*{resiType}" value="Flat/Apartment" hidden>
+		  <label for="role-Flat/Apartment" class="pill">Flat/Apartment</label>
+		
+		  <input type="radio" id="role-Independent House/ Villa"   name="resi_role" th:field="*{resiType}" value="Independent House/ Villa" hidden>
+		  <label for="role-Independent House/ Villa" class="pill">Independent House/ Villa</label>
+		
+		  <input type="radio" id="role-Independent/ Builder Floor"  name="resi_role" th:field="*{resiType}" value="Independent/ Builder Floor" hidden>
+
+		  <label for="role-Independent/ Builder Floor" class="pill">Independent/ Builder Floor</label>
+		
+		  <input type="radio" id="role-Plot/Land"     name="resi_role" th:field="*{resiType}" value="Plot/Land" hidden>
+		  <label for="role-Plot/Land" class="pill">Plot/Land</label>
+		
+		  <input type="radio" id="role-1 RK/ Studio Apartment"  name="resi_role" th:field="*{resiType}" value="1 RK/ Studio Apartment" hidden>
+		  <label for="role-1 RK/ Studio Apartment" class="pill">1 RK/ Studio Apartment</label>
+		
+		  <input type="radio" id="role-Serviced Apartment"  name="resi_role" th:field="*{resiType}" value="Serviced Apartment" hidden>
+		  <label for="role-Serviced Apartment" class="pill">Serviced Apartment</label>
+		
+		  <input type="radio" id="role-Farmhouse"  name="resi_role" th:field="*{resiType}" value="Farmhouse" hidden>
+		  <label for="role-Farmhouse" class="pill">Farmhouse</label>
+		
+		  <input type="radio" id="role-Others"  name="resi_role" th:field="*{resiType}" value="Others" hidden>
+		  <label for="role-Others" class="pill">Others</label>
+		
+		</div>
+		
+		<div class="toggle-pills-comm" role="radiogroup" aria-label="Commercial" style="height:150px; width:506px;">
+		
+		  <input type="radio" id="role-Office Space"   name="comm_role" th:field="*{comm_type}" value="Office Space" hidden>
+		  <label for="role-Office Space" class="pill">Office Space</label>
+		
+		  <input type="radio" id="role-Shop"   name="comm_role" th:field="*{comm_type}" value="Shop" hidden>
+		  <label for="role-Shop" class="pill">Shop</label>
+		
+		  <input type="radio" id="role-Showroom"     name="comm_role" th:field="*{comm_type}" value="Showroom" hidden>
+		  <label for="role-Showroom" class="pill">Showroom</label>
+		
+		  <input type="radio" id="role-Industrial Building"     name="comm_role" th:field="*{comm_type}" value="Industrial Building" hidden>
+		  <label for="role-Industrial Building" class="pill">Industrial Building</label>
+		
+		  <input type="radio" id="role-Warehouse"  name="comm_role" th:field="*{comm_type}" value="Warehouse" hidden>
+		  <label for="role-Warehouse" class="pill">Warehouse</label>
+		
+		  <input type="radio" id="role-Co-working Space"  name="comm_role" th:field="*{comm_type}" value="Co-working Space" hidden>
+		  <label for="role-Co-working Space" class="pill">Co-working Space</label>
+		
+		  <input type="radio" id="role-Commercial Land"  name="comm_role" th:field="*{comm_type}" value="Commercial Land" hidden>
+		  <label for="role-Commercial Land" class="pill">Commercial Land</label>
+		
+		  <input type="radio" id="role-Other"  name="comm_role" th:field="*{prop_role}" value="Other" hidden>
+		  <label for="role-Other" class="pill">Other</label>
+		
+		</div>
+		        
+
+          <div class="d-flex justify-content-start">
+            <button  class="btn btn-primary  px-4" id="continueBtn" style="margin-top:20px">Continue</button>
+          </div>
+        
+        </div>
+
+	        Step 2
+	        <div class="center-card d-none" id="step2">
+	  <h1>Where is your property located?</h1>
+	  <p class="lead">An accurate location helps you connect with the right buyers</p>
+	  
+	
+	 
+	<label class="form-label" for="city-input" style="font-weight:600">City</label>
+	<input type="text" id="city-input" th:field="*{loc_city}"  value="City" class="form-control" placeholder="Enter city" autocomplete="off" required>
+	<ul id="city-suggestions"></ul>
+	
+	  <div class="mb-3">
+	    <label class="form-label" style="font-weight:600">Locality</label>
+	    <input type="text" id="locality-input" th:field="*{loc_locality}" value="Locality" class="form-control" placeholder="Enter locality" required>
+	 	<ul id="locality-suggestions"></ul>
+	  </div>
+	
+	  <div class="mb-3">
+	    <label class="form-label" style="font-weight:600">Sub Locality (Optional)</label>
+	    <input type="text"  th:field="*{sub_locality}" value="Sub Locality (Optional)" class="form-control" placeholder="Enter sub locality" required>
+	  </div>
+	
+	  <div class="mb-3">
+	    <label class="form-label" style="font-weight:600">Apartment / Society</label>
+	    <input type="text" id="appartment-input" th:field="*{app_name}" value="Apartment / Society" class="form-control" placeholder="Enter apartment/society" required>
+	  </div>
+	
+	  <div class="mb-3">
+	    <label class="form-label" style="font-weight:600">House No. (Optional)</label>
+	    <input type="text" th:field="*{house_no}" value="House No. (Optional)" class="form-control" placeholder="Enter house no." required>
+	  </div>
+	
+	  <button type="button" class="btn btn-primary px-4" id="continueStep2">Continue</button>
+	</div>
+ 
+
+Step 3
+<div class="center-card d-none" id="step3">
+  <h1>Tell us about your property</h1>
+  <p class="lead">Your apartment is a</p>
+
+  <div class="toggle-pills-bhk mb-3 d-flex gap-2">
+    <input type="radio" th:field="*{flat_type}" value="2 BHK" name="apartmentType" id="bhk2" class="btn-check">
+    <label for="bhk2" class="btn btn-sm btn-round">2 BHK</label>
+
+    <input type="radio" th:field="*{flat_type}" value="3 BHK" name="apartmentType" id="bhk3" class="btn-check">
+    <label for="bhk3" class="btn btn-sm btn-round">3 BHK</label>
+
+    <input type="radio" th:field="*{flat_type}" value="Other" name="apartmentType" id="bhkOther" class="btn-check">
+    <label for="bhkOther" class="btn btn-sm btn-round">Other</label>
+  </div>
+
+  <label class="form-label fw-bold">No. of Bedrooms</label>
+  <div class="toggle-pills-bed mb-3 d-flex gap-2">
+    <input type="radio"  th:field="*{no_bed}" value="1" name="bedrooms" id="bed1" class="btn-check">
+    <label for="bed1" class="btn  btn-round">1</label>
+
+    <input type="radio"  th:field="*{no_bed}" value="2" name="bedrooms" id="bed2" class="btn-check">
+    <label for="bed2" class="btn btn-round">2</label>
+
+    <input type="radio"  th:field="*{no_bed}" value="3" name="bedrooms" id="bed3" class="btn-check">
+    <label for="bed3" class="btn  btn-round">3</label>
+
+    <input type="radio"  th:field="*{no_bed}" value="4" name="bedrooms" id="bed4" class="btn-check">
+    <label for="bed4" class="btn  btn-round">4</label>
+  </div>
+
+  <label class="form-label fw-bold">No. of Bathrooms</label>
+  <div class="toggle-pills-bath mb-3 d-flex gap-2">
+    <input type="radio"  th:field="*{no_bath}" value="1" name="bathrooms" id="bath1" class="btn-check">
+    <label for="bath1" class="btn  btn-round">1</label>
+
+    <input type="radio"  th:field="*{no_bath}" value="2" name="bathrooms" id="bath2" class="btn-check">
+    <label for="bath2" class="btn  btn-round">2</label>
+
+    <input type="radio"  th:field="*{no_bath}" value="3" name="bathrooms" id="bath3" class="btn-check">
+    <label for="bath3" class="btn  btn-round">3</label>
+
+    <input type="radio"  th:field="*{no_bath}" value="4" name="bathrooms" id="bath4" class="btn-check">
+    <label for="bath4" class="btn  btn-round">4</label>
+  </div>
+
+  <label class="form-label fw-bold">Balconies</label>
+  <div class="toggle-pills-balc mb-3 d-flex gap-2">
+    <input type="radio" th:field="*{no_balc}" value="0" name="balconies" id="bal0" class="btn-check">
+    <label for="bal0" class="btn  btn-round">0</label>
+
+    <input type="radio"  th:field="*{no_balc}" value="1" name="balconies" id="bal1" class="btn-check">
+    <label for="bal1" class="btn  btn-round">1</label>
+
+    <input type="radio"  th:field="*{no_balc}" value="2" name="balconies" id="bal2" class="btn-check">
+    <label for="bal2" class="btn  btn-round">2</label>
+
+    <input type="radio"  th:field="*{no_balc}" value="3" name="balconies" id="bal3" class="btn-check">
+    <label for="bal3" class="btn  btn-round">3</label>
+
+    <input type="radio"  th:field="*{no_balc}" value="More than 3" name="balconies" id="bal4" class="btn-check">
+    <label for="bal4" class="btn  btn-round">More than 3</label>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Carpet Area</label>
+    <div class="row g-2 mb-2">
+      <div class="col">
+        <input type="number" class="form-control" id="lengthInput" placeholder="Length (ft)">
+      </div>
+      <div class="col">
+        <input type="number" class="form-control" id="widthInput" placeholder="Width (ft)">
+      </div>
+    </div>
+    <div class="input-group">
+      <input type="text"  th:field="*{carp_area}"  class="form-control" id="carpetAreaInput" placeholder="Total Area (auto)">
+      <select class="form-select"  id="carpetUnitSelect">
+        <option  value="sq.ft">sq.ft</option>
+        <option  value="sq.m">sq.m</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="o_rooms">
+    <label class="title">Other Rooms (Optional)</label>
+    <div class="toggle-pills" style="width:550px;">
+     <input type="checkbox" id="poojaRoom"  th:field="*{o_room}" value="Pooja Room">
+    <label for="poojaRoom">Pooja Room</label>
+
+    <input type="checkbox" id="studyRoom"  th:field="*{o_room}" value="Study Room">
+    <label for="studyRoom">Study Room</label>
+
+    <input type="checkbox" id="servantRoom"  th:field="*{o_room}" value="Servant Room">
+    <label for="servantRoom">Servant Room</label>
+
+    <input type="checkbox" id="storeRoom"  th:field="*{o_room}" value="Store Room">
+    <label for="storeRoom">Store Room</label>
+      
+      
+    </div>
+  </div>
+
+  <label class="form-label fw-bold">Furnishing</label>
+  <div class="toggle-pills-furnish mb-3 d-flex gap-2" id="furnishingOptions">
+    <input type="radio"  th:field="*{furnishing}" value="Furnished" name="furnishing" id="furnished" class="btn-check">
+    <label for="furnished" class="btn  btn-round">Furnished</label>
+
+    <input type="radio"  th:field="*{furnishing}" value="Semi-furnished"  name="furnishing" id="semiFurnished" class="btn-check">
+    <label for="semiFurnished" class="btn  btn-round">Semi-furnished</label>
+
+    <input type="radio"  th:field="*{furnishing}" value="Unfurnished" name="furnishing" id="unfurnished" class="btn-check">
+    <label for="unfurnished" class="btn  btn-round">Unfurnished</label>
+  </div>
+
+  <label class="form-label fw-bold">Reserved Parking</label>
+  <div class="toggle-pills-parking d-flex align-items-center mb-3 gap-2">
+    <input   th:field="*{parking}"  class="form-control" placeholder="Covered Parking">
+    <input   th:field="*{parking}"  class="form-control" placeholder="Open Parking">
+  </div>
+
+  <label class="form-label fw-bold">Floor Details</label>
+  <div class="row g-2 mb-3">
+    <div class="col">
+      <input   th:field="*{floor}"  id="totalFloorsInput" class="form-control" placeholder="Total Floors">
+    </div>
+		<div class="col">
+		   	<select id="propertyFloorSelect" class="form-select" th:field="*{p_floor}">
+			  <option value="" selected disabled>Property on Floor</option>
+			  <option th:each="i : ${#numbers.sequence(0, 0)}"
+			          th:value="${i == 0 ? 'Ground Floor' : i + 'th Floor'}"
+			          th:text="${i == 0 ? 'Ground Floor' : i + 'th Floor'}"></option>
+		       </select>
+       </div>
+  </div>
+
+  <label class="form-label fw-bold">Availability Status</label>
+  <div class="toggle-pills-status mb-4 d-flex gap-2">
+    <input type="radio"  th:field="*{p_status}" value="Ready to Move" name="availability" id="btnReady" class="btn-check">
+    <label for="btnReady" class="btn  btn-round">Ready to Move</label>
+
+    <input type="radio"  th:field="*{p_status}" value="Under Construction" name="availability" id="btnUnder" class="btn-check">
+    <label for="btnUnder" class="btn  btn-round">Under Construction</label>
+  </div>
+
+  <div id="ageOfPropertySection" class="d-none mb-3">
+    <label class="form-label fw-bold">Age of Property</label>
+    <div class="toggle-pills-age mb-3 d-flex gap-2">
+      <input type="radio"  th:field="*{p_age}" value="0-1 years" name="age" id="age1" class="btn-check">
+      <label for="age1" class="btn  btn-round">0-1 years</label>
+
+      <input type="radio"  th:field="*{p_age}" value="1-5 years" name="age" id="age2" class="btn-check">
+      <label for="age2" class="btn  btn-round">1-5 years</label>
+
+      <input type="radio"  th:field="*{p_age}" value="5-10 years" name="age" id="age3" class="btn-check">
+      <label for="age3" class="btn  btn-round">5-10 years</label>
+
+      <input type="radio"  th:field="*{p_age}" value="10+ years" name="age" id="age4" class="btn-check">
+      <label for="age4" class="btn  btn-round">10+ years</label>
+    </div>
+  </div>
+
+  <div id="possessionBySection" class="d-none mb-3">
+    <label class="form-label fw-bold">Possession By</label>
+    <select class="form-select" th:field="*{possession}">
+      <option th:field="*{possession}" value="Within 6 months">Within 6 months</option>
+      <option th:field="*{possession}" value="Within 1 months">Within 1 year</option>
+      <option th:field="*{possession}" value="1-2 years">1-2 years</option>
+      <option th:field="*{possession}" value="More than 2 years">More than 2 years</option>
+    </select>
+  </div>
+
+  <button  type="button" class="btn btn-primary px-4" id="continueStep3">Continue</button>
+</div>
+
+Step 4
+	<div class="center-card d-none" id="step4">
+	  <h1>Add pricing and details...</h1>
+	    Ownership
+	    <section class="form-section" >
+	  <h2>Ownership</h2>
+	 <div class="option-group" id="ownershipOptions">
+	    <input type="radio" id="Freehold" name="Ownership"   th:field="*{ownership}"  value="Freehold" hidden>
+	        <label for="Freehold" class="pill-owner">Freehold</label>
+		
+		     <input type="radio" id="Leasehold" name="Ownership" th:field="*{ownership}"  value="Leasehold" hidden>
+		    <label for="Leasehold" class="pill-owner">Leasehold</label>
+		
+		    <input type="radio" id="Co-operative-society" name="Ownership" th:field="*{ownership}" value="Co-operative society" hidden>
+		    <label for="Co-operative-society" class="pill-owner">Co-operative society</label>
+		
+		    <input type="radio" id="Power-of-Attorney" name="Ownership" th:field="*{ownership}" value="Power of Attorney" hidden>
+		    <label for="Power-of-Attorney" class="pill-owner">Power of Attorney</label>
+	  </div>
+	</section>
+	
+	    <hr>
+	
+	    Price Details
+	    <section class="form-section">
+	      <h2>Price Details</h2>
+	      <div class="price-inputs">
+		  <div class="input-group">
+		    <label for="expectedPrice">₹ Expected Price</label>
+		    <input type="text" id="expectedPrice" th:field="*{price}" name="expectedPrice" placeholder="21,00,000">
+		  </div>
+		
+		  <div class="input-group">
+		    <label for="pricePerSqFt">₹ Price per sq.ft</label>
+		    <input type="text" id="pricePerSqFt" th:field="*{price_sq}" name="pricePerSqFt" placeholder="1,640" readonly>
+		  </div>
+		</div>
+		
+		<p class="price-text" id="priceText">₹ —</p>
+	
+	      <div class="checkbox-group">
+	        <label><input type="checkbox" id="allInclusivePrice" name="allInclusivePrice"> All inclusive price</label>
+	      </div>
+	       <div class="checkbox-group">
+	        <label><input type="checkbox" id="taxGovtCharges" name="taxGovtCharges"> Tax and Govt. charges excluded</label>
+	      </div>
+	
+	      <div class="checkbox-group">
+	        <label><input type="checkbox" id="priceNegotiable" name="priceNegotiable"> Price Negotiable</label>
+	      </div>
+	
+	      <a href="#" class="add-more">+ Add more pricing details</a>
+	    </section>
+	
+	    <hr>
+	
+	    Brokerage
+	  <section class="form-section">
+	 <h2>Do you charge brokerage?</h2>
+		 <div class="radio-group" id="brokerageOptions">
+	
+	       <div class="r-yes" style="display: flex; align-items:center; margin-bottom:6px">
+	        <input type="radio" name="brokerage" th:field="*{broker}" value="Yes">
+	        <label class="radio-label"> Yes</label>
+	       </div>
+	
+	       <div class="r-no" style="display: flex; text-align:center ;margin-bottom: 10px;">
+	         <input type="radio" name="brokerage" th:field="*{broker}" value="No">
+	        <label class="radio-label"> No</label>
+	       </div>
+	
+	      </div>
+	
+	
+		<div id="brokerageDetails" class="hidden">
+		    <div class="brokerage-type-options">
+		        <input type="radio" id="Fixed" name="brokerageType" value="Fixed" hidden>
+		        <label for="Fixed" class="pill">Fixed</label>
+		
+		        <input type="radio" id="Percentage" name="brokerageType" value="Percentage" hidden>
+		        <label for="Percentage" class="pill">Percentage of Price</label>
+		    </div>
+		
+		    <div class="input-group">
+		        <label for="brokerageAmount" style="margin-top: 10px;">Enter brokerage here</label>
+		        <input type="text" id="brokerageAmount" th:field="*{b_price}" placeholder="50,000 Or %">
+		    </div>
+		
+		    <div class="checkbox-group">
+		        <label><input type="checkbox" id="brokerageNegotiable"> Brokerage Negotiable</label>
+		    </div>
+		</div>
+		</section>
+		    <hr>
+		  
+		    <section class="form-section">
+		      <h2>What makes your property unique</h2>
+		      <p>Adding description will increase your listing visibility</p>
+		      <textarea th:field="*{description}" id="propertyDescription" name="propertyDescription" placeholder="Type message" minlength="30"></textarea>
+		      <div class="char-count d-flex justify-content-between">
+		        <small>Minimum: 30 characters required</small>
+		        <small id="charCounter">0/5000</small>
+		      </div>
+		    </section>
+		
+		    <button type="button" id="continueStep4" class="btn btn-primary mt-3">Continue</button>
+		</div>  
+
+	
+		  Step 5
+	 <div class="center-card d-none" id="step5">
+	    <div >
+	        <div>
+	
+     <h3 class="fw-semibold text-primary mb-3">Add amenities / unique features</h3>
+     <p class="text-muted small mb-4">
+         These fields are used to populate USP & captions. All fields on this page are optional.
+     </p>
+         
+            <h5 class="section-title">Amenities</h5>
+            <div class="tag-container mb-3 toggle-pills-ame">
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Maintenance Staff"> Maintenance Staff</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Water Storage"> Water Storage</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Security / Fire Alarm"> Security / Fire Alarm</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Visitor Parking"> Visitor Parking</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Feng Shui / Vastu Compliant"> Feng Shui / Vastu Compliant</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Park"> Park</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Intercom Facility"> Intercom Facility</label>
+  <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Lifts"> Lifts</label>
+</div> 
+
+
+           
+         <h5 class="section-title">Property Features</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="High Ceiling Height"> High Ceiling Height</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="False Ceiling Lighting"> False Ceiling Lighting</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Piped-gas"> Piped-gas</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Internet/Wi-Fi connectivity"> Internet/Wi-Fi connectivity</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Centrally Air Conditioned"> Centrally Air Conditioned</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Modular Kitchen"> Modular Kitchen</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Natural Light"> Natural Light</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Airy Rooms"> Airy Rooms</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Spacious Interiors"> Spacious Interiors</label>
+         </div>
+
+        
+         <h5 class="section-title">Society / Building Features</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Water softening plant"> Water softening plant</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Shopping Centr"> Shopping Centre</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value=" Fitness Centre / Gym"> Fitness Centre / Gym</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Swimming Pool"> Swimming Pool</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Club House / Community Center"> Club House / Community Center</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Security Personnel"> Security Personnel</label>
+         </div>
+
+        
+         <h5 class="section-title">Additional Features</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Separate entry for servant room"> Separate entry for servant room</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Waste Disposal"> Waste Disposal</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="No open drainage around"> No open drainage around</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Rain Water Harvesting"> Rain Water Harvesting</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Bank Attached Property"> Bank Attached Property</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Low Density Society"> Low Density Society</label>
+         </div>
+
+         
+         <h5 class="section-title">Water Source</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Municipal corporation"> Municipal corporation</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Borewell/Tank"> Borewell/Tank</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="24×7 Water"> 24×7 Water</label>
+         </div>
+
+        
+         <h5 class="section-title">Overlooking</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Pool"> Pool</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Park/Garden"> Park/Garden</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Main Road"> Main Road</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Others"> Others</label>
+         </div>
+
+        
+         <h5 class="section-title">Other Features</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="In a gated society"> In a gated society</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Corner Property"> Corner Property</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Pet Friendly"> Pet Friendly</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Wheelchair Friendly"> Wheelchair Friendly</label>
+         </div>
+
+       
+         <h5 class="section-title">Power Backup</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="None"> None</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Partial"> Partial</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Full"> Full</label>
+         </div>
+
+        
+         <h5 class="section-title">Property Facing</h5>
+         <div class="tag-container mb-3 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="North"> North</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="South"> South</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="East"> East</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="West"> West</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="North-East"> North-East</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="South-East"> South-East</label>
+         </div>
+
+         
+         <h5 class="section-title">Type of Flooring</h5>
+         <select th:field="*{amenities}" class="form-select mb-3">
+             <option th:field="*{amenities}" value="IPSFinish">IPS Finish</option>
+             <option th:field="*{amenities}" value="Marble">Marble</option>
+             <option th:field="*{amenities}" value="Vitrified">Vitrified</option>
+             <option th:field="*{amenities}" value="Tiles">Tiles</option>
+         </select>
+
+        
+         <h5 class="section-title">Width of Facing Road</h5>
+         <div class="d-flex gap-2 mb-3">
+             <input type="text"  th:field="*{amenities}" class="form-control w-25" placeholder="Enter width">
+             <select th:field="*{amenities}" class="form-select w-25">
+                 <option  value="Feet">Feet</option>
+                 <option value="Meters">Meters</option>
+             </select>
+         </div>
+
+        
+         <h5 class="section-title">Location Advantages</h5>
+         <div class="tag-container mb-4 toggle-pills-ame">
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Close to Metro Station"> Close to Metro Station</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Close to School"> Close to School</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Close to Hospital"> Close to Hospital</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Close to Market"> Close to Market</label>
+             <label class="tag"><input type="checkbox" th:field="*{amenities}" value="Close to Railway Station"> Close to Railway Station</label>
+         </div> 
+
+         <div class="text-center mt-4">
+             <button type="button"  id="continueStep5" class="btn btn-primary px-4 py-2 rounded-pill">Continue</button>
+         </div>
+	    </div>
+	    </div>
+	</div>
+	
+  Step 6
+	<div class="center-card d-none" id="step6">
+    
+    <h3>Before you Post... Let Buyers know <br> Who you are</h3>
+    <h5>These Details will help serious buyers to connect with you and inspire trust</h5>
+
+    <div class="rera">
+      <h4>Are you RERA registered ?</h4>
+      <div class="toggle-pills-rera mb-3">
+        <input type="radio" class="btn-check" th:field="*{rera_Reg}" value="Yes" id="btnyes" autocomplete="off">
+        <label class="btn btn-sm" for="btnyes">Yes</label>
+ 
+        <input type="radio" class="btn-check"  th:field="*{rera_Reg}" value="I have applied"  id="btnapplied" autocomplete="off">
+        <label class="btn btn-sm" for="btnapplied">I have applied</label>
+
+        <input type="radio" class="btn-check"  th:field="*{rera_Reg}" value="Not applicable"  id="btnnot" autocomplete="off">
+        <label class="btn btn-sm" for="btnnot">Not applicable</label>
+      </div>
+
+      <div class="rera_info" style="display: none;">
+        <h4>RERA Details</h4>
+        <div class="form-floating mb-3">
+          <input type="text" class="form-control" id="reraNumber" th:field="*{rera_RegNo}" value="RERA Registration number" placeholder="RERA Registration Number">
+          <label for="reraNumber">RERA Registration number</label>
+        </div>
+        <div class="form-floating">
+          <input type="text" class="form-control" id="state" th:field="*{rera_State}" value="State" placeholder="State">
+          <label for="state">State</label>
+        </div><br>
+      </div>
+
+      <label class="form-label fw-semibold">License Type</label>
+      <div class="toggle-pills-rera mb-3">
+        <input type="radio"  th:field="*{rera_LiceType}" value="Individual" class="btn-check" name="licenseType" id="btnindi" autocomplete="off">
+        <label class="btn btn-sm" for="btnindi">Individual</label>
+
+        <input type="radio"  th:field="*{rera_LiceType}" value="Firm" class="btn-check" name="licenseType" id="btnfirm" autocomplete="off">
+        <label class="btn btn-sm" for="btnfirm">Firm</label>
+      </div>
+    </div>
+
+    <div class="c_detail">
+      <h3>Company Details</h3>
+
+      <div class="mb-3">
+        <label class="form-label">Company Name</label>
+        <input type="text" th:field="*{rera_ComName}" value="Company Name" class="form-control" placeholder="Company name">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Company Address</label>
+        <input type="text" th:field="*{rera_ComAddr}" value="Company Address" class="form-control" placeholder="Company address">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">City</label>
+        <input type="text" th:field="*{rera_City}" value="City" class="form-control" placeholder="City">
+      </div>
+
+      <p>Describe your Company</p>
+      <textarea id="companyDescription" th:field="*{rera_Description}" placeholder="Write here what makes your company unique" minlength="30"></textarea>
+    </div>
+
+    <div class="contact_details">
+      <h3>Contact Details</h3>
+      <div class="form-floating mb-3">
+        <input type="text" th:field="*{rera_Mnum}" value="Mobile number" class="form-control" id="mobile1" placeholder="Mobile Number" pattern="[0-9]{10}"
+			title="Please enter a 10-digit contact number" onblur="validateMobileNo()" oninput="removeError()" maxlength="10">
+        <label for="mobile1">Mobile number</label>
+      </div>
+      <div class="form-floating">
+        <input type="text"  th:field="*{rera_MnumOp}" value="Mobile number (optional)" class="form-control" id="mobile2" placeholder="Mobile Number (optional)" pattern="[0-9]{10}"
+			title="Please enter a 10-digit contact number" onblur="validateMobileNo()" oninput="removeError()" maxlength="10">
+        <label for="mobile2">Mobile number (optional)</label>
+      </div>
+    </div><br>
+
+    <div class="post">
+      <button type="submit" class="btn btn-primary" th:href="@{'/success'}">Post Property</button>
+      <p style="font-size: 12px; margin-top:10px">
+        By clicking on Post Property you accept our
+        <a href="#">Privacy Policy</a> and <a href="#">Terms & Conditions</a>
+      </p>
+    </div>
+  </div>
+</form>
+  </div>
+      <div class="col-12 col-lg-3">
+        <div class="right-card">
+          <h6 style="font-weight:700">LIMITED-TIME RESIDENTIAL & COMMERCIAL OFFERS</h6>
+          <div class="offer"><div style="font-weight:700">On Rent/Lease <span class="badge bg-info text-dark" style="float:right">RENT</span></div><div class="meta">75% off for rent upto ₹15,000<br>50% off for rent above ₹15,000</div></div>
+          <div class="offer"><div style="font-weight:700">Resale offers <span class="badge bg-danger" style="float:right">SALE</span></div><div class="meta">50% off for price up to ₹50 Lakh</div></div>
+          <div style="font-size:12px;color:var(--muted);margin-top:14px">Need help ? You can email us at <u>services@99acres.com</u> or call us at <b>1800 41 99099</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+
+ 
+  <script th:src="@{'/js/Agentpost.js'}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+</body>
+</html> -->

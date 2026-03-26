@@ -1,0 +1,252 @@
+@charset "UTF-8";
+
+    body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+     .label{
+    cursor: pointer;
+    }
+     .signup_head {
+        background-color: #e53935;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+
+    }
+    .left-section {
+      background-image: url("/images/leftPanel-Bg.jpg");
+      background-size: cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px;
+      height: 820px;
+    }
+    .left-section h4 {
+      font-weight: bold;
+      margin-bottom: 20px;
+      line-height: 35px;
+    }
+    .left-section ul {
+      list-style: none;
+      padding: 0;
+      line-height: 40px;
+      margin-bottom: 20rem;
+    }
+    .left-section ul li::before {
+      content: "✔";
+      margin-right: 8px;
+      color: #00ff99;
+    }
+    .right-section {
+        background: url("/images/signup-img.png")repeat 25px top #f2f2f2;
+      background-attachment: fixed; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+      
+    }
+    .signup-card {
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 380px;
+      margin-bottom: 10rem;
+    }
+    .btn-signup {
+      background-color: #e53935;
+      color: white;
+      font-weight: bold;
+    }
+    .btn-signup:hover {
+      background-color: #c62828;
+      color: white;
+    }
+    .footer-links {
+      background-color:red;
+      text-align: center;
+      padding: 15px 0;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+      color: white;
+      
+    }
+    .footer-links1 a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 14px;
+    }
+ 
+   
+        .captcha-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        .captcha-image-wrapper {
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            flex-shrink: 0;
+            width: 120px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            background-color: #f8f8f8;
+        }
+        .captcha-image {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #555;
+            letter-spacing: 2px;
+            transform: rotate(-5deg);
+            user-select: none;
+            opacity: 0.7;
+        }
+        .captcha-refresh {
+            font-size: 20px;
+            color: #888;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .captcha-input {
+            flex-grow: 1;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight:700;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .captcha-input:focus {
+            border-color: #007bff;
+        }
+        
+          .forget-password{
+           text-align: center;
+          margin-top: 20px;
+          
+           }
+           
+           .forget-password a {
+           text-decoration: none;
+        color: #007bff;
+         }
+         
+        .forget-password a:hover{
+          text-decoration: underline;
+        } 
+        
+        
+         
+      .signup-row {
+      width: 100%;
+     background: #f5f5f5;
+    padding: 30px;
+    text-align: center;
+    font-size: 15px;
+    color: #333;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+  .signup-row a {
+    color: #d32f2f;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+ 
+/* 📱 Small devices (phones, up to 576px) */
+@media (max-width: 576px) {
+  .left-section {
+    height: auto;
+    padding: 20px;
+    text-align: center;
+    background-position: center;
+  }
+
+  .left-section h4 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .left-section ul {
+    line-height: 28px;
+    margin-bottom: 2rem;
+  }
+
+  .signup-card {
+    max-width: 100%;
+    padding: 20px;
+    margin: 20px 0;
+  }
+
+  .btn-signup {
+    font-size: 14px;
+  }
+
+  .footer-links1 a {
+    display: block;
+    margin: 5px 0;
+  }
+}
+
+/* 📱 Medium devices (tablets, up to 768px) */
+@media (max-width: 768px) {
+  .left-section {
+    height: auto;
+    padding: 30px;
+  }
+
+  .signup-card {
+    max-width: 90%;
+    margin: 40px auto;
+  }
+
+  .left-section ul {
+    margin-bottom: 5rem;
+  }
+
+  .footer-links1 a {
+    font-size: 12px;
+  }
+}
+
+/* 💻 Large devices (desktops up to 1200px) */
+@media (max-width: 1200px) {
+  .left-section {
+    height: auto;
+    padding: 30px;
+  }
+
+  .signup-card {
+    max-width: 420px;
+    padding: 25px;
+  }
+}
+
+/* 🖥️ Extra large screens (above 1400px) */
+@media (min-width: 1400px) {
+  .signup-card {
+    max-width: 450px;
+  }
+
+  .left-section {
+    padding: 60px;
+  }
+
+  .left-section h4 {
+    font-size: 24px;
+  }
+}

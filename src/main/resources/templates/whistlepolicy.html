@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"
+       xmlns:th="http://www.thymeleaf.org"
+       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+
+	<meta charset="UTF-8">
+    <title>Whistle Blower Policy | Paarsh</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+	
+
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #ffffff;
+            padding: 16px 32px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #d8232a;
+        }
+
+        /* Page title bar */
+        .page-title {
+            background: #f5f1e8;
+            padding: 12px 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        /* Content */
+        .container {
+            background: #ffffff;
+            margin: 24px;
+            padding: 32px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        h3 {
+            margin-top: 28px;
+            font-size: 16px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<!-- Page title -->
+<div class="page-title">
+    Whistle Blower Policy
+</div>
+
+<!-- Content -->
+<div class="container">
+
+    <h3>Introduction</h3>
+    <p>
+        In terms of the applicable provisions of the Companies Act, 2013 read with
+        relevant Rules made thereunder, the Paarsh Project has adopted this Whistle
+        Blower Policy to provide a mechanism for reporting unethical behavior,
+        actual or suspected fraud, violation of the Company’s Code of Conduct,
+        or misuse of authority.
+    </p>
+
+    <ul>
+        <li>Every listed entity as per applicable laws</li>
+        <li>Companies accepting public deposits</li>
+        <li>Companies with borrowings exceeding statutory limits</li>
+    </ul>
+
+    <p>
+        This policy encourages stakeholders to report concerns in good faith
+        without fear of retaliation.
+    </p>
+
+    <h3>1. Objective</h3>
+    <p>
+        The objective of this policy is to provide employees, partners, vendors,
+        and other stakeholders a secure and transparent mechanism to report
+        unethical practices, misconduct, or violations of applicable laws.
+    </p>
+
+    <h3>2. Definitions</h3>
+    <ul>
+        <li><strong>Company:</strong> Paarsh Project and its associated entities.</li>
+        <li><strong>Employee:</strong> Any employee, intern, or contractual staff.</li>
+        <li><strong>Whistle Blower:</strong> A person making a protected disclosure.</li>
+        <li><strong>Protected Disclosure:</strong> Disclosure of unethical practices.</li>
+    </ul>
+
+    <h3>3. Scope</h3>
+    <p>
+        This policy covers reporting of any improper activity including but not
+        limited to fraud, corruption, misrepresentation, data misuse, or
+        violation of company policies.
+    </p>
+
+    <h3>4. Protection Against Retaliation</h3>
+    <p>
+        Paarsh Project strictly prohibits retaliation against whistle blowers who
+        report concerns in good faith. Any act of retaliation will be treated as
+        a serious violation.
+    </p>
+
+    <h3>5. Reporting Mechanism</h3>
+    <p>
+        Concerns may be reported via official communication channels provided by
+        the organization. All reports will be handled confidentially and
+        investigated appropriately.
+    </p>
+
+    <h3>6. Conclusion</h3>
+    <p>
+        This Whistle Blower Policy reinforces Paarsh Project’s commitment to
+        ethical conduct, transparency, and accountability.
+    </p>
+
+</div>
+
+<!-- FOOTER -->
+<div th:replace="~{footer :: mainFooter}"></div>
+
+</body>
+</html>

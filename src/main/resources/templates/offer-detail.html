@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${offer.bankName} + ' Home Loan Offer'">Bank Offer</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  
+  <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+  
+  
+  
+  
+
+  <style>
+    body{background:#f6f7fb;}
+    .card-soft{border:0;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.06);background:#fff;}
+    .muted{color:#7b8696;}
+    .logo{
+      width:56px;height:56px;object-fit:contain;
+      border:1px solid #eee;border-radius:12px;background:#fff;padding:6px;
+    }
+    .badge-rate{background:#e8f5e9;color:#1b5e20;}
+    .feature li{margin-bottom:6px;}
+    .stickyBox{position:sticky;top:16px;}
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav class="bg-white border-bottom">
+  <div class="container py-3 d-flex justify-content-between align-items-center">
+    <a href="/offers" class="btn btn-outline-secondary btn-sm">← Back to offers</a>
+    <a href="/" class="btn btn-outline-secondary btn-sm">Home</a>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <div class="row g-4">
+
+    <!-- LEFT: OFFER DETAILS -->
+    <div class="col-lg-8">
+
+      <!-- Bank Summary -->
+      <div class="card-soft p-4 mb-3">
+        <div class="d-flex gap-3 align-items-start">
+          <img th:if="${offer.logoUrl != null && offer.logoUrl != ''}"
+               th:src="${offer.logoUrl}" class="logo" alt="logo">
+          <div>
+            <h2 class="mb-1" th:text="${offer.bankName}">Bank Name</h2>
+            <div class="muted" th:text="${offer.loanType}">Home Loan</div>
+
+            <div class="d-flex gap-2 mt-2">
+              <span th:if="${offer.recommended == true}" class="badge text-bg-primary">Recommended</span>
+              <span th:if="${offer.bestDeal == true}" class="badge text-bg-warning">Best Deal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Numbers -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-4">
+          <div class="card-soft p-3 text-center">
+            <div class="muted small">Interest Rate</div>
+            <div class="fs-4 fw-bold badge-rate mt-1"
+                 th:text="${offer.interestRate} + '%'">8.45%</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-soft p-3 text-center">
+            <div class="muted small">Processing Fee</div>
+            <div class="fs-5 fw-bold mt-1"
+                 th:text="${offer.processingFee}">₹2,999</div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-soft p-3 text-center">
+            <div class="muted small">Tenure</div>
+            <div class="fs-5 fw-bold mt-1"
+                 th:text="${offer.minTenureYears} + ' - ' + ${offer.maxTenureYears} + ' yrs'">
+              5 - 30 yrs
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan Range -->
+      <div class="card-soft p-4 mb-3">
+        <h5 class="mb-2">Loan Amount Range</h5>
+        <div class="fw-semibold"
+             th:text="'₹' + ${offer.minAmount} + '  to  ₹' + ${offer.maxAmount}">
+          ₹5L to ₹5Cr
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div class="card-soft p-4">
+        <h5 class="mb-3">Features & Benefits</h5>
+        <ul class="feature"
+            th:if="${offer.features != null}">
+          <li th:each="f : ${#strings.arraySplit(offer.features, ',')}"
+              th:text="${f}">Feature</li>
+        </ul>
+        <div class="muted" th:if="${offer.features == null}">
+          No additional features mentioned.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: APPLY BOX -->
+    <div class="col-lg-4">
+      <div class="card-soft p-4 stickyBox">
+        <h5 class="mb-2">Apply for this Loan</h5>
+        <div class="muted small mb-3">
+          Quick application • No impact on credit score
+        </div>
+
+        <a class="btn btn-success w-100 mb-2"
+           th:href="@{/apply(offerId=${offer.id})}">
+          Apply Now
+        </a>
+
+        <a th:if="${offer.bankUrl != null && offer.bankUrl != ''}"
+           class="btn btn-outline-primary w-100 mb-3"
+           th:href="${offer.bankUrl}" target="_blank">
+          Visit Bank Website
+        </a>
+
+        <hr>
+
+        <div class="small muted">
+          ✔ Trusted banks<br>
+          ✔ Fast processing<br>
+          ✔ Dedicated loan expert
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div th:replace="~{footer :: mainFooter}"></div>
+</body>
+</html>

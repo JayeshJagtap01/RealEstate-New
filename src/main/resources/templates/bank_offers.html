@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+<meta charset="UTF-8">
+<title>Home Loan Offers</title>
+ <link rel="stylesheet" th:href="@{/css/footer.css}"> 
+	<link rel="stylesheet" th:href="@{/css/index.css}"> 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+background:#f6f7fb;
+font-family:Arial;
+}
+
+.offerContainer{
+max-width:1100px;
+margin:auto;
+padding:40px 20px;
+}
+
+.pageTitle{
+font-size:28px;
+font-weight:700;
+margin-bottom:30px;
+}
+
+.offerCard{
+background:white;
+border-radius:12px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 3px 12px rgba(0,0,0,0.07);
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:0.2s;
+}
+
+.offerCard:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 18px rgba(0,0,0,0.10);
+}
+
+.bankSection{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.bankLogo{
+width:60px;
+height:60px;
+object-fit:contain;
+}
+
+.bankName{
+font-weight:600;
+font-size:17px;
+}
+
+.loanType{
+font-size:13px;
+color:#777;
+}
+
+.features{
+font-size:13px;
+color:#666;
+margin-top:4px;
+}
+
+.rate{
+font-size:24px;
+font-weight:700;
+color:#28a745;
+}
+
+.info{
+font-size:13px;
+color:#777;
+}
+
+.badgeTag{
+background:#e6f3ff;
+color:#007bff;
+font-size:11px;
+padding:3px 8px;
+border-radius:4px;
+margin-left:8px;
+}
+
+.bestDeal{
+background:#ffe9cc;
+color:#ff8800;
+}
+
+.applyBtn{
+background:#d8232a;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:6px;
+font-weight:600;
+}
+
+.applyBtn:hover{
+background:#b71c1c;
+}
+
+</style>
+
+</head>
+
+<body>
+<div th:replace="header :: mainheader"></div>
+<div class="offerContainer">
+
+<div class="pageTitle">
+Best Home Loan Offers
+</div>
+
+
+<!-- OFFER CARD -->
+<div th:each="offer : ${offers}" class="offerCard">
+
+<!-- LEFT -->
+<div class="bankSection">
+
+<img th:src="'data:image/png;base64,' + ${offer.bankLogo}" class="bankLogo">
+
+<div>
+
+<div class="bankName">
+
+<span th:text="${offer.bankName}"></span>
+
+<span class="badgeTag"
+      th:if="${offer.badge == 'Recommended'}">
+Recommended
+</span>
+
+<span class="badgeTag bestDeal"
+      th:if="${offer.badge == 'Best Deal'}">
+Best Deal
+</span>
+
+</div>
+
+<div class="loanType"
+     th:text="${offer.offerTitle}">
+</div>
+
+<div class="features"
+     th:text="${offer.description}">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- CENTER -->
+<div>
+
+<div class="rate">
+<span th:text="${offer.interestRate}"></span>% p.a
+</div>
+
+<div class="info">
+Loan ₹ <span th:text="${offer.minAmount}"></span> -
+<span th:text="${offer.maxAmount}"></span>
+</div>
+
+<div class="info">
+Tenure
+<span th:text="${offer.minTenure}"></span> -
+<span th:text="${offer.maxTenure}"></span> years
+</div>
+
+<div class="info">
+Processing Fee:
+₹ <span th:text="${offer.processingFee}"></span>
+</div>
+
+</div>
+
+
+<!-- RIGHT -->
+<div>
+
+<a th:href="${offer.applyLink}" target="_blank">
+
+<button class="applyBtn">
+Apply Now
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+
+</div>
+<div th:replace="footer :: mainFooter"></div>
+</body>
+</html>

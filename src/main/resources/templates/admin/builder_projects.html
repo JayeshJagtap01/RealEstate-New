@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+   <html lang="en" xmlns:th="http://www.thymeleaf.org">
+   <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!--=============== REMIXICONS ===============-->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="">
+
+      <!--=============== CSS ===============-->
+      <link rel="stylesheet" th:href="@{/assets/css/styles.css}">
+      <link rel="stylesheet" th:href="@{/assets/css/export.css}">
+
+      <title>Responsive sidebar menu - Bedimcode</title>
+   </head>
+   <body>
+      <!-- Sidebar bg -->
+      <!-- <img src="assets/img/sidebar-bg.jpg" alt="sidebar img" class="bg-image"> -->
+
+      <!--=============== HEADER ===============-->
+      <div th:replace="admin/mainDashboard :: adminHeader"></div>
+
+      <!--=============== SIDEBAR ===============-->
+      <div class="sidebar" id="sidebar" th:fragment="adminSidebar">
+         <nav class="sidebar__container">
+         	<div class="sidebar__logo">
+            	-------
+               <!-- <img src="assets/img/Paarsh.png" alt="" class="sidebar__logo-text"> -->
+            </div>
+            <div class="sidebar__content">
+
+               <div class="sidebar__list">
+                  <a th:href="@{/mainDashboard}" class="sidebar__link">
+                     <i class="ri-home-5-line"></i>
+                     <span class="sidebar__link-name">Dashboard</span>
+                     <span class="sidebar__link-floating">Dashboard</span>
+                  </a>
+
+                  <a th:href="@{/admin/all_users}" class="sidebar__link">
+                     <i class="ri-user-3-line"></i>
+                     <span class="sidebar__link-name">All Users</span>
+                     <span class="sidebar__link-floating">All Users</span>
+                  </a>
+
+                  <a th:href="@{/propertyTable}" class="sidebar__link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Properties</span>
+                     <span class="sidebar__link-floating">Properties</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/builder_projects}" class="sidebar__link active-link">
+                     <i class="ri-file-list-3-line"></i>
+                     <span class="sidebar__link-name">Projects</span>
+                     <span class="sidebar__link-floating">Projects</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/loanApplications}" class="sidebar__link"> 
+                     <i class="ri-bank-card-line"></i> 
+                     <span class="sidebar__link-name">Loan</span> 
+                     <span class="sidebar__link-floating">Loan Applications</span> 
+                  </a>
+
+                  <a th:href="@{/admin/Alladmins}" class="sidebar__link">
+                     <i class="ri-shield-user-line"></i>
+                     <span class="sidebar__link-name">Admins</span>
+                     <span class="sidebar__link-floating">Admins</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-notification-2-line"></i>
+                     <span class="sidebar__link-name">Notifications</span>
+                     <span class="sidebar__link-floating">Notifications</span>
+                  </a>
+                  
+                  <a th:href="@{/admin/leads}" class="sidebar__link">
+                     <i class="ri-user-star-line"></i>
+                     <span class="sidebar__link-name">Lead Mgt</span>
+                     <span class="sidebar__link-floating">Lead Mgt</span>
+                  </a>
+
+                  <a th:href="@{/subscriptionlist}" class="sidebar__link">
+                     <i class="ri-add-box-line"></i>
+                     <span class="sidebar__link-name">Subscription</span>
+                     <span class="sidebar__link-floating">Subscription</span>
+                  </a>
+
+                  <a th:href="@{'#'}" class="sidebar__link">
+                     <i class="ri-settings-3-line"></i>
+                     <span class="sidebar__link-name">Settings</span>
+                     <span class="sidebar__link-floating">Settings</span>
+                  </a>
+               </div>
+
+            </div>
+
+         </nav>
+      </div>
+
+      
+      <!--=============== MAIN ===============-->
+      <main class="main container" id="main">
+
+         <div class="card-wrapper">
+
+            <div class="dashboard-card">
+			   <div class="card-count" th:text="${totalBuilders}">0</div>
+			   <div class="card-title">Total Projects</div>
+			   <!-- <div class="card-action" onclick="filterByCard('')">
+			      <i class="ri-eye-line"></i>
+			   </div> -->
+			</div>
+			
+			<div class="dashboard-card">
+			   <div class="card-count" th:text="${approvedCount}">0</div>
+			   <div class="card-title">Approval Projects</div>
+			   <!-- <div class="card-action" onclick="filterByCard('approved')">
+			      <i class="ri-eye-line"></i>
+			   </div> -->
+			</div>
+
+            <div class="dashboard-card">
+			   <div class="card-count" th:text="${pendingCount}">0</div>
+			   <div class="card-title">Pending Projects</div>
+			   <!-- <div class="card-action" onclick="filterByCard('pending')">
+			      <i class="ri-eye-line"></i>
+			   </div> -->
+			</div>
+
+			<div class="dashboard-card">
+			   <div class="card-count" th:text="${rejectedCount}">0</div>
+			   <div class="card-title">Rejected Projects</div>
+			   <!-- <div class="card-action" onclick="filterByCard('rejected')">
+			      <i class="ri-eye-line"></i>
+			   </div> -->
+			</div>
+         </div>
+         
+         <div class="property-filter-bar">
+
+		   <div class="highlight"></div>
+		
+		   <div class="filter-option active" onclick="filterByCard('')">Total projects</div>
+		   <div class="filter-option" onclick="filterByCard('approved')">Approved projects</div>
+		   <div class="filter-option" onclick="filterByCard('pending')">Pending projects</div>
+		   <div class="filter-option" onclick="filterByCard('rejected')">Rejected projects</div>
+		
+		 </div>
+         
+
+         <div class="property-table-section">
+
+            <div class="table-header">
+               <h3>Recent Projects</h3>
+			
+			  <select id="pageFilter" onchange="admin_changePageSize()">
+			    <option value="5">5 / page</option>
+			    <option value="10" selected>10 / page</option>
+			    <option value="20">20 / page</option>
+			  </select>
+				
+			  <button class="add-btn" onclick="ExportPopup()">+ Export Data</button>
+              <button class="add-btn" onclick="openAddAdmin()">+ Add builder</button>
+            </div>
+
+            <div class="table-responsive">
+               <table class="property-table">
+                  <thead>
+                     <tr>
+                        <th><input type="checkbox" id="selectAll"></th>
+                        <th>ID</th>
+			            <th>Project</th>
+			            <th>PostedBy</th>
+			            <th>Type</th>
+			            <th>Category</th>
+			            <th>City</th>
+			            <th>Locality</th>
+			            <th>Price</th>
+			            <th>Status</th>
+			            <th>Feature</th>
+			            <th>Actions</th>
+                     </tr>
+                  </thead>
+                  <tbody>
+                     <tr th:each="builder : ${builders}" th:class="'property-row ' + ${#strings.toLowerCase(builder.approvalStatus)}">
+			            <td><input type="checkbox" class="rowCheckbox"></td>
+			            <td th:text="${builder.id}"></td>
+			            <td th:text="${builder.projectName}"></td>
+			            <td th:text="${builder.builderName}"></td>
+			           	<td th:text="${builder.listingType}"></td>
+			            <td th:text="${builder.propertyCategory}"></td>
+			            <td th:text="${builder.city}"></td>
+			            <td th:text="${builder.locality}"></td>
+			            <td th:text="${builder.price}"></td>
+			            <td th:text="${builder.approvalStatus}" th:class="'status ' + ${#strings.toLowerCase(builder.approvalStatus)}"></td>
+			            <td>
+							
+							<span th:if="${builder.featured}"
+						          class="badge bg-success">
+						          Featured 
+						    </span>
+							
+						    <a th:if="${!builder.featured}"
+						       th:href="@{/admin/project/feature/{id}(id=${builder.id})}"
+						       class="btn btn-warning btn-sm">
+						       Add Featured
+						    </a>
+						
+						    <a th:if="${builder.featured}"
+						       th:href="@{/admin/project/unfeature/{id}(id=${builder.id})}"
+						       class="btn btn-danger btn-sm">
+						       UnFeatured
+						    </a>
+							
+						</td>
+			            <td>
+			            	<div class="action-buttons">
+			            		<!-- View Builder Project -->
+								<a th:href="@{/admin/builder_projects/view/{id}(id=${builder.id})}"
+								   class="icon-btn icon-view"
+								   title="View">
+								   <i class="ri-eye-line"></i>
+								</a>
+								
+								<form th:if="${builder.approvalStatus != null and builder.approvalStatus.name() == 'PENDING'}"
+								      th:action="@{/admin/builder_projects/approve/{id}(id=${builder.id})}"
+								      method="post"
+								      style="display:inline;">
+								    <button type="submit"
+								            class="icon-btn icon-approve"
+								            title="Approve"
+								            onclick="return confirm('Approve this project?')">
+								        <i class="ri-check-line"></i>
+								    </button>
+								</form>
+								
+								<form th:if="${builder.approvalStatus != null and builder.approvalStatus.name() == 'PENDING'}"
+								      th:action="@{/admin/builder_projects/reject/{id}(id=${builder.id})}"
+								      method="post"
+								      style="display:inline;">
+								    <button type="submit"
+								            class="icon-btn icon-reject"
+								            title="Reject"
+								            onclick="return confirm('Reject this project?')">
+								        <i class="ri-close-line"></i>
+								    </button>
+								</form>
+								
+								<!-- Delete Builder Project -->
+								<form th:action="@{/admin/builder_projects/delete/{id}(id=${builder.id})}" 
+								      method="post"
+								      style="display:inline;">
+								
+								    <button type="submit"
+								            class="icon-btn icon-delete"
+								            onclick="return confirm('Delete this project?')">
+								        <i class="ri-delete-bin-line"></i>
+								    </button>
+								
+								</form>
+			            	</div>
+			            </td>
+			        </tr>
+                  </tbody>
+               </table>
+               
+               <div id="builderExportPopup" class="builder-export-wrapper">
+				   <div class="builder-export-container">
+				
+				      <div class="builder-export-header">
+				         <h3>Selected Builder Projects</h3>
+				
+				         <div class="builder-export-actions">
+				            <button onclick="exportSelected('pdf')">PDF</button>
+				            <button onclick="exportSelected('excel')">Excel</button>
+				            <button onclick="exportSelected('csv')">CSV</button>
+				            <button onclick="exportSelected('print')">Print</button>
+				            <button onclick="closeExportPopup()">✖</button>
+				         </div>
+				      </div>
+				
+				      <div class="builder-preview-section">
+				
+				         <div th:each="builder : ${builders}"
+				              class="builder-project-card"
+				              th:attr="data-id=${builder.id}"
+				              style="display:none">
+				
+				            <div class="builder-card-row">
+				               <span>ID :</span>
+				               <p th:text="${builder.id}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Project Name :</span>
+				               <p th:text="${builder.projectName}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Builder Name :</span>
+				               <p th:text="${builder.builderName}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>City :</span>
+				               <p th:text="${builder.city}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Locality :</span>
+				               <p th:text="${builder.locality}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Price :</span>
+				               <p th:text="${builder.price}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Project Status :</span>
+				               <p th:text="${builder.projectStatus}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Launch Date :</span>
+				               <p th:text="${builder.launchDate}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Completion Date :</span>
+				               <p th:text="${builder.completionDate}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Project Size :</span>
+				               <p th:text="${builder.projectSize}"></p>
+				            </div>
+				
+				            <div class="builder-card-row">
+				               <span>Project Type :</span>
+				               <p th:text="${builder.projectType}"></p>
+				            </div>
+				
+				         </div>
+				
+				         <!-- navigation buttons -->
+				         <div class="builder-card-navigation">
+				            <button onclick="prevCard()">Back</button>
+				            <button onclick="nextCard()">Next</button>
+				         </div>
+				
+				      </div>
+				
+				   </div>
+				</div>       
+            </div>
+
+         </div>
+
+      </main> 
+	
+	  <script>
+	  	//export data logic
+		let selectedProperties = [];
+		let currentIndex = 0;
+		
+		/* OPEN EXPORT POPUP */
+		function ExportPopup(){
+		
+		let selected = document.querySelectorAll(".rowCheckbox:checked");
+		
+		if(selected.length === 0){
+		alert("Please select rows");
+		return;
+		}
+		
+		selectedProperties = [];
+		currentIndex = 0;
+		
+		selected.forEach(cb => {
+		
+		let row = cb.closest("tr");
+		let cols = row.querySelectorAll("td");
+		
+		selectedProperties.push({
+		id: cols[1].innerText
+		});
+		
+		});
+		
+		showCard();
+		
+		document.getElementById("builderExportPopup").style.display = "flex";
+		
+		}
+		
+		
+		/* SHOW CARD */
+		function showCard(){
+		
+		let cards = document.querySelectorAll(".builder-project-card");
+		
+		/* hide all */
+		cards.forEach(card=>{
+		card.style.display="none";
+		});
+		
+		/* selected id */
+		let id = selectedProperties[currentIndex].id;
+		
+		/* show matched card */
+		cards.forEach(card=>{
+		if(card.dataset.id == id){
+		card.style.display="block";
+		}
+		});
+		
+		}
+		
+		
+		/* NEXT */
+		function nextCard(){
+		
+		if(currentIndex < selectedProperties.length-1){
+		currentIndex++;
+		showCard();
+		}
+		
+		}
+		
+		
+		/* BACK */
+		function prevCard(){
+		
+		if(currentIndex > 0){
+		currentIndex--;
+		showCard();
+		}
+		
+		}
+		
+		
+		/* EXPORT DATA */
+		
+		function exportSelected(type){
+		
+		if(selectedProperties.length === 0){
+		alert("No project selected");
+		return;
+		}
+		
+		/* collect card data */
+		
+		let exportData = [];
+		
+		selectedProperties.forEach(prop => {
+		
+		let card = document.querySelector(".builder-project-card[data-id='"+prop.id+"']");
+		
+		if(card){
+		
+		let rows = card.querySelectorAll(".builder-card-row");
+		
+		let rowData = {};
+		
+		rows.forEach(r=>{
+		
+		let key = r.querySelector("span").innerText.replace(":","").trim();
+		let value = r.querySelector("p").innerText.trim();
+		
+		rowData[key] = value;
+		
+		});
+		
+		exportData.push(rowData);
+		
+		}
+		
+		});
+		
+		if(type === "csv"){
+		
+		let headers = Object.keys(exportData[0]);
+		let csv = headers.join(",") + "\n";
+		
+		exportData.forEach(row=>{
+		csv += headers.map(h=>row[h]).join(",") + "\n";
+		});
+		
+		let blob = new Blob([csv],{type:"text/csv"});
+		let url = URL.createObjectURL(blob);
+		
+		let a = document.createElement("a");
+		a.href = url;
+		a.download = "builder_projects.csv";
+		a.click();
+		
+		}
+		
+		else if(type === "excel"){
+		
+		let headers = Object.keys(exportData[0]);
+		
+		let table = "<table border='1'><tr>";
+		
+		headers.forEach(h=>{
+		table += "<th>"+h+"</th>";
+		});
+		
+		table += "</tr>";
+		
+		exportData.forEach(row=>{
+		
+		table += "<tr>";
+		
+		headers.forEach(h=>{
+		table += "<td>"+row[h]+"</td>";
+		});
+		
+		table += "</tr>";
+		
+		});
+		
+		table += "</table>";
+		
+		let blob = new Blob([table],{
+		type:"application/vnd.ms-excel"
+		});
+		
+		let url = URL.createObjectURL(blob);
+		
+		let a = document.createElement("a");
+		a.href = url;
+		a.download = "builder_projects.xls";
+		a.click();
+		
+		}
+
+		else if(type === "pdf"){
+
+			const { jsPDF } = window.jspdf;
+
+			let doc = new jsPDF({
+			orientation: "landscape"
+			});
+
+			/* table headers */
+			let headers = [
+			"ID",
+			"Project Name",
+			"Builder Name",
+			"City",
+			"Locality",
+			"Price",
+			"Status",
+			"Launch Date",
+			"Completion Date",
+			"Project Size",
+			"Project Type"
+			];
+
+			/* rows */
+			let rows = [];
+
+			selectedProperties.forEach(prop=>{
+
+			let card = document.querySelector('.builder-project-card[data-id="'+prop.id+'"]');
+
+			if(card){
+
+			let values = [];
+
+			card.querySelectorAll(".builder-card-row").forEach(row=>{
+			values.push(row.querySelector("p").innerText.trim());
+			});
+
+			rows.push(values);
+
+			}
+			});
+
+			/* title */
+			doc.text("Selected Builder Projects",14,15);
+
+			/* table */
+			doc.autoTable({
+			head:[headers],
+			body:rows,
+			startY:25,
+			theme:"grid",
+
+			styles:{
+			fontSize:8,
+			cellPadding:2,
+			overflow:'linebreak'
+			},
+
+			headStyles:{
+			fillColor:[0,150,136],
+			textColor:255
+			},
+
+			columnStyles:{
+			0:{cellWidth:10},
+			1:{cellWidth:35},
+			2:{cellWidth:30},
+			3:{cellWidth:22},
+			4:{cellWidth:35},
+			5:{cellWidth:25},
+			6:{cellWidth:28},
+			7:{cellWidth:25},
+			8:{cellWidth:30},
+			9:{cellWidth:18},
+			10:{cellWidth:20}
+			}
+
+			});
+
+			doc.save("builder_projects.pdf");
+
+			}
+
+		else if(type === "print"){
+		
+		let html = "<h2>Selected Builder Projects</h2>";
+		
+		exportData.forEach(row=>{
+		
+		html += "<table border='1' cellpadding='8' cellspacing='0' style='margin-bottom:20px'>";
+		
+		Object.keys(row).forEach(key=>{
+		html += "<tr><th>"+key+"</th><td>"+row[key]+"</td></tr>";
+		});
+		
+		html += "</table>";
+		
+		});
+		
+		let printWindow = window.open("","","width=900,height=700");
+		
+		printWindow.document.write(html);
+		printWindow.document.close();
+		printWindow.print();
+		
+		}
+		
+		}
+		
+		function closeExportPopup(){
+		document.getElementById("builderExportPopup").style.display = "none";
+		}
+
+		document.getElementById("selectAll").addEventListener("change", function(){
+		
+		let rowCheckboxes = document.querySelectorAll(".rowCheckbox");
+		
+		rowCheckboxes.forEach(cb=>{
+		cb.checked = this.checked;
+		});
+		
+		});
+	  </script>
+
+      <!--=============== MAIN JS ===============-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+      <script th:src="@{/assets/js/main.js}"></script>
+   </body>
+</html>

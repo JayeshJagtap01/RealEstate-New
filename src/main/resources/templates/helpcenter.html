@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Help Center | Paarsh</title>
+ <!-- Bootstrap & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" th:href="@{/css/footer.css}">
+	
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: #f5f7fa;
+        }
+		
+		.chatbot-icon{
+		    position: absolute;
+		    right: 20px;
+		    bottom: 170px;   /* 👈 this puts it ABOVE footer */
+		    background: white;
+			color:red;
+		    width: 55px;
+		    height: 55px;
+		    border-radius: 50%;
+		    display:flex;
+		    align-items:center;
+		    justify-content:center;
+		    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+		    cursor:pointer;
+		}
+
+		.chatbot-icon {
+		    color:red;
+		    font-size:22px;
+					}
+					
+		.chatbot-icon:hover{
+		transform:scale(1.1);
+		color:blue;
+						
+					}
+		
+		
+
+        /* Layout wrapper */
+        .page-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+			position : relative;
+        }
+		
+		
+
+        .page-content {
+            flex: 1;
+        }
+
+        /* Help Center */
+        .help-container {
+            max-width: 1100px;
+            margin: 40px auto 60px;
+            padding: 20px;
+        }
+
+        .help-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .help-subtitle {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .search-box button {
+            padding: 14px 28px;
+            background: #ef0505;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .help-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .help-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .help-card h5 {
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .help-card p {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+<div class="page-wrapper">
+
+    
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+        <div class="help-container">
+
+            <div class="text-center">
+                <div class="help-title">Help Center</div>
+                <div class="help-subtitle">Find answers to your questions</div>
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+                <input type="text" placeholder="Search for help topics">
+                <button>Search</button>
+            </div>
+			
+
+            <!-- CATEGORIES -->
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="help-card">
+                        <h5>Buying Property</h5>
+                        <p>Guides, prices, site visits & booking process</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="help-card">
+                        <h5>Selling Property</h5>
+                        <p>Post property, pricing tips & leads</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="help-card">
+                        <h5>Renting</h5>
+                        <p>Tenant search, agreements & rent help</p>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="help-card">
+                        <h5>Account & Login</h5>
+                        <p>Profile, password, alerts & settings</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+	
+	
+	<!-- chatbot icon -->
+	    <div class="chatbot-icon">
+	        <a th:href="@{/chatbot}">
+	            <i class="fa-solid fa-user"></i>
+	        </a>
+	    </div>
+
+    <!-- FOOTER  -->
+    <div th:replace="~{footer :: mainFooter}"></div>
+	
+	
+	
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Builder Project Listing - Paarsh</title>
+    <link rel="stylesheet" th:href="@{/assets/css/builderform.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="container">
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar-nav" id="sidebarNav">
+            <div class="sidebar-header">
+                <h3>Project Listing</h3>
+                <button class="mobile-close" id="mobileClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <ul class="nav-steps">
+                <li class="nav-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-info">
+                        <div class="step-title">Basic Details</div>
+                        <div class="step-subtitle">Step 1</div>
+                    </div>
+                </li>
+                <li class="nav-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-info">
+                        <div class="step-title">Location Details</div>
+                        <div class="step-subtitle">Step 2</div>
+                    </div>
+                </li>
+                <li class="nav-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-info">
+                        <div class="step-title">Property Profile</div>
+                        <div class="step-subtitle">Step 3</div>
+                    </div>
+                </li>
+                <li class="nav-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-info">
+                        <div class="step-title">Pricing & Others</div>
+                        <div class="step-subtitle">Step 4</div>
+                    </div>
+                </li>
+                <li class="nav-step" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-info">
+                        <div class="step-title">Amenities Section</div>
+                        <div class="step-subtitle">Step 5</div>
+                    </div>
+                </li>
+                <li class="nav-step" data-step="6">
+                    <div class="step-number">6</div>
+                    <div class="step-info">
+                        <div class="step-title">RERA & Company Details</div>
+                        <div class="step-subtitle">Step 6</div>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="property-score">
+                <div class="score-circle">
+                    <span class="score-value" id="propertyScore">0%</span>
+                </div>
+                <div class="score-label">Property Score</div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <form id="projectListingForm" th:action="@{/builder/save-project}" th:object="${builder}" method="post" enctype="multipart/form-data">
+
+                <!-- Section 1: Basic Details -->
+                <section class="form-section active" data-section="1">
+                    <div class="section-welcome">
+                        <h1>Welcome back Paarsh,</h1>
+                        <p class="section-description">Fill out basic details</p>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="form-group-section">
+                            <label class="section-label">I'm looking to</label>
+                            
+                            <input type="hidden" id="listingTypeInput" th:field="*{listingType}" value="sell">
+                            
+                            <div class="button-group">
+                                <button type="button" class="option-btn" data-field="listingType" data-value="sell" onclick="selectOption(this,'listingTypeInput','sell')">Sell</button>
+                                <button type="button" class="option-btn" data-field="listingType" data-value="rent" onclick="selectOption(this,'listingTypeInput','rent')">Rent / Lease</button>
+                                <button type="button" class="option-btn" data-field="listingType" data-value="pg" onclick="selectOption(this,'listingTypeInput','pg')">PG</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group-section">
+                            <label class="section-label">What kind of property do you have?</label>
+                            
+                            <input type="hidden" id="propertyCategoryInput" th:field="*{propertyCategory}" value="residential">
+                            
+                            <div class="button-group">
+                                <button type="button" class="option-btn" data-field="propertyCategory" data-value="residential" onclick="selectOption(this,'propertyCategoryInput','residential')">Residential</button>
+                                <button type="button" class="option-btn" data-field="propertyCategory" data-value="commercial" onclick="selectOption(this,'propertyCategoryInput','commercial')">Commercial</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group-section">
+                            <label class="section-label">Project Name <span class="required">*</span></label>
+                            <input type="text" id="projectName" name="projectName" th:field="*{projectName}" class="form-input" placeholder="Enter project name" required>
+                        </div>
+
+                        <div class="form-group-section">
+                            <label class="section-label">Builder/Developer Name <span class="required">*</span></label>
+                            <input type="text" id="builderName" name="builderName" th:field="*{builderName}" class="form-input" placeholder="Enter builder name" required>
+                        </div>
+
+                        <div class="form-group-section">
+                            <label class="section-label">Project Description <span class="required">*</span></label>
+                            <textarea id="description" name="description" th:field="*{description}" class="form-textarea" rows="4" placeholder="Describe your project, its unique features..." required></textarea>
+                            <small class="helper-text">Minimum 50 characters recommended</small>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-continue" onclick="nextStep()">Continue</button>
+                    </div>
+                </section>
+
+                <!-- Section 2: Location Details -->
+                <section class="form-section" data-section="2">
+                    <div class="section-welcome">
+                        <h1>Location Details</h1>
+                        <p class="section-description">Provide property location information</p>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">City <span class="required">*</span></label>
+                                <input type="text" id="city" name="city" th:field="*{city}" class="form-input" placeholder="e.g., Nashik" required>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Locality <span class="required">*</span></label>
+                                <input type="text" id="locality" name="locality" th:field="*{locality}" class="form-input" placeholder="e.g., Dwarka-Nashik" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group-section">
+                            <label class="section-label">Complete Address <span class="required">*</span></label>
+                            <input type="text" id="address" name="address" th:field="*{address}" class="form-input" placeholder="Street address, landmark, etc." required>
+                        </div>
+                        
+                        <div class="form-group-section">
+						    <label class="section-label">Location <span class="required">*</span></label>
+						    <input type="text" th:field="*{location}" class="form-input" placeholder="Enter main location" required>
+						</div>
+
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Pincode <span class="required">*</span></label>
+                                <input type="text" id="pincode" name="pincode" th:field="*{pincode}" class="form-input" placeholder="e.g., 422011" pattern="[0-9]{6}" required>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">State <span class="required">*</span></label>
+                                <select id="state" name="state" th:field="*{state}" class="form-input" required>
+                                    <option value="">Select State</option>
+                                    <option value="maharashtra">Maharashtra</option>
+                                    <option value="delhi">Delhi</option>
+                                    <option value="karnataka">Karnataka</option>
+                                    <option value="gujarat">Gujarat</option>
+                                    <option value="rajasthan">Rajasthan</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-continue" onclick="nextStep()">Continue</button>
+                    </div>
+                </section>
+
+                <!-- Section 3: Property Profile -->
+                <section class="form-section" data-section="3">
+                    <div class="section-welcome">
+                        <h1>Property Profile</h1>
+                        <p class="section-description">Define your project specifications</p>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Project Size (Sq. meters) <span class="required">*</span></label>
+                                <input type="text" id="projectSize" name="projectSize" th:field="*{projectSize}" class="form-input" placeholder="e.g., 7710" required>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Project Type <span class="required">*</span></label>
+                                <select id="projectType" name="projectType" th:field="*{projectType}" class="form-input" required>
+                                    <option value="">Select project type</option>
+                                    <option value="residential">Residential</option>
+                                    <option value="commercial">Commercial</option>
+                                    <option value="mixed">Mixed Use</option>
+                                    <option value="plotted">Plotted Development</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Total Units <span class="required">*</span></label>
+                                <input type="number" id="totalUnits" name="totalUnits" th:field="*{totalUnits}" class="form-input" placeholder="e.g., 260" min="1" required>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Total Towers/Blocks <span class="required">*</span></label>
+                                <input type="number" id="totalTowers" name="totalTowers" th:field="*{totalTowers}" class="form-input" placeholder="e.g., 5" min="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Launch Date <span class="required">*</span></label>
+                                <input type="month" id="launchDate" name="launchDate" th:field="*{launchDate}" class="form-input" required>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Completion Date <span class="required">*</span></label>
+                                <input type="month" id="completionDate" name="completionDate" th:field="*{completionDate}" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group-section">
+                            <label class="section-label">Project Status <span class="required">*</span></label>
+                            <select id="projectStatus" name="projectStatus" th:field="*{projectStatus}" class="form-input" required>
+                                <option value="">Select status</option>
+                                <option value="under-construction">Under Construction</option>
+                                <option value="ready-to-move">Ready to Move</option>
+                                <option value="new-launch">New Launch</option>
+                                <option value="pre-launch">Pre-Launch</option>
+                            </select>
+                        </div>
+
+                        <div class="unit-configuration">
+                            <h3>Unit Configuration</h3>
+                            <div id="unitsContainer"></div>
+                            <button type="button" class="btn-add-unit" id="addUnitBtn">
+                                <i class="fas fa-plus"></i> Add Unit Type
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-continue" onclick="nextStep()">Continue</button>
+                    </div>
+                </section>
+
+                <!-- Section 4: Pricing & Others -->
+                <section class="form-section" data-section="4">
+                    <div class="section-welcome">
+                        <h1>Pricing & Others</h1>
+                        <p class="section-description">Add pricing and additional information</p>
+                    </div>
+
+                    <div class="form-content">
+                    
+                    	<div class="form-group-section">
+				            <label class="section-label">
+				                Project Starting Price (₹) <span class="required">*</span>
+				            </label>
+				            <input type="number"
+				                   th:field="*{price}"
+				                   class="form-input"
+				                   placeholder="e.g., 4500000"
+				                   min="1"
+				                   required>
+				        </div>
+                    
+                        <h3>Upload Media</h3>
+                        <div class="form-group-section">
+						    <label class="section-label">Project Images <span class="required">*</span></label>
+						    <div class="upload-area" onclick="document.getElementById('projectImageFiles').click()">
+						        <!-- th:field bind to List<MultipartFile> in entity -->
+						        <input type="file" 
+						               id="projectImageFiles" 
+						               th:field="*{projectImageFiles}" 
+						               name="projectImageFiles" 
+						               accept="image/*" 
+						               multiple 
+						               hidden>
+						        <i class="fas fa-cloud-upload-alt"></i>
+						        <p>Click to upload images</p>
+						        <small>Max 20 images (JPG, PNG)</small>
+						    </div>
+						    <div class="images-preview" id="imagesPreview"></div>
+						</div>
+						
+						<div class="form-group-section">
+						    <label class="section-label">Project Videos (Optional)</label>
+						    <div class="upload-area" onclick="document.getElementById('projectVideoFile').click()">
+						        <!-- th:field bind to MultipartFile in entity -->
+						        <input type="file" 
+						               id="projectVideoFile" 
+						               th:field="*{projectVideoFile}" 
+						               name="projectVideoFile" 
+						               accept="video/*" 
+						               hidden>
+						        <i class="fas fa-video"></i>
+						        <p>Click to upload video</p>
+						        <small>Max 1 video (MP4, AVI)</small>
+						    </div>
+						    <div class="videos-preview" id="videosPreview"></div>
+						</div>
+
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Brochure (PDF)</label>
+                                <input type="file" id="brochure" th:field="*{brochureFile}" name="brochurePath" accept=".pdf" class="file-input">
+                                <div class="file-status" id="brochureStatus"></div>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Floor Plan</label>
+                                <input type="file" id="floorPlan" th:field="*{floorPlanFile}" name="floorPlanPath" accept="image/*,.pdf" class="file-input">
+                                <div class="file-status" id="floorPlanStatus"></div>
+                            </div>
+                        </div> 
+
+                        <div class="form-group-section">
+                            <label class="section-label">Master Plan</label>
+                            <input type="file" id="masterPlan" th:field="*{masterPlanFile}" name="masterPlanPath" accept="image/*,.pdf" class="file-input">
+                            <div class="file-status" id="masterPlanStatus"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-continue" onclick="nextStep()">Continue</button>
+                    </div>
+                </section>
+
+                <!-- Section 5: Amenities Section -->
+                <section class="form-section" data-section="5">
+                    <div class="section-welcome">
+                        <h1>Amenities Section</h1>
+                        <p class="section-description">Select available amenities</p>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="amenities-info">
+                            <p>Selected: <strong><span id="amenitiesCount">0</span></strong> amenities</p>
+                        </div>
+
+                        <div class="amenities-grid" id="amenitiesGrid"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" class="btn-continue" onclick="nextStep()">Continue</button>
+                    </div>
+                </section>
+
+                <!-- Section 6: RERA & Company Details -->
+                <section class="form-section" data-section="6">
+                    <div class="section-welcome">
+                        <h1>RERA & Company Details</h1>
+                        <p class="section-description">Registration and contact information</p>
+                    </div>
+
+                    <div class="form-content">
+                        <div class="rera-toggle">
+                            <label class="toggle-container">
+                                <span>Is this project RERA registered?</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="reraRegistered" th:field="*{reraRegistered}" name="reraRegistered">
+                                    <span class="slider"></span>
+                                </label>
+                            </label>
+                        </div>
+
+                        <div class="rera-details" id="reraDetails" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group-section">
+                                    <label class="section-label">RERA Registration Number <span class="required">*</span></label>
+                                    <input type="text" id="reraId" th:field="*{reraId}" name="reraId" class="form-input" placeholder="e.g., P51600023994">
+                                </div>
+
+                                <div class="form-group-section">
+                                    <label class="section-label">RERA Approval Date <span class="required">*</span></label>
+                                    <input type="date" id="reraApprovalDate" th:field="*{reraApprovalDate}" name="reraApprovalDate" class="form-input">
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 2rem;">Contact Information</h3>
+
+                        <div class="form-group-section">
+                            <label class="section-label">Contact Person Name <span class="required">*</span></label>
+                            <input type="text" id="contactPersonName" th:field="*{contactPersonName}" name="contactPersonName" class="form-input" placeholder="Enter contact person name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Email Address <span class="required">*</span></label>
+                                <input type="email" id="contactEmail" th:field="*{contactEmail}" name="contactEmail" class="form-input" placeholder="contact@example.com" required>
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="contactPhone" th:field="*{contactPhone}" name="contactPhone" class="form-input" placeholder="+91 98765 43210" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-section">
+                                <label class="section-label">Alternate Phone (Optional)</label>
+                                <input type="tel" id="alternatePhone" th:field="*{alternatePhone}" name="alternatePhone" class="form-input" placeholder="+91 98765 43210">
+                            </div>
+
+                            <div class="form-group-section">
+                                <label class="section-label">Website (Optional)</label>
+                                <input type="url" id="website" th:field="*{website}" name="website" class="form-input" placeholder="https://www.example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-back" onclick="prevStep()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-check"></i> Submit Listing
+                        </button>
+                    </div>
+                </section>
+            </form>
+        </main>
+
+        <!-- Right Sidebar - Offers -->
+        <aside class="sidebar-offers">
+            <div class="offers-card">
+                <h3>LIMITED-TIME RESIDENTIAL & COMMERCIAL OFFERS</h3>
+                
+                <div class="offer-section">
+                    <div class="offer-header">
+                        <span class="offer-title">On Rent/Lease</span>
+                        <span class="offer-badge rent">RENT</span>
+                    </div>
+                    <ul class="offer-list">
+                        <li>75% off for rent upto ₹15,000</li>
+                        <li>50% off for rent above ₹15,000</li>
+                    </ul>
+                </div>
+
+                <div class="offer-section">
+                    <div class="offer-header">
+                        <span class="offer-title">Resale offers</span>
+                        <span class="offer-badge sale">SALE</span>
+                    </div>
+                    <ul class="offer-list">
+                        <li>50% off for price up to ₹50 Lakh</li>
+                    </ul>
+                </div>
+
+                <div class="offer-contact">
+                    <p>Need help ? You can email us at <a href="mailto:services@99acres.com">services@99acres.com</a> or call us at <strong>1800 41 99099</strong></p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal" style="display: none;">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Listing Submitted Successfully!</h2>
+            <p>Your project has been submitted for review. Our team will contact you within 24 hours.</p>
+            <button class="btn-continue" onclick="location.reload()">Submit Another Project</button>
+        </div>
+    </div>
+	<script>
+		function selectOption(button, inputId, value) {
+		
+		    // remove active from siblings
+		    let group = button.parentElement;
+		    let buttons = group.querySelectorAll(".option-btn");
+		    buttons.forEach(btn => btn.classList.remove("active"));
+		
+		    // add active to clicked
+		    button.classList.add("active");
+		
+		    // set hidden input value
+		    document.getElementById(inputId).value = value;
+		}
+
+
+
+// ================= IMAGE PREVIEW =================
+document.getElementById("projectImageFiles").addEventListener("change", function (event) {
+
+    const preview = document.getElementById("imagesPreview");
+    preview.innerHTML = "";
+
+    const files = event.target.files;
+
+    // ✅ limit
+    if (files.length > 20) {
+        alert("Max 20 images allowed");
+        return;
+    }
+
+    Array.from(files).forEach(file => {
+
+        // ✅ only image check
+        if (!file.type.startsWith("image/")) {
+            alert("Only images allowed");
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+
+            const div = document.createElement("div");
+            div.style.display = "inline-block";
+            div.style.position = "relative";
+
+            const img = document.createElement("img");
+            img.src = e.target.result;
+            img.style.width = "100px";
+            img.style.height = "80px";
+            img.style.margin = "5px";
+            img.style.borderRadius = "6px";
+            img.style.objectFit = "cover";
+
+            div.appendChild(img);
+            preview.appendChild(div);
+        };
+
+        reader.readAsDataURL(file);
+    });
+});
+
+
+// ================= VIDEO PREVIEW =================
+document.getElementById("projectVideoFile").addEventListener("change", function (event) {
+
+    const preview = document.getElementById("videosPreview");
+    preview.innerHTML = "";
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("video/")) {
+        alert("Only video allowed");
+        return;
+    }
+
+    const video = document.createElement("video");
+    video.src = URL.createObjectURL(file);
+    video.controls = true;
+    video.style.width = "250px";
+    video.style.marginTop = "10px";
+    video.style.borderRadius = "8px";
+
+    preview.appendChild(video);
+});
+
+</script>
+    <script th:src="@{/assets/js/builderform.js}"></script>
+</body>
+</html>
